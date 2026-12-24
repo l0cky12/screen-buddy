@@ -75,7 +75,7 @@ export function renderEarth(output: Texture, map: Texture, { yaw, pitch } = init
       if (u <= 0 || w <= 0) {
         const longitude = Math.atan2(u, w) / (2 * Math.PI) + 0.355;
         const latitude = Math.asin(Math.max(-1, Math.min(1, v * cp - sp * z))) / Math.PI;
-        const tx = Math.floor((longitude % 1) * map.width);
+        const tx = Math.floor((longitude - Math.floor(longitude)) * map.width);
         const ty = Math.min(map.height - 1, Math.floor((latitude + 0.5) * map.height));
         const ti = (ty * map.width + tx) * 4;
         const light = Math.max(0, z * 0.78 - y * 0.54 - x * 0.32);

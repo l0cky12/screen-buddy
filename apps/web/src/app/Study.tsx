@@ -19,7 +19,7 @@ import { lessons, sampleIds } from "@screen-buddy/annotations/demo";
 import {
   Buddy,
   Dialog,
-  ModelViewer,
+  ModelDialog,
   providerNames,
   Question,
   ReadButton,
@@ -283,9 +283,7 @@ export function Study() {
         </Dialog>
       )}
       {panel === "model" && model && (
-        <Dialog title={model.title} close={close}>
-          <ModelViewer card={model} />
-        </Dialog>
+        <ModelDialog card={model} demo={study.reply?.mode === "demo"} close={close} />
       )}
     </section>
   );

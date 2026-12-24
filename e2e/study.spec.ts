@@ -109,3 +109,36 @@ test("the starter lesson has no automated WCAG A or AA violations", async ({ pag
     })),
   ).toEqual([]);
 });
+
+test("each model can be explored with a keyboard and buttons on a small screen", async ({
+  page,
+}, info) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "View in 3D" }).click();
+  const picker = page.getByRole("combobox", { name: "Explore models" });
+  const dialog = page.getByRole("dialog");
+  const canvas = dialog.locator("canvas");
+  await expect(picker.locator("option")).toHaveCount(7);
+  for (const name of ["cube", "atom", "pyramid", "cone", "sphere", "cylinder", "earth"]) {
+    await picker.selectOption(name);
+    await expect
+      .poll(() =>
+        canvas.evaluate((node: HTMLCanvasElement) => {
+          const ctx = node.getContext("2d")!;
+          return ctx.getImageData(node.width / 2, node.height / 2, 1, 1).data[3];
+        }),
+      )
+      .toBe(255);
+    const pixels = () => canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL());
+    const original = await pixels();
+    await dialog.screenshot({ path: info.outputPath(name + ".png") });
+    await page.getByRole("button", { name: "Rotate up" }).click();
+    await expect.poll(async () => (await pixels()) !== original).toBe(true);
+    await canvas.press("Home");
+    await expect.poll(async () => (await pixels()) === original).toBe(true);
+    expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "View in 3D" })).toBeFocused();
+});

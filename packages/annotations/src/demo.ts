@@ -77,12 +77,12 @@ const modelLibrary: Record<Model, [string, string, string]> = {
   ],
 };
 
-function model(name: Model): ModelCard {
+export function demoModel(name: Model): ModelCard {
   const [title, caption] = modelLibrary[name];
   return { type: "model3d", model: name, title, caption };
 }
 
-const earth = model("earth");
+const earth = demoModel("earth");
 const roots = [circle(454, 332, 24, 24), circle(542, 332, 24, 24)];
 
 export const lessons: Record<SampleId, Lesson> = {
@@ -297,7 +297,7 @@ export function explainDemo(question: string, sample?: SampleId, focus?: Point):
   const concept = question
     .toLowerCase()
     .match(/\b(cube|pyramid|sphere|atom|cylinder|cone)s?\b/)?.[1] as Model | undefined;
-  if (concept) return { answer: modelLibrary[concept][2], annotations: [model(concept)] };
+  if (concept) return { answer: modelLibrary[concept][2], annotations: [demoModel(concept)] };
   if (sample) {
     const lesson = lessons[sample];
     const variation = lesson.variations.find(([pattern]) => pattern.test(question));

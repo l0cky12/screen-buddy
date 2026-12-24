@@ -114,6 +114,9 @@ test("desktop can rotate local shapes and never saves credentials on disk", asyn
   await page.getByRole("button", { name: "Try a cube" }).click();
   await page.getByRole("button", { name: "View in 3D" }).click();
   await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Explore models" })).toBeInViewport({
+    ratio: 1,
+  });
   await page.screenshot({ path: info.outputPath("desktop-model.png"), omitBackground: true });
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /Buddy settings/ }).click();

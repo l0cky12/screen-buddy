@@ -2,7 +2,9 @@
 
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { ModelCard } from "@screen-buddy/annotations";
+import { models, type ModelCard } from "@screen-buddy/annotations";
+import { demoModel } from "@screen-buddy/annotations/demo";
+import { Dialog } from "./Dialog";
 import { renderEarth, initialView, type Texture } from "./earth";
 import { drawGeometry } from "./geometry";
 
@@ -25,7 +27,42 @@ async function earthMap(): Promise<Texture> {
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-export function ModelViewer({ card }: { card: ModelCard }) {
+export function ModelDialog({
+  card,
+  demo,
+  close,
+}: {
+  card: ModelCard;
+  demo: boolean;
+  close: () => void;
+}) {
+  const [selected, setSelected] = useState(card);
+  return (
+    <Dialog title={selected.title} close={close}>
+      <ModelViewer key={selected.model} card={selected} />
+      {demo && (
+        <label className="sb-model-picker">
+          Explore models
+          <select
+            value={selected.model}
+            onChange={(event) => {
+              const model = models.find((name) => name === event.target.value);
+              if (model) setSelected(demoModel(model));
+            }}
+          >
+            {models.map((model) => (
+              <option key={model} value={model}>
+                {demoModel(model).title}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+    </Dialog>
+  );
+}
+
+function ModelViewer({ card }: { card: ModelCard }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
   const view = useRef({ ...initialView });
@@ -35,7 +72,10 @@ export function ModelViewer({ card }: { card: ModelCard }) {
   useEffect(() => {
     const target = canvas.current!;
     const ctx = target.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) {
+      const error = requestAnimationFrame(() => setFailed(true));
+      return () => cancelAnimationFrame(error);
+    }
     let map: Texture | undefined;
     let frame = 0;
     let active = true;
@@ -82,8 +122,13 @@ export function ModelViewer({ card }: { card: ModelCard }) {
   }, [model]);
 
   function turn(dx: number, dy: number) {
-    view.current.yaw += dx;
-    view.current.pitch = Math.min(Math.PI / 2, Math.max(-Math.PI / 2, view.current.pitch + dy));
+    // The globe rotates the camera. The meshes rotate the object itself.
+    const direction = model === "earth" ? -1 : 1;
+    view.current.yaw += direction * dx;
+    view.current.pitch = Math.min(
+      Math.PI / 2,
+      Math.max(-Math.PI / 2, view.current.pitch - direction * dy),
+    );
     redraw.current();
   }
   function reset() {
@@ -122,7 +167,7 @@ export function ModelViewer({ card }: { card: ModelCard }) {
             const start = drag.current;
             if (!start || start.id !== event.pointerId) return;
             const factor = Math.PI / event.currentTarget.clientWidth;
-            turn((event.clientX - start.x) * factor, (start.y - event.clientY) * factor);
+            turn((event.clientX - start.x) * factor, (event.clientY - start.y) * factor);
             start.x = event.clientX;
             start.y = event.clientY;
           }}
@@ -131,9 +176,7 @@ export function ModelViewer({ card }: { card: ModelCard }) {
             redraw.current();
           }}
         />
-        {failed && (
-          <span role="alert">The globe texture could not load. Reopen the model to retry.</span>
-        )}
+        {failed && <span role="alert">Couldn’t draw this model. Reopen it to try again.</span>}
       </div>
       <div className="sb-turn" role="group" aria-label="Rotate model">
         {[ChevronLeft, ChevronRight, ChevronUp, ChevronDown].map((Icon, i) => {
@@ -156,7 +199,7 @@ export function ModelViewer({ card }: { card: ModelCard }) {
           <RotateCcw size={17} />
         </button>
       </div>
-      <figcaption>{card.caption}</figcaption>
+      <figcaption aria-live="polite">{card.caption}</figcaption>
     </figure>
   );
 }

@@ -13,8 +13,7 @@ import {
 } from "lucide-react";
 import {
   Buddy,
-  Dialog,
-  ModelViewer,
+  ModelDialog,
   Overlay,
   providerNames,
   Question,
@@ -250,9 +249,7 @@ export function Panel() {
         <Settings desktop connection={connection} save={buddy.save} close={close} />
       )}
       {modal === "model" && model && (
-        <Dialog title={model.title} close={close}>
-          <ModelViewer card={model} />
-        </Dialog>
+        <ModelDialog card={model} demo={buddy.reply?.mode === "demo"} close={close} />
       )}
     </main>
   );

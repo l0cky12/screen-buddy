@@ -36,3 +36,20 @@ it("can see through the empty wedge when the camera is above a pole", () => {
   renderEarth(output, map, { yaw: Math.PI / 4, pitch: Math.PI / 2 });
   expect(output.data[4 * (80 * 101 + 51) + 3]).toBe(0);
 });
+
+it("wraps western longitudes within the same map row", () => {
+  // At this angle the center ray passes west of the texture's left edge.
+  // The last texel on the equator is red. The row above it is blue.
+  const bands: Texture = {
+    width: 4,
+    height: 3,
+    data: new Uint8ClampedArray(4 * 3 * 4),
+  };
+  bands.data[(4 + 3) * 4] = 170;
+  bands.data[3 * 4 + 2] = 190;
+  const output = frame();
+  renderEarth(output, bands, { yaw: -0.9 * Math.PI, pitch: 0 });
+  const i = (50 * 101 + 50) * 4;
+  expect(output.data[i]).toBeGreaterThan(150);
+  expect(output.data[i + 2]).toBeLessThan(20);
+});

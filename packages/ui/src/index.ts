@@ -1,5 +1,5 @@
 export { Buddy } from "./Buddy";
-export { ModelViewer } from "./ModelViewer";
+export { ModelDialog } from "./ModelViewer";
 export { Dialog } from "./Dialog";
 export { Overlay } from "./Overlay";
 export { Question, ReadButton } from "./Question";
