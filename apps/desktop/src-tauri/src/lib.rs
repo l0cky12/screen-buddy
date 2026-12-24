@@ -24,6 +24,8 @@ pub fn run() {
         .manage(state::AppState::default())
         .setup(|app| {
             let handle = app.handle();
+            #[cfg(target_os = "linux")]
+            app_windows::prepare_gtk(handle)?;
             panel::place_initially(handle);
             handle.manage(shortcut::register(handle));
             Ok(())

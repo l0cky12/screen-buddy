@@ -3,7 +3,7 @@
 use std::thread;
 
 use serde_json::Value;
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, State};
 
 use crate::capture::{self, CapturedScreen};
 use crate::error::AppError;
@@ -21,36 +21,25 @@ pub async fn capture_screen(
     let _busy = state.begin_capture()?;
     let geometry = monitor::primary(&app)?;
 
-    let task_app = app.clone();
+    let pill = app_windows::get(&app, app_windows::MAIN)?;
+    let position = pill.outer_position().ok();
+    app_windows::get(&app, app_windows::OVERLAY)?.hide()?;
+    pill.hide()?;
     let outcome = tauri::async_runtime::spawn_blocking(move || {
-        hide_for_capture(&task_app);
         thread::sleep(capture::WINDOW_HIDE_SETTLE);
         capture::capture_monitor(&geometry)
     })
     .await;
-    restore_pill(&app);
+    // X11 window managers can discard placement and stacking when unmapping.
+    pill.show()?;
+    if let Some(position) = position {
+        pill.set_position(position)?;
+    }
+    pill.set_always_on_top(true)?;
 
     let captured = outcome.map_err(|error| AppError::TaskFailed(error.to_string()))??;
     state.set_captured_monitor(geometry);
     Ok(captured)
-}
-
-fn hide_for_capture(app: &AppHandle) {
-    for label in [app_windows::MAIN, app_windows::OVERLAY] {
-        if let Some(window) = app.get_webview_window(label) {
-            if let Err(error) = window.hide() {
-                eprintln!("screen-buddy: could not hide '{label}': {error}");
-            }
-        }
-    }
-}
-
-fn restore_pill(app: &AppHandle) {
-    if let Some(window) = app.get_webview_window(app_windows::MAIN) {
-        if let Err(error) = window.show() {
-            eprintln!("screen-buddy: could not restore the pill window: {error}");
-        }
-    }
 }
 
 #[tauri::command]

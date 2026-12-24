@@ -31,6 +31,7 @@ windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gd
 
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "0.14", features = ["screenshot"] }
+gtk = "0.19"
 tokio = { version = "1", features = ["time"] }
 
 [target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]

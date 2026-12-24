@@ -26,9 +26,8 @@ impl From<&Monitor> for MonitorGeometry {
 
 /// The primary monitor, falling back to the main window's monitor and then to
 /// any monitor (some Wayland compositors do not report a primary one).
-pub fn primary(app: &AppHandle) -> Result<MonitorGeometry, AppError> {
-    let monitor = app
-        .primary_monitor()?
+pub fn primary_monitor(app: &AppHandle) -> Result<Monitor, AppError> {
+    app.primary_monitor()?
         .or_else(|| {
             app.get_webview_window(app_windows::MAIN)
                 .and_then(|window| window.current_monitor().ok().flatten())
@@ -38,8 +37,20 @@ pub fn primary(app: &AppHandle) -> Result<MonitorGeometry, AppError> {
                 .ok()
                 .and_then(|monitors| monitors.into_iter().next())
         })
-        .ok_or(AppError::NoMonitor)?;
-    Ok(MonitorGeometry::from(&monitor))
+        .ok_or(AppError::NoMonitor)
+}
+
+pub fn primary(app: &AppHandle) -> Result<MonitorGeometry, AppError> {
+    Ok(MonitorGeometry::from(&primary_monitor(app)?))
+}
+
+/// Reserve the taskbar for the panel, but include it in captures and marks.
+pub fn work_area(monitor: &Monitor) -> MonitorGeometry {
+    MonitorGeometry {
+        position: monitor.work_area().position,
+        size: monitor.work_area().size,
+        scale_factor: monitor.scale_factor(),
+    }
 }
 
 /// Shrinks `size` to fit `bounds` and moves `position` so the window lies
