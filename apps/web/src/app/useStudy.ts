@@ -147,9 +147,13 @@ export function useStudy() {
       choose(initial);
       setError("Screen sharing ended. No frame was sent.");
     };
+    // Firefox can end playback when the stream goes inactive without
+    // dispatching another event on a stopped track.
+    element.addEventListener("ended", ended);
     if (!track || track.readyState === "ended") ended();
     else track.addEventListener("ended", ended);
     return () => {
+      element.removeEventListener("ended", ended);
       track?.removeEventListener("ended", ended);
       element.srcObject = null;
       stopTracks(source.stream);

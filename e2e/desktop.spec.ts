@@ -112,7 +112,7 @@ test("the desktop shortcut captures once, previews before asking, and clears mar
 }, info) => {
   await openDesktop(page, "main");
   await expect(page.getByRole("button", { name: "Capture", exact: true })).toBeVisible();
-  await page.screenshot({ path: info.outputPath("pill.png"), omitBackground: true });
+  await page.screenshot({ path: info.outputPath("pill.png") });
   await page.evaluate(() => {
     window.dispatchEvent(new Event("capture-requested"));
     window.dispatchEvent(new Event("capture-requested"));
@@ -122,7 +122,7 @@ test("the desktop shortcut captures once, previews before asking, and clears mar
   await expect(page.getByAltText("Captured primary screen")).toBeVisible();
   expect(await calls(page, "capture_screen")).toHaveLength(1);
   expect(await calls(page, "show_annotations")).toHaveLength(0);
-  await page.screenshot({ path: info.outputPath("before-sending.png"), omitBackground: true });
+  await page.screenshot({ path: info.outputPath("before-sending.png") });
   await page.getByRole("button", { name: /Mark a spot/ }).click({ position: { x: 50, y: 100 } });
   await page.getByRole("button", { name: "Mark this spot" }).click();
   await expect(page.getByRole("button", { name: "Hide marks" })).toBeVisible();
@@ -135,7 +135,7 @@ test("the desktop shortcut captures once, previews before asking, and clears mar
       ],
     },
   ]);
-  await page.screenshot({ path: info.outputPath("desktop-reply.png"), omitBackground: true });
+  await page.screenshot({ path: info.outputPath("desktop-reply.png") });
   await page.getByRole("button", { name: "Collapse panel" }).click();
   await expect(page.getByRole("button", { name: "Hide", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Hide", exact: true }).click();
@@ -162,7 +162,7 @@ test("desktop can rotate local shapes and never saves credentials on disk", asyn
   await expect(page.getByRole("combobox", { name: "Explore models" })).toBeInViewport({
     ratio: 1,
   });
-  await page.screenshot({ path: info.outputPath("desktop-model.png"), omitBackground: true });
+  await page.screenshot({ path: info.outputPath("desktop-model.png") });
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /Buddy settings/ }).click();
   await page.getByRole("button", { name: "Anthropic", exact: true }).click();

@@ -10,13 +10,19 @@ async function installShare(page: Page) {
     draw.fillStyle = "#5634ab";
     draw.fillRect(0, 0, canvas.width, canvas.height);
     const trackList: MediaStreamTrack[] = [];
-    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
-      value: async (options: DisplayMediaStreamOptions) => {
-        if (options.audio !== false || !options.video) throw Error("Expected video only");
-        const stream = canvas.captureStream(5);
-        trackList.push(...stream.getTracks());
-        draw.fillRect(0, 0, 10, 10);
-        return stream;
+    // Keep a stable mock object. WebKit can recreate the native mediaDevices wrapper.
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getDisplayMedia: async (options: DisplayMediaStreamOptions) => {
+          if (options.audio !== false || !options.video) throw Error("Expected video only");
+          const stream = canvas.captureStream(5);
+          trackList.push(...stream.getTracks());
+          const frame = setInterval(() => {
+            if (stream.active) draw.fillRect(0, 0, 10, 10);
+            else clearInterval(frame);
+          }, 80);
+          return stream;
+        },
       },
     });
     Object.defineProperty(window, "testTracks", { value: trackList });
@@ -87,11 +93,13 @@ test("a late picker result cannot reopen a stream after switching lessons", asyn
     const canvas = document.createElement("canvas");
     const stream = canvas.captureStream(2);
     Object.defineProperty(window, "testTracks", { value: stream.getTracks() });
-    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
-      value: () =>
-        new Promise<MediaStream>((resolve) => {
-          window.addEventListener("selection-ready", () => resolve(stream), { once: true });
-        }),
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getDisplayMedia: () =>
+          new Promise<MediaStream>((resolve) => {
+            window.addEventListener("selection-ready", () => resolve(stream), { once: true });
+          }),
+      },
     });
   });
   await page.goto("/");
@@ -107,8 +115,10 @@ test("a denied picker gives a useful fallback and leaves the selected lesson int
   page,
 }) => {
   await page.addInitScript(() => {
-    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
-      value: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
+    Object.defineProperty(navigator, "mediaDevices", {
+      value: {
+        getDisplayMedia: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
+      },
     });
   });
   await page.goto("/");
@@ -163,7 +173,10 @@ test("paste and drag-and-drop accept screenshots without leaving the lesson", as
       const blob = await (await fetch("/samples/code.webp")).blob();
       transfer.items.add(new File([blob], "code.webp", { type: blob.type }));
       if (type === "paste") {
-        document.dispatchEvent(new ClipboardEvent("paste", { clipboardData: transfer }));
+        // Firefox discards files passed to the ClipboardEvent constructor.
+        const event = new ClipboardEvent("paste", { cancelable: true });
+        Object.defineProperty(event, "clipboardData", { value: transfer });
+        document.dispatchEvent(event);
       } else {
         const zone = document.querySelector(".study")!;
         for (const name of ["dragover", "drop"]) {
