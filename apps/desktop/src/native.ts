@@ -53,7 +53,14 @@ export async function answer(
     {
       apiKey: connection.apiKey,
       signal,
-      fetch: (input, init) => nativeFetch(input, { ...init, maxRedirections: 0 }),
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        // Tauri adds the webview Origin. Anthropic requires explicit consent
+        // for requests with an Origin, even though the Rust client sends them.
+        if (connection.provider === "anthropic")
+          headers.set("anthropic-dangerous-direct-browser-access", "true");
+        return nativeFetch(input, { ...init, headers, maxRedirections: 0 });
+      },
     },
   );
 }

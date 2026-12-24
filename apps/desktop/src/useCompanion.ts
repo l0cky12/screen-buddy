@@ -57,8 +57,9 @@ export function useCompanion() {
   }
 
   async function capture() {
-    if (capturing.current || modal) return;
+    if (capturing.current) return;
     capturing.current = true;
+    setModal(null);
     setBusy(true);
     cancel();
     voice.stop();
