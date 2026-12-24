@@ -213,13 +213,59 @@ footer a:hover {
   background: #f0eff6;
   padding: 10px 0 56px;
 }
-.stage[data-expanded="true"] {
-  width: 100%;
-  height: min(72dvh, 600px);
-  border-radius: 13px;
+.zoom-port {
+  container-type: size;
+  display: flex;
+  height: clamp(140px, min(72dvh, 800px), 100dvh - 164px);
+  background: #f0eff6;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 12px;
+}
+.zoom-port:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.zoom-port[data-zoomed="true"] {
+  cursor: grab;
+}
+.zoom-port[data-zoomed="true"]:active {
+  cursor: grabbing;
+}
+.zoom-port .picture {
+  margin: auto;
+  flex: none;
+}
+.zoom-tools,
+.zoom-tools > div {
+  display: flex;
+  align-items: center;
+}
+.zoom-tools {
+  margin-top: 14px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.zoom-tools .toggle {
+  position: static;
+}
+.zoom-tools > div {
+  margin-left: auto;
+  background: #f5f4fa;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.zoom-tools button:disabled {
+  opacity: 0.4;
+}
+.zoom-tools button:nth-child(2) {
+  min-width: 48px;
+  min-height: 36px;
 }
 .picture {
-  width: min(100cqw, 100cqh * var(--ratio));
+  width: calc(min(100cqw, 100cqh * var(--ratio)) * var(--zoom, 1));
   aspect-ratio: var(--ratio);
   position: relative;
 }
@@ -717,9 +763,6 @@ footer span {
   .expand {
     right: 9px;
     width: 30px;
-  }
-  .stage[data-expanded="true"] {
-    height: 65dvh;
   }
   .guide {
     margin: 64px auto;

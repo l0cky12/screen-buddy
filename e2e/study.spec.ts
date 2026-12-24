@@ -147,3 +147,38 @@ test("each model can be explored with a keyboard and buttons on a small screen",
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "View in 3D" })).toBeFocused();
 });
+
+test("zoom keeps fine print and its annotations together on a phone", async ({ page }, info) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  const expand = page.getByRole("button", { name: "Expand image" });
+  await expand.click();
+  const dialog = page.getByRole("dialog");
+  const image = dialog.locator(".picture img");
+  const start = (await image.boundingBox())!;
+  const plus = dialog.getByRole("button", { name: "Zoom in" });
+  await expect(plus).toBeVisible();
+  await plus.click();
+  await plus.click();
+  const enlarged = (await image.boundingBox())!;
+  expect(enlarged.width).toBeGreaterThanOrEqual(start.width * 2 - 1);
+  expect(Math.abs(enlarged.x + enlarged.width / 2 - 180)).toBeLessThan(2);
+  const viewport = dialog.getByRole("region", { name: "Expanded image" });
+  await viewport.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => (await image.boundingBox())!.x).toBeLessThan(enlarged.x);
+  await page.screenshot({ path: info.outputPath("zoom-code.png") });
+  const [screenshot, marks] = await dialog
+    .locator(".picture img, .sb-ink")
+    .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()));
+  expect(marks).toEqual(screenshot);
+  await dialog.getByRole("button", { name: "Hide marks" }).click();
+  await expect(dialog.locator(".sb-ink")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Reset zoom" }).click();
+  expect((await image.boundingBox())!.width).toEqual(start.width);
+  await expect(dialog.getByRole("button", { name: "Zoom out" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(expand).toBeFocused();
+  await expect(page.locator(".sb-ink")).toHaveCount(0);
+});

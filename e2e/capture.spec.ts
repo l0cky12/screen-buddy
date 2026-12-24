@@ -177,3 +177,34 @@ test("paste and drag-and-drop accept screenshots without leaving the lesson", as
     await expect(page.getByText("Drop your screenshot here")).toHaveCount(0);
   }
 });
+
+test("dragging a zoomed screenshot pans it without selecting a new point", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Choose screenshot").setInputFiles("apps/web/public/samples/math.webp");
+  await expect(page.getByAltText("Uploaded screenshot")).toBeVisible();
+  await page.getByRole("button", { name: "Expand image" }).click();
+  const dialog = page.getByRole("dialog");
+  const viewport = dialog.getByRole("region", { name: "Expanded image" });
+  await viewport.press("+");
+  const image = dialog.locator(".picture img");
+  const before = (await image.boundingBox())!;
+  const middle = { x: before.x + before.width / 2, y: before.y + before.height / 2 };
+  await page.mouse.move(middle.x, middle.y);
+  await page.mouse.down();
+  await page.mouse.move(middle.x - 120, middle.y - 40, { steps: 6 });
+  await page.mouse.up();
+  const after = (await image.boundingBox())!;
+  expect(Math.abs(after.x - before.x + 120)).toBeLessThan(1);
+  expect(Math.abs(after.y - before.y + 40)).toBeLessThan(1);
+  await expect(dialog.locator(".focus-ring")).toHaveCount(0);
+  await page.mouse.click(middle.x, middle.y);
+  await expect(dialog.locator(".focus-ring")).toBeVisible();
+  const point = { x: (middle.x - after.x) / after.width, y: (middle.y - after.y) / after.height };
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Your question").fill("Mark this spot");
+  await page.keyboard.press("Enter");
+  const rect = (await page.getByAltText("Uploaded screenshot").boundingBox())!;
+  const mark = (await page.locator(".sb-cursor").boundingBox())!;
+  expect(Math.abs(mark.x - rect.x - rect.width * point.x)).toBeLessThan(2);
+  expect(Math.abs(mark.y - rect.y - rect.height * point.y)).toBeLessThan(2);
+});
