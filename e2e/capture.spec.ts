@@ -1,0 +1,179 @@
+import { expect, test, type Page } from "@playwright/test";
+import sharp from "sharp";
+
+async function installShare(page: Page) {
+  await page.addInitScript(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 640;
+    canvas.height = 360;
+    const draw = canvas.getContext("2d")!;
+    draw.fillStyle = "#5634ab";
+    draw.fillRect(0, 0, canvas.width, canvas.height);
+    const trackList: MediaStreamTrack[] = [];
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
+      value: async (options: DisplayMediaStreamOptions) => {
+        if (options.audio !== false || !options.video) throw Error("Expected video only");
+        const stream = canvas.captureStream(5);
+        trackList.push(...stream.getTracks());
+        draw.fillRect(0, 0, 10, 10);
+        return stream;
+      },
+    });
+    Object.defineProperty(window, "testTracks", { value: trackList });
+  });
+}
+
+async function startSharing(page: Page) {
+  await page.getByRole("button", { name: "Share screen" }).click();
+  const preview = page.getByLabel("Live screen preview");
+  await expect(preview).toBeVisible();
+  await expect
+    .poll(() => preview.evaluate((el: HTMLVideoElement) => el.readyState))
+    .toBeGreaterThan(1);
+}
+
+async function tracks(page: Page) {
+  return page.evaluate(() =>
+    (Reflect.get(window, "testTracks") as MediaStreamTrack[]).map((track) => track.readyState),
+  );
+}
+
+test("share is one click away, asks for video only and stops after one frame", async ({ page }) => {
+  await installShare(page);
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") posts.push(request.url());
+  });
+  await page.goto("/");
+  await startSharing(page);
+  await page.getByRole("button", { name: "Capture frame" }).click();
+  await expect(page.getByAltText("Screen capture")).toBeVisible();
+  await expect.poll(() => tracks(page)).toEqual(["ended"]);
+  const src = await page.getByAltText("Screen capture").getAttribute("src");
+  expect(src).toMatch(/^data:image\/jpeg;base64,/);
+  const frame = sharp(Buffer.from(src!.split(",")[1]!, "base64"));
+  expect(await frame.metadata()).toMatchObject({ width: 640, height: 360 });
+  const { dominant } = await frame.stats();
+  expect(dominant.b).toBeGreaterThan(150);
+  await startSharing(page);
+  await page.getByLabel("Your question").fill("Can you mark the middle?");
+  await page.getByRole("button", { name: "Send question" }).click();
+  await expect(page.getByText("Start here", { exact: false })).toBeVisible();
+  await expect.poll(() => tracks(page)).toEqual(["ended", "ended"]);
+  expect(posts).toEqual([]);
+});
+
+test("stopping in the app or the browser always ends the preview", async ({ page }) => {
+  await installShare(page);
+  await page.goto("/");
+  await startSharing(page);
+  await page.getByRole("button", { name: "Stop sharing" }).click();
+  await expect.poll(() => tracks(page)).toEqual(["ended"]);
+  await startSharing(page);
+  await page.evaluate(() => {
+    const track = (Reflect.get(window, "testTracks") as MediaStreamTrack[]).at(-1)!;
+    track.stop();
+    track.dispatchEvent(new Event("ended"));
+  });
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(/No frame was sent/);
+  await expect(page.getByLabel("Live screen preview")).toHaveCount(0);
+  await startSharing(page);
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await expect.poll(() => tracks(page)).toEqual(["ended", "ended", "ended"]);
+});
+
+test("a late picker result cannot reopen a stream after switching lessons", async ({ page }) => {
+  await page.addInitScript(() => {
+    const canvas = document.createElement("canvas");
+    const stream = canvas.captureStream(2);
+    Object.defineProperty(window, "testTracks", { value: stream.getTracks() });
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
+      value: () =>
+        new Promise<MediaStream>((resolve) => {
+          window.addEventListener("selection-ready", () => resolve(stream), { once: true });
+        }),
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Share screen" }).click();
+  await expect(page.getByRole("button", { name: "Share screen" })).toBeDisabled();
+  await page.getByRole("button", { name: "Code", exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event("selection-ready")));
+  await expect.poll(() => tracks(page)).toEqual(["ended"]);
+  await expect(page.getByRole("heading", { name: /loop crash/ })).toBeVisible();
+});
+
+test("a denied picker gives a useful fallback and leaves the selected lesson intact", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, "getDisplayMedia", {
+      value: () => Promise.reject(new DOMException("Denied", "NotAllowedError")),
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Share screen" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("upload a screenshot");
+  await expect(page.getByRole("button", { name: "Share screen" })).toBeEnabled();
+  await expect(page.getByRole("heading", { name: /inner core/ })).toBeVisible();
+});
+
+test("uploads scale down, mark the selected point and preserve the image on a failed replacement", async ({
+  page,
+}, info) => {
+  const screenshot = await sharp({
+    create: { width: 2880, height: 1620, channels: 3, background: "#efa182" },
+  })
+    .png()
+    .toBuffer();
+  await page.goto("/");
+  const input = page.getByLabel("Choose screenshot");
+  await input.setInputFiles({ name: "example.png", mimeType: "image/png", buffer: screenshot });
+  const image = page.getByAltText("Uploaded screenshot");
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(1920);
+  const spot = page.getByRole("button", { name: "Mark a spot on this screenshot" });
+  const before = (await spot.boundingBox())!;
+  await spot.click({ position: { x: before.width * 0.75, y: before.height * 0.35 } });
+  await page.getByLabel("Your question").fill("What happens here?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/Demo mode can mark a spot/)).toBeVisible();
+  const rect = (await spot.boundingBox())!;
+  const mark = (await page.locator(".sb-cursor").boundingBox())!;
+  expect(Math.abs(mark.x - rect.x - rect.width * 0.75)).toBeLessThan(2);
+  expect(Math.abs(mark.y - rect.y - rect.height * 0.35)).toBeLessThan(2);
+  await page.screenshot({ path: info.outputPath("uploaded.png") });
+  for (const [type, name, buffer, message] of [
+    ["text/plain", "notes.txt", Buffer.from("hi"), "Choose a PNG"],
+    ["image/png", "bad.png", Buffer.from("corrupted"), "couldn’t be opened"],
+    ["image/png", "large.png", Buffer.alloc(15 * 1024 * 1024 + 1), "under 15 MB"],
+  ] as const) {
+    await input.setInputFiles({ mimeType: type, name, buffer });
+    await expect(page.getByRole("main").getByRole("alert")).toContainText(message);
+    await expect(image).toBeVisible();
+  }
+});
+
+test("paste and drag-and-drop accept screenshots without leaving the lesson", async ({ page }) => {
+  await page.goto("/");
+  for (const type of ["paste", "drop"]) {
+    await page.getByRole("button", { name: "Math", exact: true }).click();
+    await page.evaluate(async (type) => {
+      const transfer = new DataTransfer();
+      const blob = await (await fetch("/samples/code.webp")).blob();
+      transfer.items.add(new File([blob], "code.webp", { type: blob.type }));
+      if (type === "paste") {
+        document.dispatchEvent(new ClipboardEvent("paste", { clipboardData: transfer }));
+      } else {
+        const zone = document.querySelector(".study")!;
+        for (const name of ["dragover", "drop"]) {
+          zone.dispatchEvent(
+            new DragEvent(name, { cancelable: true, bubbles: true, dataTransfer: transfer }),
+          );
+        }
+      }
+    }, type);
+    await expect(page.getByAltText("Uploaded screenshot")).toBeVisible();
+    await expect(page.getByText("Drop your screenshot here")).toHaveCount(0);
+  }
+});

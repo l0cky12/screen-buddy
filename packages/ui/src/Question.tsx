@@ -97,7 +97,11 @@ export function Question({
             className="sb-send"
             title="Cancel request"
             aria-label="Cancel request"
-            onClick={cancel}
+            onClick={(event) => {
+              // Cancelling turns this node back into a submit button during the click.
+              event.preventDefault();
+              cancel();
+            }}
           >
             <Square size={13} fill="currentColor" />
           </button>

@@ -15,10 +15,18 @@ export default defineConfig({
     screenshot: "only-on-failure",
     reducedMotion: "reduce",
   },
-  webServer: {
-    command: "npm run start -w @screen-buddy/web -- --hostname 127.0.0.1 --port 38107",
-    url: baseURL,
-    timeout: 90000,
-    env: { NEXT_TELEMETRY_DISABLED: "1", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" },
-  },
+  webServer: [
+    {
+      command: "npm run start -w @screen-buddy/web -- --hostname 127.0.0.1 --port 38107",
+      url: baseURL,
+      timeout: 90000,
+      env: { NEXT_TELEMETRY_DISABLED: "1", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" },
+    },
+    {
+      command:
+        "npm exec -w @screen-buddy/desktop -- vite preview --host 127.0.0.1 --port 38108 --strictPort",
+      url: "http://127.0.0.1:38108",
+      timeout: 90000,
+    },
+  ],
 });
