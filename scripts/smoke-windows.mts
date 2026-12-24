@@ -1,6 +1,7 @@
 // Installs a Windows package, uses the installed app and uninstalls it again.
 //   node --experimental-strip-types scripts/smoke-windows.mts path/to/installer
 // The MSI needs an elevated prompt. Close Screen Buddy first.
+// An elevated run sets a WebView2 machine policy for this app and removes it at the end.
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
@@ -14,6 +15,17 @@ const installer = path.resolve(process.argv[2] ?? "");
 const msi = installer.endsWith(".msi");
 const folder = path.join(msi ? process.env.ProgramFiles! : process.env.LOCALAPPDATA!, name);
 const exe = path.join(folder, "screen-buddy.exe");
+const debugFlag = `--remote-debugging-port=${port}`;
+const argumentPolicy =
+  "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments";
+const policyValue = [argumentPolicy, "/v", path.basename(exe), "/f"];
+
+function elevated(): boolean {
+  const script = `([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
+    ).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)`;
+  const out = execFileSync("powershell", ["-NoProfile", "-Command", script], { encoding: "utf8" });
+  return out.trim() === "True";
+}
 
 function uninstallCommand(): string | undefined {
   const uninstall = "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
@@ -46,12 +58,15 @@ async function until(what: string, ready: () => boolean | Promise<boolean>) {
 }
 
 async function useApp() {
+  // WebView2 ignores its environment variables in an elevated app and honors machine policy.
+  // https://learn.microsoft.com/microsoft-edge/webview2/concepts/security
+  const byPolicy = elevated();
+  if (byPolicy) run("reg", ["add", ...policyValue, "/d", debugFlag]);
   const app = spawn(exe, {
     stdio: "inherit",
-    env: {
-      ...process.env,
-      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
-    },
+    env: byPolicy
+      ? process.env
+      : { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: debugFlag },
   });
   const exited = once(app, "exit");
   try {
@@ -100,6 +115,7 @@ async function useApp() {
     console.log("ok   the pill quits the app");
   } finally {
     app.kill();
+    if (byPolicy) run("reg", ["delete", ...policyValue]);
   }
 }
 
