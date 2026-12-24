@@ -1,11 +1,3 @@
-:root,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  overflow: hidden;
-}
 .companion {
   position: absolute;
   inset: 3px;
@@ -23,6 +15,7 @@ body,
 .pill,
 .grip,
 .pill-action,
+.pill-button,
 .bar,
 .bar button,
 .tools,
@@ -41,6 +34,7 @@ body,
   cursor: grab;
   gap: 7px;
   flex: 1;
+  align-self: stretch;
   font-size: 1.01rem;
   font-weight: 750;
   letter-spacing: -0.035em;
@@ -62,8 +56,26 @@ body,
   font-weight: 650;
   gap: 6px;
 }
+.pill-action,
+.pill-button {
+  flex: none;
+  white-space: nowrap;
+}
 .pill-action:hover {
   background: var(--accent-hover);
+}
+.pill-button {
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: 20px;
+  font-size: 0.83rem;
+  font-weight: 640;
+  color: #544f6c;
+}
+.pill-button:hover {
+  color: var(--accent);
+  background: var(--accent-bg);
 }
 .quit:hover {
   color: #a33826;
@@ -195,4 +207,12 @@ kbd {
   .bar {
     flex-wrap: wrap;
   }
+}
+.shortcut-hint {
+  font-size: 0.85rem;
+}
+.text-link {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

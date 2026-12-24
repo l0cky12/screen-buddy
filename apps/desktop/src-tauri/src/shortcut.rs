@@ -1,42 +1,69 @@
-//! Global capture shortcut. It only notifies the main window; the frontend runs
+//! Global shortcuts. Ctrl+Shift+Space only notifies the pill; the frontend runs
 //! `invoke('capture_screen')` so the shortcut and the button share one path.
+//! Esc is ours only while marks cover the screen.
 
-use tauri::{AppHandle, Emitter, Runtime};
+use tauri::{AppHandle, Emitter, Wry};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 
-use crate::app_windows;
+use crate::{app_windows, desktop, overlay};
 
 pub const CAPTURE_REQUESTED_EVENT: &str = "capture-requested";
 
-fn capture_shortcut() -> Shortcut {
+fn capture() -> Shortcut {
     Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Space)
 }
 
-pub fn plugin<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
+fn escape() -> Shortcut {
+    Shortcut::new(None, Code::Escape)
+}
+
+pub fn plugin() -> tauri::plugin::TauriPlugin<Wry> {
     tauri_plugin_global_shortcut::Builder::new()
-        .with_handler(|app, _shortcut, event| {
-            if event.state() == ShortcutState::Pressed {
-                if let Err(error) = app.emit_to(app_windows::MAIN, CAPTURE_REQUESTED_EVENT, ()) {
-                    eprintln!("screen-buddy: could not emit {CAPTURE_REQUESTED_EVENT}: {error}");
+        .with_handler(|app, shortcut, event| {
+            if event.state() != ShortcutState::Pressed {
+                return;
+            }
+            if *shortcut == escape() {
+                if let Err(error) = overlay::hide(app) {
+                    eprintln!("screen-buddy: could not hide the marks: {error}");
                 }
+                desktop::broadcast(app);
+            } else if let Err(error) = app.emit_to(app_windows::PILL, CAPTURE_REQUESTED_EVENT, ()) {
+                eprintln!("screen-buddy: could not emit {CAPTURE_REQUESTED_EVENT}: {error}");
             }
         })
         .build()
 }
 
-/// Registers Ctrl+Shift+Space. Another app may already own it, which must not
-/// stop the app from starting: the capture button still works.
-pub fn register(app: &AppHandle) -> ShortcutAvailable {
-    if let Err(error) = app.global_shortcut().register(capture_shortcut()) {
-        eprintln!("screen-buddy: could not register Ctrl+Shift+Space: {error}");
-        return ShortcutAvailable(false);
+fn register(app: &AppHandle, shortcut: Shortcut) {
+    let shortcuts = app.global_shortcut();
+    if shortcuts.is_registered(shortcut) {
+        return;
     }
-    ShortcutAvailable(true)
+    // Another app may own it. Every action also has a button.
+    if let Err(error) = shortcuts.register(shortcut) {
+        eprintln!("screen-buddy: could not register {shortcut}: {error}");
+    }
 }
 
-pub struct ShortcutAvailable(bool);
+/// Tries to take Ctrl+Shift+Space. Can be repeated once the other app has quit.
+pub fn enable(app: &AppHandle) {
+    register(app, capture());
+}
 
-#[tauri::command]
-pub fn shortcut_available(available: tauri::State<'_, ShortcutAvailable>) -> bool {
-    available.0
+pub fn is_enabled(app: &AppHandle) -> bool {
+    app.global_shortcut().is_registered(capture())
+}
+
+pub fn claim_escape(app: &AppHandle) {
+    register(app, escape());
+}
+
+pub fn release_escape(app: &AppHandle) {
+    let shortcuts = app.global_shortcut();
+    if shortcuts.is_registered(escape()) {
+        if let Err(error) = shortcuts.unregister(escape()) {
+            eprintln!("screen-buddy: could not release Esc: {error}");
+        }
+    }
 }

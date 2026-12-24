@@ -1,0 +1,95 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  background: #fbfaff;
+  overflow: hidden;
+}
+.buddy-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+}
+.window-bar h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: 1.1rem;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.window-bar .settings-button {
+  flex: none;
+}
+.window-bar .settings-button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-hover);
+}
+.shortcut-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: right;
+}
+kbd {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid #ddd9e9;
+  border-radius: 5px;
+  padding: 0 5px;
+  background: white;
+}
+
+/* The website centers the study area in a page. Here it fills the window. */
+.study-wrap {
+  flex: 1;
+  min-height: 0;
+  padding: 0 14px 14px;
+}
+.study {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+}
+.workspace {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.reply {
+  min-height: 0;
+}
+.reply-main {
+  flex: 1;
+  min-height: 90px;
+  margin-bottom: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.reply-text {
+  max-height: none;
+  overflow: visible;
+}
+.response-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 820px) {
+  .reply {
+    flex: none;
+  }
+  .shortcut-hint:not([role]) {
+    display: none;
+  }
+}

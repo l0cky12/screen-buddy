@@ -1,6 +1,6 @@
 [package]
 name = "screen-buddy"
-version = "0.1.0"
+version = "0.2.0"
 description = "Screen Buddy native desktop host"
 license = "MIT"
 edition = "2021"
@@ -24,10 +24,22 @@ serde_json = "1"
 thiserror = "2"
 base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
-tauri-plugin-http = "2"
+# native-tls uses the operating system's TLS stack, so certificates installed by a
+# school or workplace proxy are trusted here as they are in the browser.
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "system-proxy"] }
+tokio = { version = "1", features = ["macros", "sync"] }
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }
+tauri-plugin-single-instance = "2"
+windows = { version = "0.62", features = [
+  "Foundation",
+  "Media_SpeechRecognition",
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Security_Credentials",
+  "Win32_UI_WindowsAndMessaging",
+] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 ashpd = { version = "0.14", features = ["screenshot"] }
