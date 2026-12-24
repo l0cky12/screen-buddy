@@ -44,14 +44,14 @@ Visit [localhost:3000](http://localhost:3000). For a production build, stop the 
 
 Open **Demo mode** beside Buddy and select a provider. Each question sends the current image and question. Hide private details before you send. Each request stands on its own.
 
-| Mode                  | Where the image goes                                                  | Where the key lives                                                                                                     |
-| --------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Demo                  | Stays on the device                                                   | No key                                                                                                                  |
-| Web with your key     | The site forwards one still and the question to the selected provider | In memory unless you opt into plain-text browser storage. The browser sends it to the site in the Authorization header. |
-| Web with a host key   | The same site forwards the request using its configured key           | Server environment only                                                                                                 |
-| Desktop with your key | The native client sends the request directly to the selected provider | In memory until you switch modes or quit                                                                                |
+| Mode                | Where the image goes                                                  | Where the key lives                                                                                                     |
+| ------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Demo                | Stays on the device                                                   | No key                                                                                                                  |
+| Web with your key   | The site forwards one still and the question to the selected provider | In memory unless you opt into plain-text browser storage. The browser sends it to the site in the Authorization header. |
+| Web with a host key | The same site forwards the request using its configured key           | Server environment only                                                                                                 |
+| Windows app         | The app sends one still and the question to the selected provider     | Windows Credential Manager, until you select **Forget saved key**. The app's pages cannot read a saved key back.        |
 
-Use your own key only on a site you trust. On a private device you can select **Remember key on this device**. **Forget saved key** removes the stored copy. If the key is active, Buddy cancels the current request and switches to demo mode. A provider may already have received the request. Reloading the web app always starts in demo mode. The app does not save a screenshot history or cache API replies. Provider charges and data policies apply.
+Use your own key only on a site you trust. On a private device you can select **Remember key on this device** in the web app. **Forget saved key** removes the stored copy. If the key is active, Buddy cancels the current request and switches to demo mode. A provider may already have received the request. Reloading the web app always starts in demo mode. The Windows app reopens with the provider you chose last. The app does not save a screenshot history or cache API replies. Provider charges and data policies apply.
 
 ### Configure a host key
 
@@ -64,7 +64,7 @@ This is optional. For local development, copy [`.env.example`](.env.example) to 
 | `SCREEN_BUDDY_OPENAI_MODEL`    | OpenAI Responses model with image input               | `gpt-6-luna`       |
 | `SCREEN_BUDDY_ANTHROPIC_MODEL` | Anthropic Messages model with image input             | `claude-haiku-5-5` |
 
-A visitor’s key takes priority. Model overrides apply to both key sources on the web. The desktop client uses the default models.
+A visitor’s key takes priority. Model overrides apply to both key sources on the web. The Windows app uses the default models.
 
 Anyone who can reach the endpoint can spend a configured host key. The app limits host-key requests to 10 per client and 60 total per minute, with four running at once. These limits reset with each process. Instances do not share them, and forwarded client addresses can be unreliable. For a public site, leave host keys unset or add access controls, shared rate limits and a provider spending cap.
 
@@ -79,16 +79,41 @@ Use the button above or import the full repository in Vercel.
 
 ## Install on Windows
 
-Use an x64 Windows 10 or 11 machine with the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+You need an x64 PC with Windows 10 or 11. The lessons, 3D models and demo mode are part of the app and work without a network, a login or a key.
 
 1. Sign in to GitHub and open [Release Windows runs](https://github.com/l0cky12/screen-buddy/actions/workflows/release-windows.yml). Choose a successful run for a tag or commit you trust.
-2. In **Artifacts**, download **screen-buddy-windows-nsis** for the `.exe` installer or **screen-buddy-windows-msi** for the `.msi` package. Extract the ZIP and run one installer. The packages are unsigned. Verify the source before installing.
-3. Start **Screen Buddy**. Drag the Buddy label to position the pill. Press **Ctrl+Shift+Space** or choose **Capture** for the primary monitor. The app hides its windows during capture.
-4. Review the still. Select a spot and choose **Mark this spot** to try the click-through overlay locally. For an AI answer, choose a provider and enter a key. **Hide marks** removes the overlay and **Clear** discards the screenshot. Retake after scrolling or moving the original window.
+2. In **Artifacts**, download one package and extract the ZIP.
+   - **screen-buddy-windows-nsis** has the `.exe` installer. It installs for your account and needs no administrator.
+   - **screen-buddy-windows-msi** has the `.msi` package. It installs for everyone on the PC and asks for an administrator.
+3. Run the installer. The packages are not signed, so SmartScreen can show “Windows protected your PC”. If you trust the source, select **More info** and then **Run anyway**.
+4. Start **Screen Buddy** from the Start menu.
 
-The workflow builds both packages on `v*` tags, manual runs and pull requests that change desktop inputs. It uploads artifacts to the run. It does not publish a GitHub Release. If there is no available artifact, a maintainer can run the workflow manually or you can [build locally](CONTRIBUTING.md#desktop-builds).
+Windows 11 includes the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) that draws the app, and most Windows 10 PCs have it. If it is missing, the installer runs Microsoft's setup for it, which needs an internet connection.
 
-The capture shortcut can be unavailable if another app owns it. The pill still works. Desktop marks stay at the captured coordinates. Protected content and exclusive fullscreen apps may produce a blank frame on Windows.
+To remove the app, open **Settings**, **Apps** and **Installed apps**. Saved keys stay in Credential Manager. To remove them, select **Forget saved key** before you uninstall, or select **Delete the application data** in the `.exe` uninstaller.
+
+### Use the Windows app
+
+The Buddy window has the same lessons, models and questions as the web app. The pill floats above your other apps. Drag it by the Buddy label.
+
+| To do this                            | Use this                                                                                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Capture the screen your pointer is on | **Ctrl+Shift+Space** or **Capture**. Buddy leaves its own windows out of the picture.                |
+| Ask about the capture                 | Type or dictate in the panel, check the picture and send it. Nothing is sent before that.            |
+| Draw the answer over your screen      | It appears after an answer in the pill. In the Buddy window, select **Show on screen**.              |
+| Remove the marks                      | Press **Esc** in any app or select **Hide marks**. **Clear** also discards the screenshot.           |
+| Continue in the Buddy window          | Select the window button on the pill. The screenshot and answer come along.                          |
+| Hide or show the pill                 | Select **Floating pill** at the top of the Buddy window.                                             |
+| Choose a provider or enter a key      | Open **Buddy settings** from either window.                                                          |
+| Quit                                  | Select the power button on the pill. Closing one window keeps the app open while the other is there. |
+
+Clicks and typing go through the marks to the app underneath. Marks stay at the captured coordinates, so capture again after you scroll or move the window. Each capture covers one display, and the marks return to that display at its own scale.
+
+If another app owns **Ctrl+Shift+Space**, Buddy says so and the **Capture** button still works. Close the other app and select **try again**. Protected content and exclusive fullscreen apps can give a black picture.
+
+Reading aloud uses the voices installed in Windows. Dictation uses Windows speech recognition, which needs microphone access and **Online speech recognition** in the Windows privacy settings. Microsoft processes that audio.
+
+The workflow builds and tests both packages on `v*` tags, manual runs and pull requests that change desktop inputs. It uploads them to the run. It does not publish a GitHub Release. If there is no available artifact, a maintainer can run the workflow manually or you can [build locally](CONTRIBUTING.md#desktop-builds).
 
 ### Other desktops
 
@@ -99,9 +124,9 @@ Windows capture uses GDI. On Wayland, including Hyprland, it tries `grim` and th
 | Path                                         | Responsibility                                                                                     |
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | [apps/web](apps/web)                         | Next.js App Router, screen sharing, lessons, uploads and the server endpoint                       |
-| [apps/desktop](apps/desktop)                 | Tauri 2, the floating pill, capture backends and a transparent overlay                             |
+| [apps/desktop](apps/desktop)                 | Tauri 2, the Buddy window, the pill, the overlay, capture, key storage and provider requests       |
 | [packages/annotations](packages/annotations) | Strict TypeScript and Zod schemas, model prompt, provider adapters and deterministic lessons       |
-| [packages/ui](packages/ui)                   | Shared SVG marks, callouts, Canvas models, speech and settings                                     |
+| [packages/ui](packages/ui)                   | The study screen both apps show, SVG marks, callouts, Canvas models, speech and settings           |
 | [e2e](e2e)                                   | Production browser tests, accessibility checks and desktop UI tests with a simulated native bridge |
 
 `GET /api/explain` lists available host providers. `POST /api/explain` accepts JSON with `provider`, `question` and `image` plus an optional `Authorization: Bearer …` header. The image is a base64 PNG, JPEG or WebP data URL. The server checks the media signature, caps the request at 3,208,192 bytes and validates the provider response before returning `{ answer, annotations }`.

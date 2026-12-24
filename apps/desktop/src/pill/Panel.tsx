@@ -1,11 +1,12 @@
 import {
+  AppWindow,
   Box,
   Camera,
   ChevronDown,
-  ChevronUp,
   Eye,
   EyeOff,
   LoaderCircle,
+  MessageCircle,
   Power,
   Scan,
   Settings2,
@@ -16,50 +17,77 @@ import {
   Buddy,
   ModelDialog,
   Overlay,
-  providerNames,
   Question,
   ReadButton,
-  Settings,
   SpotPicker,
 } from "@screen-buddy/ui";
+import { DesktopSettings, modeName } from "../DesktopSettings";
+import { quit } from "../native";
+import { ShortcutHint } from "../ShortcutHint";
 import { useCompanion, type Companion } from "./useCompanion";
-import { quit } from "./native";
 
 function Pill({ buddy }: { buddy: Companion }) {
-  const { open, visible, busy, resize, capture, display } = buddy;
-  const toggle = open ? "Collapse panel" : "Open panel";
+  const { open, busy, resize, capture, clear, desktop } = buddy;
+  const marked = desktop.marks && !open;
   return (
     <header data-tauri-drag-region className="pill">
       <div data-tauri-drag-region className="grip" title="Drag to move">
         <Buddy size={31} />
-        <span>{open ? "Screen Buddy" : "Buddy"}</span>
+        {!marked && <span>{open ? "Screen Buddy" : "Buddy"}</span>}
       </div>
-      {!open && visible ? (
-        <button className="pill-action" onClick={() => display([])}>
-          <EyeOff size={16} /> Hide
-        </button>
+      {marked ? (
+        <>
+          <button
+            className="pill-action"
+            onClick={() => buddy.display([])}
+            title="Hide marks (Esc)"
+          >
+            <EyeOff size={16} /> Hide marks
+          </button>
+          <button className="pill-button" onClick={clear} title="Discard screenshot and marks">
+            Clear
+          </button>
+        </>
       ) : (
         <button
           className="pill-action"
           disabled={busy}
           onClick={capture}
-          title={
-            buddy.shortcut ? "Capture primary screen (Ctrl+Shift+Space)" : "Capture primary screen"
-          }
+          title={"Capture this screen" + (desktop.shortcut ? " (Ctrl+Shift+Space)" : "")}
         >
           {busy ? <LoaderCircle size={16} /> : <Camera size={16} />}
           {busy ? "Wait…" : buddy.picture ? "Retake" : "Capture"}
         </button>
       )}
       <button
-        className="sb-icon-button"
+        className="pill-button"
         disabled={busy}
         onClick={() => resize(!open)}
-        aria-label={toggle}
-        title={toggle}
+        title={open ? "Close panel" : "Ask about your screen"}
         aria-expanded={open}
       >
-        {open ? <ChevronUp size={19} /> : <ChevronDown size={19} />}
+        {open ? <ChevronDown size={16} /> : <MessageCircle size={15} />}
+        {open ? "Close" : "Ask"}
+      </button>
+      {!open && (
+        <button
+          className="sb-icon-button"
+          disabled={busy}
+          onClick={buddy.openSettings}
+          aria-label="Buddy settings"
+          title="Buddy settings"
+        >
+          <Settings2 size={17} />
+        </button>
+      )}
+      <button
+        className="sb-icon-button"
+        disabled={busy}
+        onClick={buddy.openMain}
+        aria-label="Open Buddy window"
+        title="Open Buddy window"
+      >
+        <AppWindow size={17} />
       </button>
       <button
         className="sb-icon-button quit"
@@ -74,9 +102,9 @@ function Pill({ buddy }: { buddy: Companion }) {
 }
 
 function Preview({ buddy }: { buddy: Companion }) {
-  const { picture, mark, focus, reply, marks, pending, connection } = buddy;
+  const { picture, mark, focus, reply, marks, pending, desktop } = buddy;
   if (!picture) return null;
-  const canMark = connection.provider === "demo" && !pending;
+  const canMark = desktop.provider === "demo" && !pending;
   return (
     <div className="preview">
       <div
@@ -86,7 +114,7 @@ function Preview({ buddy }: { buddy: Companion }) {
           aspectRatio: picture.width / picture.height,
         }}
       >
-        <img src={picture.url} alt="Captured primary screen" draggable={false} />
+        <img src={picture.url} alt="Captured screen" draggable={false} />
         {canMark && <SpotPicker point={focus} preview={!reply} mark={mark} />}
         {marks.length > 0 && <Overlay annotations={marks} key={reply?.question} />}
       </div>
@@ -95,27 +123,22 @@ function Preview({ buddy }: { buddy: Companion }) {
 }
 
 function Explanation({ buddy }: { buddy: Companion }) {
-  const { busy, picture, reply, connection, pending, shortcut, focus } = buddy;
-  if (busy) return <p role="status">Capturing the primary screen…</p>;
+  const { busy, picture, reply, desktop, pending, focus } = buddy;
+  if (busy) return <p role="status">Capturing your screen…</p>;
   if (!picture)
     return (
       <div className="intro">
         <Scan size={34} />
         <h1>What are you working on?</h1>
         <p>
-          Capture your primary screen to ask a question. You can check the image before you send it.
+          Capture the screen your pointer is on, then ask a question. You can check the image before
+          you send it.
         </p>
         <button className="sb-primary" onClick={buddy.capture}>
           <Camera size={17} /> Capture screen
         </button>
         <p>
-          {shortcut ? (
-            <>
-              or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd>
-            </>
-          ) : (
-            "The shortcut is unavailable. Use Capture instead."
-          )}
+          <ShortcutHint available={desktop.shortcut} />
         </p>
       </div>
     );
@@ -140,7 +163,7 @@ function Explanation({ buddy }: { buddy: Companion }) {
   return (
     <>
       <h1>{focus ? "Spot selected" : "Ask about this screen"}</h1>
-      {connection.provider === "demo" ? (
+      {desktop.provider === "demo" ? (
         <>
           <p>Demo mode can mark a spot or show a model. Choose an AI provider to read the image.</p>
           <div className="tools">
@@ -165,9 +188,10 @@ function Explanation({ buddy }: { buddy: Companion }) {
 
 export function Panel() {
   const buddy = useCompanion();
-  const { open, modal, setModal, visible, marks, model, display, picture, connection } = buddy;
+  const { open, modal, setModal, marks, model, display, picture, desktop } = buddy;
+  const visible = desktop.marks;
   const close = () => setModal(null);
-  const mode = connection.provider === "demo" ? "Demo mode" : providerNames[connection.provider];
+  const mode = modeName(desktop.provider);
   return (
     <main
       className="companion"
@@ -213,7 +237,7 @@ export function Panel() {
           {picture && (
             <div className="ask">
               <p>
-                {connection.provider === "demo"
+                {desktop.provider === "demo"
                   ? "Demo mode keeps your image on this device."
                   : "Sending shares this image with " + mode + "."}
               </p>
@@ -224,13 +248,14 @@ export function Panel() {
                 pending={buddy.pending}
                 ask={buddy.ask}
                 cancel={buddy.cancel}
+                autoFocus
               />
             </div>
           )}
         </>
       )}
       {modal === "settings" && (
-        <Settings desktop connection={connection} save={buddy.save} close={close} />
+        <DesktopSettings desktop={desktop} interrupt={buddy.interrupt} close={close} />
       )}
       {modal === "model" && model && (
         <ModelDialog card={model} demo={buddy.reply?.mode === "demo"} close={close} />

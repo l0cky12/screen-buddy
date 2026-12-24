@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@screen-buddy/ui/styles.css";
+import "@screen-buddy/ui/study.css";
 import "./styles.css";
 
 export const metadata: Metadata = {

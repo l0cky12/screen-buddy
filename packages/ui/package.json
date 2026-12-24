@@ -9,7 +9,8 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./study.css": "./src/study.css"
   },
   "scripts": {
     "typecheck": "tsc -p ."

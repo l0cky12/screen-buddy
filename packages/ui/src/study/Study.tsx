@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   Box,
+  Camera,
   ChevronDown,
   CodeXml,
   CornerDownRight,
@@ -11,23 +12,20 @@ import {
   LoaderCircle,
   MonitorUp,
   PanelsTopLeft,
+  PencilLine,
   Pi,
   Settings2,
   Square,
 } from "lucide-react";
 import { lessons, nextDemoQuestion, sampleIds } from "@screen-buddy/annotations/demo";
-import {
-  AnnotationNotes,
-  Buddy,
-  Dialog,
-  ModelDialog,
-  providerNames,
-  Question,
-  ReadButton,
-  Settings,
-} from "@screen-buddy/ui";
+import { Buddy } from "../Buddy";
+import { Dialog } from "../Dialog";
+import { ModelDialog } from "../ModelViewer";
+import { AnnotationNotes } from "../Overlay";
+import { Question, ReadButton } from "../Question";
+import { providerNames } from "../Settings";
 import { Screen } from "./Screen";
-import { useStudy, type StudyState } from "./useStudy";
+import type { StudyState } from "./useStudy";
 
 const icons = { science: Globe2, math: Pi, code: CodeXml, workflow: PanelsTopLeft };
 
@@ -83,8 +81,8 @@ function Toolbar({ study }: { study: StudyState }) {
           </button>
         ) : (
           <button type="button" className="sb-primary" disabled={busy} onClick={share}>
-            <MonitorUp size={18} />
-            Share screen
+            {study.native ? <Camera size={18} /> : <MonitorUp size={18} />}
+            {study.native ? "Capture screen" : "Share screen"}
           </button>
         )}
       </div>
@@ -93,7 +91,7 @@ function Toolbar({ study }: { study: StudyState }) {
 }
 
 function Prompt({ study, settings }: { study: StudyState; settings: () => void }) {
-  const { source, connection } = study;
+  const { source, provider } = study;
   if (source.kind === "live")
     return (
       <>
@@ -107,7 +105,7 @@ function Prompt({ study, settings }: { study: StudyState; settings: () => void }
   return (
     <>
       <h2>What’s on your mind?</h2>
-      {connection.provider === "demo" ? (
+      {provider === "demo" ? (
         <p>
           Demo mode can’t read this image.{" "}
           <button className="text-link" onClick={settings}>
@@ -117,8 +115,8 @@ function Prompt({ study, settings }: { study: StudyState; settings: () => void }
         </p>
       ) : (
         <p>
-          Send your question and this image to {providerNames[connection.provider]}. Check for
-          private details first.
+          Send your question and this image to {providerNames[provider]}. Check for private details
+          first.
         </p>
       )}
     </>
@@ -134,8 +132,12 @@ function ReplyPanel({
   settings: () => void;
   showModel: () => void;
 }) {
-  const { source, connection, reply, voice, draft, setDraft, ask, cancel, pending, error } = study;
+  const { source, provider, reply, voice, draft, setDraft, ask, cancel, pending, error } = study;
   const model = reply?.explanation.annotations.find((mark) => mark.type === "model3d");
+  const drawable =
+    source.kind === "image" &&
+    source.show &&
+    reply?.explanation.annotations.some((mark) => mark.type !== "model3d");
   const suggested =
     source.kind === "sample"
       ? nextDemoQuestion(source.id, reply?.question ?? "")
@@ -150,12 +152,12 @@ function ReplyPanel({
         <button
           type="button"
           className="settings-button"
-          aria-label={`Buddy settings, ${connection.provider === "demo" ? "Demo mode" : providerNames[connection.provider]}`}
+          aria-label={`Buddy settings, ${provider === "demo" ? "Demo mode" : providerNames[provider]}`}
           title="Buddy settings"
           onClick={settings}
         >
           <Settings2 size={15} />
-          {connection.provider === "demo" ? "Demo mode" : providerNames[connection.provider]}
+          {provider === "demo" ? "Demo mode" : providerNames[provider]}
           <ChevronDown size={14} />
         </button>
       </div>
@@ -189,6 +191,17 @@ function ReplyPanel({
                 View in 3D
               </button>
             )}
+            {drawable && (
+              <button
+                type="button"
+                className="model-button"
+                onClick={study.showOnScreen}
+                title="Draw these marks over the app you captured"
+              >
+                <PencilLine size={17} />
+                Show on screen
+              </button>
+            )}
             <ReadButton text={reply.explanation.answer} voice={voice} />
           </div>
         )}
@@ -198,16 +211,16 @@ function ReplyPanel({
           {error}
         </p>
       )}
-      {suggested && !pending && !error && connection.provider === "demo" && (
+      {suggested && !pending && !error && provider === "demo" && (
         <button type="button" className="suggestion" onClick={() => ask(suggested)}>
           <CornerDownRight size={15} />
           {suggested}
         </button>
       )}
-      {connection.provider !== "demo" && !pending && (
+      {provider !== "demo" && !pending && (
         <p className="send-note">
           {reply?.mode === "demo" ? "Sample answer. " : ""}Sending shares one image with{" "}
-          {providerNames[connection.provider]}.
+          {providerNames[provider]}.
         </p>
       )}
       <Question
@@ -225,8 +238,13 @@ function ReplyPanel({
 
 type Panel = "settings" | "zoom" | "model" | null;
 
-export function Study() {
-  const study = useStudy();
+export function Study({
+  study,
+  settings,
+}: {
+  study: StudyState;
+  settings: (close: () => void) => ReactNode;
+}) {
   const [panel, setPanel] = useState<Panel>(null);
   const model = study.reply?.explanation.annotations.find((mark) => mark.type === "model3d");
   const [dragging, setDragging] = useState(false);
@@ -268,9 +286,7 @@ export function Study() {
           </div>
         )}
       </div>
-      {panel === "settings" && (
-        <Settings connection={study.connection} close={close} save={study.save} />
-      )}
+      {panel === "settings" && settings(close)}
       {panel === "zoom" && (
         <Dialog wide title={title} close={close}>
           <Screen study={study} />

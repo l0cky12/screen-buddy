@@ -1,47 +1,82 @@
-//! Screen Buddy native host: a floating pill window, a click-through annotation
-//! overlay, a global capture shortcut and native screen capture.
+//! Screen Buddy native host: the Buddy window with the lessons, a floating pill,
+//! a click-through annotation overlay, a global capture shortcut, native screen
+//! capture and key storage.
 //!
-//! The frontend (one `index.html` shared by both windows) distinguishes the
-//! windows by label; see [`app_windows`] for the labels and the commands module for
-//! the IPC surface.
+//! Each window loads its own page of the bundled frontend; see [`app_windows`]
+//! for the labels and the commands module for the IPC surface.
 
 pub mod app_windows;
+pub mod ask;
 pub mod capture;
 pub mod commands;
+pub mod connection;
+pub mod desktop;
+pub mod dictation;
 pub mod error;
+pub mod keys;
 pub mod monitor;
 pub mod overlay;
 pub mod panel;
+pub mod placement;
 pub mod shortcut;
 pub mod state;
 
-use tauri::Manager;
+use std::sync::Arc;
+
+use tauri::{Manager, WindowEvent};
 
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Must come first. Starting the app again brings the running one forward.
+    #[cfg(windows)]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
+        if let Err(error) = panel::set_visible(app, true).and(app_windows::open_main(app)) {
+            eprintln!("screen-buddy: could not bring the app forward: {error}");
+        }
+        desktop::broadcast(app);
+    }));
+    builder
         .plugin(shortcut::plugin())
-        .plugin(tauri_plugin_http::init())
         .manage(state::AppState::default())
+        .manage(ask::Requests::default())
+        .manage(Arc::new(dictation::Dictation::default()))
         .setup(|app| {
-            let handle = app.handle();
-            #[cfg(target_os = "linux")]
-            app_windows::prepare_gtk(handle)?;
-            panel::place_initially(handle);
-            handle.manage(shortcut::register(handle));
+            shortcut::enable(app.handle());
+            app_windows::create_all(app.handle())?;
             Ok(())
         })
         .on_window_event(|window, event| {
-            if window.label() == app_windows::MAIN && matches!(event, tauri::WindowEvent::Destroyed)
-            {
-                window.app_handle().exit(0);
+            let app = window.app_handle();
+            match event {
+                WindowEvent::CloseRequested { api, .. } => {
+                    if app_windows::hide_instead_of_closing(app, window.label()) {
+                        api.prevent_close();
+                    } else {
+                        app.exit(0);
+                    }
+                    desktop::broadcast(app);
+                }
+                WindowEvent::Focused(true) if window.label() == app_windows::MAIN => {
+                    app_windows::main_focused(app);
+                }
+                _ => {}
             }
         })
         .invoke_handler(tauri::generate_handler![
-            shortcut::shortcut_available,
+            commands::load_desktop,
             commands::capture_screen,
-            commands::set_panel_open,
             commands::show_annotations,
             commands::hide_annotations,
+            commands::set_panel_open,
+            commands::set_pill_visible,
+            commands::open_main,
+            commands::enable_shortcut,
+            commands::use_provider,
+            commands::forget_key,
+            commands::ask_provider,
+            commands::cancel_request,
+            commands::dictate,
+            commands::stop_dictation,
             commands::quit_app,
         ])
         .run(tauri::generate_context!())

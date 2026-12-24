@@ -28,6 +28,7 @@ interface QuestionProps {
   cancel: () => void;
   pending: boolean;
   placeholder?: string;
+  autoFocus?: boolean;
 }
 
 export function Question({
@@ -38,6 +39,7 @@ export function Question({
   cancel,
   pending,
   placeholder = "Ask about this screen…",
+  autoFocus = false,
 }: QuestionProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const listening = voice.state === "listening";
@@ -58,6 +60,7 @@ export function Question({
         <textarea
           aria-label="Your question"
           autoComplete="off"
+          autoFocus={autoFocus}
           value={value}
           ref={ref}
           placeholder={listening ? "Listening…" : placeholder}

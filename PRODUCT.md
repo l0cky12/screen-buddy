@@ -16,8 +16,8 @@ keep working.
 
 ## Constraints
 
-The Next.js web app runs on Vercel. The Windows companion uses Tauri 2. Both use
-the same TypeScript annotation format. The project is independent and MIT licensed.
+The Next.js web app runs on Vercel. The Windows app uses Tauri 2 and works on its
+own, without the website. Both use the same study screen and annotation format. The project is independent and MIT licensed.
 The examples need no account or API key. The app should explain when an image will
 leave the device. A provider key is optional and belongs to the student or the host.
 

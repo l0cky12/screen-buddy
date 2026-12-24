@@ -1,25 +1,25 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import type { Annotation, Explanation, Mode, Point } from "@screen-buddy/annotations";
-import { ProviderError } from "@screen-buddy/annotations/providers";
-import { useVoice, type Connection, type Still } from "@screen-buddy/ui";
-import * as native from "./native";
+import type { Annotation, Point } from "@screen-buddy/annotations";
+import { explainDemo } from "@screen-buddy/annotations/demo";
+import { useVoice, type Reply } from "@screen-buddy/ui";
+import * as native from "../native";
+import { useDesktop } from "../useDesktop";
 
-type Reply = { question: string; explanation: Explanation; mode: Mode };
+const message = (issue: unknown) =>
+  issue instanceof Error ? issue.message : "Screen Buddy hit a problem. Try again.";
 
 export function useCompanion() {
+  const desktop = useDesktop();
   const [open, setOpen] = useState(false);
   const [modal, setModal] = useState<"model" | "settings" | null>(null);
-  const [shortcut, setShortcut] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [picture, setPicture] = useState<Still | null>(null);
+  const [picture, setPicture] = useState<native.Screenshot | null>(null);
   const [focus, setFocus] = useState<Point>();
   const [reply, setReply] = useState<Reply | null>(null);
   const [draft, setDraft] = useState("");
-  const [connection, setConnection] = useState<Connection>({ provider: "demo" });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [visible, setVisible] = useState(false);
-  const voice = useVoice();
+  const voice = useVoice(native.listen);
   const job = useRef<AbortController | null>(null);
   const capturing = useRef(false);
   const drawing = useRef(Promise.resolve());
@@ -32,28 +32,43 @@ export function useCompanion() {
     setPending(false);
   }
 
+  /** Drops whatever the student was asking or listening to. */
+  function interrupt() {
+    cancel();
+    voice.stop();
+    setError("");
+  }
+
+  /** Draws on the real screen, or takes the drawing down when `annotations` is empty. */
   function display(annotations: Annotation[]) {
     // A new capture must wait for any preceding show/hide before it hides the windows.
     drawing.current = drawing.current
-      .then(() => native.draw(annotations))
-      .then(() => setVisible(annotations.length > 0))
-      .catch(() => {
-        setError("Can’t update the screen overlay. You can still use the preview.");
-      });
+      .then(() =>
+        annotations.length && picture ? native.showMarks(annotations, picture) : native.hideMarks(),
+      )
+      .catch((issue) => setError(message(issue)));
     return drawing.current;
   }
 
   async function resize(next: boolean) {
     try {
-      await native.setOpen(next);
+      await native.setPanelOpen(next);
       if (!next) {
         voice.stop();
         setModal(null);
       }
       setOpen(next);
-    } catch {
-      setError("Couldn’t resize the window. Try opening Screen Buddy again.");
+    } catch (issue) {
+      setError(message(issue));
     }
+  }
+
+  function reset() {
+    interrupt();
+    setReply(null);
+    setPicture(null);
+    setFocus(undefined);
+    setDraft("");
   }
 
   async function capture() {
@@ -61,19 +76,12 @@ export function useCompanion() {
     capturing.current = true;
     setModal(null);
     setBusy(true);
-    cancel();
-    voice.stop();
-    setError("");
-    setReply(null);
-    setPicture(null);
-    setFocus(undefined);
-    setDraft("");
+    reset();
     try {
-      await display([]);
-      const still = await native.capture();
-      setPicture(still);
-    } catch (failure) {
-      setError(typeof failure === "string" ? failure : "Couldn’t capture your screen. Try again.");
+      await drawing.current;
+      setPicture(await native.captureScreen());
+    } catch (issue) {
+      setError(message(issue));
     } finally {
       if (!open) await resize(true);
       setBusy(false);
@@ -83,15 +91,7 @@ export function useCompanion() {
 
   const onShortcut = useEffectEvent(() => void capture());
   useEffect(() => {
-    void native
-      .shortcutAvailable()
-      .then(setShortcut)
-      .catch(() => setShortcut(false));
-    const unsubscribe = native.subscribe(
-      "capture-requested",
-      () => onShortcut(),
-      () => setShortcut(false),
-    );
+    const unsubscribe = native.onCaptureRequested(() => onShortcut());
     return () => {
       unsubscribe();
       job.current?.abort();
@@ -99,58 +99,53 @@ export function useCompanion() {
   }, []);
 
   function clear() {
-    cancel();
-    voice.stop();
-    setError("");
-    setReply(null);
-    setPicture(null);
-    setDraft("");
-    setFocus(undefined);
+    reset();
     void display([]);
   }
 
   function mark(point: Point) {
+    interrupt();
     setFocus(point);
     setReply(null);
-    setError("");
-    voice.stop();
     void display([]);
   }
 
-  function save(next: Connection) {
-    cancel();
-    voice.stop();
-    setError("");
-    setConnection(next);
+  async function openSettings() {
+    if (!open) await resize(true);
+    setModal("settings");
+  }
+
+  /** Continues in the full window with the same screenshot and answer. */
+  async function openMain() {
+    interrupt();
+    try {
+      await native.openMain(
+        picture ? { screenshot: picture, reply: reply ?? undefined } : undefined,
+      );
+      if (open) await resize(false);
+    } catch (issue) {
+      setError(message(issue));
+    }
   }
 
   async function ask(question: string) {
     if (!picture || capturing.current) return;
-    cancel();
-    voice.stop();
-    setError("");
+    interrupt();
     const request = new AbortController();
     job.current = request;
     setPending(true);
+    const { provider } = desktop;
     try {
-      const explanation = await native.answer(
-        question,
-        picture.url,
-        focus,
-        connection,
-        request.signal,
-      );
+      const explanation =
+        provider === "demo"
+          ? explainDemo(question, undefined, focus)
+          : await native.explain({ provider, image: picture.url, question }, request.signal);
       if (request.signal.aborted) return;
-      setReply({ question, explanation, mode: connection.provider });
+      setReply({ question, explanation, mode: provider });
       setDraft("");
       await display(explanation.annotations.filter((item) => item.type !== "model3d"));
-    } catch (failure) {
-      if (!request.signal.aborted)
-        setError(
-          failure instanceof ProviderError
-            ? failure.message
-            : "Buddy couldn’t explain this screen. Try again.",
-        );
+    } catch (issue) {
+      if (!request.signal.aborted) setError(message(issue));
     } finally {
       if (job.current === request) {
         job.current = null;
@@ -160,11 +155,11 @@ export function useCompanion() {
   }
 
   return {
+    desktop,
     open,
     resize,
     modal,
     setModal,
-    shortcut,
     busy,
     capture,
     picture,
@@ -176,10 +171,10 @@ export function useCompanion() {
     setDraft,
     pending,
     error,
-    visible,
     display,
-    connection,
-    save,
+    interrupt,
+    openSettings,
+    openMain,
     voice,
     marks,
     model,

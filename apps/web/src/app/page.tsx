@@ -1,6 +1,6 @@
 import { ArrowUpRight, Download, Laptop } from "lucide-react";
 import { Buddy } from "@screen-buddy/ui";
-import { Study } from "./Study";
+import { WebStudy } from "./WebStudy";
 
 const repo = "https://github.com/l0cky12/screen-buddy";
 
@@ -63,7 +63,7 @@ export default function Home() {
       </header>
       <main>
         <Heading />
-        <Study />
+        <WebStudy />
         <section className="guide" aria-labelledby="how">
           <div>
             <h2 id="how">How it works</h2>
@@ -100,7 +100,8 @@ export default function Home() {
             <h2 id="windows">Study across apps</h2>
             <p>
               On Windows, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> to capture
-              your screen. Buddy draws over the app you’re using.
+              your screen. Buddy draws over the app you’re using. Every lesson here also works in
+              the Windows app without a connection.
             </p>
             <a
               className="sb-secondary"

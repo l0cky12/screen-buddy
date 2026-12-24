@@ -1,13 +1,15 @@
-//! The floating pill ('main' window): initial placement and expand/collapse.
+//! The floating pill ('pill' window): placement, visibility and expand/collapse.
 
 use tauri::{AppHandle, PhysicalPosition, PhysicalSize, WebviewWindow};
 
-use crate::app_windows;
+use crate::app_windows::{self, PILL};
 use crate::error::AppError;
 use crate::monitor::{self, MonitorGeometry};
+use crate::placement;
 use crate::state::AppState;
 
-const COLLAPSED_LOGICAL: (f64, f64) = (310.0, 62.0);
+// The same width, so the buttons stay under the pointer when the panel opens.
+const COLLAPSED_LOGICAL: (f64, f64) = (410.0, 62.0);
 const EXPANDED_LOGICAL: (f64, f64) = (410.0, 600.0);
 const MARGIN_LOGICAL: f64 = 24.0;
 
@@ -18,27 +20,16 @@ fn physical_size(logical: (f64, f64), scale_factor: f64) -> PhysicalSize<u32> {
     )
 }
 
+/// The bottom right corner, clear of the title bars and the middle of the screen.
 fn initial_origin(bounds: &MonitorGeometry) -> PhysicalPosition<i32> {
     let pill = physical_size(COLLAPSED_LOGICAL, bounds.scale_factor);
-    let centre = bounds.position.x + (bounds.size.width as i32 - pill.width as i32) / 2;
-    let top = bounds.position.y + (MARGIN_LOGICAL * bounds.scale_factor).round() as i32;
-    PhysicalPosition::new(centre, top)
-}
-
-fn expanded_origin(
-    current: PhysicalPosition<i32>,
-    size: PhysicalSize<u32>,
-    bounds: &MonitorGeometry,
-) -> PhysicalPosition<i32> {
-    // The starter annotation points to the centre. Leave that area clear,
-    // unless the student has already put the pill somewhere else.
-    let initial = initial_origin(bounds);
-    if initial.x.abs_diff(current.x) > 1 || initial.y.abs_diff(current.y) > 1 {
-        return current;
-    }
     let margin = (MARGIN_LOGICAL * bounds.scale_factor).round() as i32;
     let right = bounds.position.x + bounds.size.width as i32;
-    PhysicalPosition::new(right - size.width as i32 - margin, current.y)
+    let bottom = bounds.position.y + bounds.size.height as i32;
+    PhysicalPosition::new(
+        right - pill.width as i32 - margin,
+        bottom - pill.height as i32 - margin,
+    )
 }
 
 fn place(
@@ -61,18 +52,47 @@ fn place(
     Ok(())
 }
 
-/// Puts the collapsed pill at the top centre of the primary monitor.
+/// Puts the collapsed pill in the corner of the primary monitor and shows it.
 pub fn place_initially(app: &AppHandle) {
     let result = (|| -> Result<(), AppError> {
-        let window = app_windows::get(app, app_windows::MAIN)?;
+        let window = app_windows::get(app, PILL)?;
         let bounds = monitor::work_area(&monitor::primary_monitor(app)?);
         let size = physical_size(COLLAPSED_LOGICAL, bounds.scale_factor);
         let (position, size) = monitor::fit_within(initial_origin(&bounds), size, &bounds);
-        place(&window, position, size)
+        place(&window, position, size)?;
+        window.show()?;
+        Ok(())
     })();
     if let Err(error) = result {
         eprintln!("screen-buddy: could not place the pill window: {error}");
     }
+}
+
+/// Shows the pill above everything else, moving it back onto a screen if the one
+/// it was on is gone, or hides it.
+pub fn set_visible(app: &AppHandle, visible: bool) -> Result<(), AppError> {
+    let window = app_windows::get(app, PILL)?;
+    if !visible {
+        window.hide()?;
+        return Ok(());
+    }
+    let bounds = current_work_area(app, &window)?;
+    let (current, size) = (window.outer_position()?, window.outer_size()?);
+    let (position, size) = monitor::fit_within(current, size, &bounds);
+    if position != current {
+        place(&window, position, size)?;
+    }
+    if !window.is_visible()? {
+        window.show()?;
+    }
+    placement::raise(&window)
+}
+
+fn current_work_area(app: &AppHandle, window: &WebviewWindow) -> Result<MonitorGeometry, AppError> {
+    Ok(monitor::work_area(&match window.current_monitor()? {
+        Some(monitor) => monitor,
+        None => monitor::primary_monitor(app)?,
+    }))
 }
 
 /// Where the window goes after resizing: expanding remembers the collapsed
@@ -96,11 +116,8 @@ fn target_origin(
 }
 
 pub fn set_open(app: &AppHandle, state: &AppState, open: bool) -> Result<(), AppError> {
-    let window = app_windows::get(app, app_windows::MAIN)?;
-    let bounds = monitor::work_area(&match window.current_monitor()? {
-        Some(monitor) => monitor,
-        None => monitor::primary_monitor(app)?,
-    });
+    let window = app_windows::get(app, PILL)?;
+    let bounds = current_work_area(app, &window)?;
     let logical = if open {
         EXPANDED_LOGICAL
     } else {
@@ -108,11 +125,6 @@ pub fn set_open(app: &AppHandle, state: &AppState, open: bool) -> Result<(), App
     };
     let size = physical_size(logical, window.scale_factor()?);
     let origin = target_origin(state, open, window.outer_position()?);
-    let origin = if open {
-        expanded_origin(origin, size, &bounds)
-    } else {
-        origin
-    };
     let (position, size) = monitor::fit_within(origin, size, &bounds);
 
     place(&window, position, size)?;
@@ -137,12 +149,12 @@ mod tests {
             size: PhysicalSize::new(2560, 1440),
             scale_factor: 2.0,
         };
-        let size = physical_size(EXPANDED_LOGICAL, bounds.scale_factor);
-        let centre = initial_origin(&bounds);
-        assert_eq!(centre, at(-1590, 48));
-        assert_eq!(expanded_origin(centre, size, &bounds), at(-868, 48));
-        let moved = at(-2050, 111);
-        assert_eq!(expanded_origin(moved, size, &bounds), moved);
+        let corner = initial_origin(&bounds);
+        assert_eq!(corner, at(-868, 1268));
+        let expanded = physical_size(EXPANDED_LOGICAL, bounds.scale_factor);
+        let (position, _) = monitor::fit_within(corner, expanded, &bounds);
+        assert_eq!(position, at(-868, 240));
+        assert!(position.x > bounds.position.x + bounds.size.width as i32 / 2);
     }
 
     #[test]

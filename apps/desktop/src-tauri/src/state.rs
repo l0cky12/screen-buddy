@@ -16,7 +16,7 @@ pub struct PanelAnchor {
 #[derive(Default)]
 pub struct AppState {
     capturing: AtomicBool,
-    captured_monitor: Mutex<Option<MonitorGeometry>>,
+    marked: Mutex<Option<MonitorGeometry>>,
     panel: Mutex<PanelAnchor>,
 }
 
@@ -44,13 +44,13 @@ impl AppState {
         Ok(CaptureGuard(&self.capturing))
     }
 
-    /// Monitor of the most recent successful capture; annotations are drawn over it.
-    pub fn captured_monitor(&self) -> Option<MonitorGeometry> {
-        *lock(&self.captured_monitor)
+    /// The display that currently shows annotations, if any.
+    pub fn marked(&self) -> Option<MonitorGeometry> {
+        *lock(&self.marked)
     }
 
-    pub fn set_captured_monitor(&self, geometry: MonitorGeometry) {
-        *lock(&self.captured_monitor) = Some(geometry);
+    pub fn set_marked(&self, display: Option<MonitorGeometry>) {
+        *lock(&self.marked) = display;
     }
 
     pub fn panel(&self) -> MutexGuard<'_, PanelAnchor> {

@@ -6,6 +6,8 @@ export const providers = ["openai", "anthropic"] as const;
 export const MAX_QUESTION_CHARS = 800;
 export const MAX_IMAGE_CHARS = 3_200_000;
 export const MAX_REQUEST_BYTES = MAX_IMAGE_CHARS + 8192;
+/** Printable ASCII, so a key always fits in one header. */
+export const API_KEY_PATTERN = /^[!-~]{8,512}$/;
 
 const fraction = z.number().min(0).max(1);
 const length = fraction.positive();
