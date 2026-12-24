@@ -1,0 +1,31 @@
+# dependencies and builds
+node_modules/
+.next/
+dist/
+out/
+target/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tauri writes these on every build
+apps/desktop/src-tauri/gen/
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.vercel/
+
+# editors and OS files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Local evidence and browser tests
+.audit/
+playwright-report/
+test-results/
+blob-report/
