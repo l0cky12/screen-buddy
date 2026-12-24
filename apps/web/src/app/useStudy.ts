@@ -89,6 +89,13 @@ export function useStudy() {
   const video = useRef<HTMLVideoElement>(null);
   const voice = useVoice();
   const stopVoice = voice.stop;
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
+      // Private browsing and restrictive storage policies can block registration.
+      void navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }, []);
+
   const cancel = useCallback(() => {
     job.current?.abort();
     job.current = null;

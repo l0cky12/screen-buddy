@@ -7,3 +7,4 @@ package-lock.json
 playwright-report
 test-results
 apps/desktop/src-tauri/gen
+apps/web/public/sw.js

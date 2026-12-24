@@ -10,6 +10,7 @@ export default defineConfig([
     "**/dist/**",
     "**/src-tauri/**",
     "**/next-env.d.ts",
+    "apps/web/public/sw.js",
     ".audit/**",
     "coverage/**",
     "playwright-report/**",

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const desktop = "http://127.0.0.1:38108";
+const desktop = "http://127.0.0.1:18308";
 
 // Exercise the production desktop bundle in Chromium with the narrow native IPC contract.
 // Window placement, real shortcuts and capture still need an OS-level smoke test.
