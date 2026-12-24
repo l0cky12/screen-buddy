@@ -209,9 +209,9 @@ test("dragging a zoomed screenshot pans it without selecting a new point", async
   const after = (await image.boundingBox())!;
   expect(Math.abs(after.x - before.x + 120)).toBeLessThan(1);
   expect(Math.abs(after.y - before.y + 40)).toBeLessThan(1);
-  await expect(dialog.locator(".focus-ring")).toHaveCount(0);
+  await expect(dialog.locator(".sb-spot")).toHaveCount(0);
   await page.mouse.click(middle.x, middle.y);
-  await expect(dialog.locator(".focus-ring")).toBeVisible();
+  await expect(dialog.locator(".sb-spot")).toBeVisible();
   const point = { x: (middle.x - after.x) / after.width, y: (middle.y - after.y) / after.height };
   await page.keyboard.press("Escape");
   await page.getByLabel("Your question").fill("Mark this spot");
@@ -220,4 +220,38 @@ test("dragging a zoomed screenshot pans it without selecting a new point", async
   const mark = (await page.locator(".sb-cursor").boundingBox())!;
   expect(Math.abs(mark.x - rect.x - rect.width * point.x)).toBeLessThan(2);
   expect(Math.abs(mark.y - rect.y - rect.height * point.y)).toBeLessThan(2);
+});
+
+test("a keyboard user can mark an uploaded image, then remove it and return to the lesson", async ({
+  page,
+}, info) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Math", exact: true }).click();
+  await page.getByLabel("Choose screenshot").setInputFiles("apps/web/public/samples/science.webp");
+  const picker = page.getByRole("button", { name: "Mark a spot on this screenshot" });
+  await picker.press("ArrowRight");
+  await picker.press("Shift+ArrowUp");
+  await expect(page.getByRole("status").filter({ hasText: "55% across, 49% down" })).toHaveCount(
+    1,
+    { timeout: 2500 },
+  );
+  await page.getByRole("button", { name: "Mark this spot" }).click();
+  const box = (await picker.boundingBox())!;
+  const pointer = (await page.locator(".sb-cursor").boundingBox())!;
+  expect(Math.abs(pointer.x - box.x - box.width * 0.55)).toBeLessThan(2);
+  expect(Math.abs(pointer.y - box.y - box.height * 0.49)).toBeLessThan(2);
+  await page.locator(".study").screenshot({ path: info.outputPath("marked-phone.png") });
+  const clear = page.getByRole("button", { name: "Clear image" });
+  const hide = (await page.getByRole("button", { name: "Hide marks" }).boundingBox())!;
+  expect((await clear.boundingBox())!.x).toBeGreaterThan(hide.x + hide.width);
+  await page.getByLabel("Your question").fill("An unsent question");
+  await clear.click();
+  await expect(page.getByAltText("Uploaded screenshot")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /both roots/ })).toBeVisible();
+  await expect(page.getByLabel("Your question")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Math", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
 });

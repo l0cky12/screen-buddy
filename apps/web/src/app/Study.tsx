@@ -77,11 +77,7 @@ function Toolbar({ study }: { study: StudyState }) {
           </span>
         </button>
         {source.kind === "live" ? (
-          <button
-            type="button"
-            className="sb-primary stop-share"
-            onClick={() => choose({ kind: "sample", id: "science" })}
-          >
+          <button type="button" className="sb-primary stop-share" onClick={study.discard}>
             <Square size={14} fill="currentColor" />
             Stop sharing
           </button>
@@ -141,8 +137,11 @@ function ReplyPanel({
   const { source, connection, reply, voice, draft, setDraft, ask, cancel, pending, error } = study;
   const model = reply?.explanation.annotations.find((mark) => mark.type === "model3d");
   const lesson = source.kind === "sample" ? lessons[source.id] : null;
-  const suggested =
-    lesson && (reply?.question === lesson.followUp ? lesson.question : lesson.followUp);
+  const suggested = lesson
+    ? reply?.question === lesson.followUp
+      ? lesson.question
+      : lesson.followUp
+    : source.kind === "image" && !reply && (study.focus ? "Mark this spot" : "Mark the center");
   return (
     <section className="reply" aria-label="Buddy’s explanation">
       <div className="reply-top">

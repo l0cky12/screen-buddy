@@ -98,6 +98,7 @@ export function useStudy() {
   const [focus, setFocus] = useState<Point>();
   const job = useRef<AbortController | null>(null);
   const sourceJob = useRef(0);
+  const lastLesson = useRef<SampleId>(initial.id);
   const video = useRef<HTMLVideoElement>(null);
   const voice = useVoice();
   const stopVoice = voice.stop;
@@ -128,6 +129,7 @@ export function useStudy() {
       cancel();
       stopVoice();
       setBusy(false);
+      if (next.kind === "sample") lastLesson.current = next.id;
       setSource(next);
       setReply(next.kind === "sample" ? preview(next.id) : null);
       setDraft("");
@@ -138,13 +140,17 @@ export function useStudy() {
     [cancel, stopVoice],
   );
 
+  const discard = useCallback(() => {
+    choose({ kind: "sample", id: lastLesson.current });
+  }, [choose]);
+
   useEffect(() => {
     if (source.kind !== "live") return;
     const element = video.current!;
     element.srcObject = source.stream;
     const track = source.stream.getVideoTracks()[0];
     const ended = () => {
-      choose(initial);
+      discard();
       setError("Screen sharing ended. No frame was sent.");
     };
     // Firefox can end playback when the stream goes inactive without
@@ -158,7 +164,7 @@ export function useStudy() {
       element.srcObject = null;
       stopTracks(source.stream);
     };
-  }, [source, choose]);
+  }, [source, discard]);
 
   const upload = useCallback(
     async (file: File) => {
@@ -276,6 +282,7 @@ export function useStudy() {
   }
 
   function mark(point: Point) {
+    setError("");
     setFocus(point);
     setReply(null);
     setHidden(false);
@@ -300,6 +307,7 @@ export function useStudy() {
     voice,
     cancel,
     choose,
+    discard,
     share,
     capture,
     upload,

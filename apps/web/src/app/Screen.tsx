@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { Camera, Expand, Eye, EyeOff } from "lucide-react";
+import { Camera, Expand, Eye, EyeOff, Trash2 } from "lucide-react";
 import { lessons } from "@screen-buddy/annotations/demo";
-import { Overlay } from "@screen-buddy/ui";
+import { Overlay, SpotPicker } from "@screen-buddy/ui";
 import { ZoomView } from "./ZoomView";
 import { imageUrl, type StudyState } from "./useStudy";
 
@@ -39,32 +39,9 @@ export function Screen({ study, expand }: { study: StudyState; expand?: () => vo
         draggable={false}
         loading="eager"
       />
-      {canMark && (
-        <button
-          type="button"
-          className="pick-point"
-          aria-label="Mark a spot on this screenshot"
-          onClick={(event) => {
-            const rect = event.currentTarget.getBoundingClientRect();
-            mark(
-              event.detail
-                ? {
-                    x: (event.clientX - rect.x) / rect.width,
-                    y: (event.clientY - rect.y) / rect.height,
-                  }
-                : { x: 0.5, y: 0.5 },
-            );
-          }}
-        />
-      )}
+      {canMark && <SpotPicker point={focus} preview={!reply} mark={mark} />}
       {!hidden && !pending && marks.length > 0 && (
         <Overlay key={reply?.question} annotations={marks} />
-      )}
-      {canMark && focus && !reply && (
-        <span
-          className="focus-ring"
-          style={{ left: focus.x * 100 + "%", top: focus.y * 100 + "%" }}
-        />
       )}
     </div>
   );
@@ -85,6 +62,11 @@ export function Screen({ study, expand }: { study: StudyState; expand?: () => vo
     <div className="stage" data-controls-below={separateControls}>
       {picture}
       {visibility}
+      {source.kind === "image" && (
+        <button type="button" className="stage-button discard" onClick={study.discard}>
+          <Trash2 size={15} /> Clear image
+        </button>
+      )}
       <button
         type="button"
         className="stage-button expand"

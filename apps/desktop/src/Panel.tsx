@@ -20,6 +20,7 @@ import {
   Question,
   ReadButton,
   Settings,
+  SpotPicker,
 } from "@screen-buddy/ui";
 import { useCompanion, type Companion } from "./useCompanion";
 import { quit } from "./native";
@@ -86,29 +87,7 @@ function Preview({ buddy }: { buddy: Companion }) {
         }}
       >
         <img src={picture.url} alt="Captured primary screen" draggable={false} />
-        {canMark && (
-          <button
-            className="pick"
-            aria-label="Mark a spot on this screenshot"
-            onClick={(event) => {
-              const rect = event.currentTarget.getBoundingClientRect();
-              mark(
-                event.detail
-                  ? {
-                      x: (event.clientX - rect.x) / rect.width,
-                      y: (event.clientY - rect.y) / rect.height,
-                    }
-                  : { x: 0.5, y: 0.5 },
-              );
-            }}
-          />
-        )}
-        {canMark && focus && !reply && (
-          <span
-            className="picked"
-            style={{ left: focus.x * 100 + "%", top: focus.y * 100 + "%" }}
-          />
-        )}
+        {canMark && <SpotPicker point={focus} preview={!reply} mark={mark} />}
         {marks.length > 0 && <Overlay annotations={marks} key={reply?.question} />}
       </div>
     </div>

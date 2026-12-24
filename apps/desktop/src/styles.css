@@ -182,25 +182,6 @@ kbd {
   height: 100%;
   user-select: none;
 }
-.pick {
-  position: absolute;
-  inset: 0;
-  cursor: crosshair;
-}
-.pick:focus-visible {
-  outline-offset: -4px;
-}
-.picked {
-  position: absolute;
-  pointer-events: none;
-  translate: -50% -50%;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 3px solid white;
-  box-shadow: 0 1px 5px #28215275;
-}
 .sb-dialog {
   padding: 19px;
 }

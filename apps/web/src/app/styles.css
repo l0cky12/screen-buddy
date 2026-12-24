@@ -288,22 +288,6 @@ footer a:hover {
   bottom: 19px;
   transform: translateX(-50%);
 }
-.pick-point {
-  position: absolute;
-  inset: 0;
-  cursor: crosshair;
-}
-.focus-ring {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 4px solid white;
-  background: var(--accent);
-  box-shadow: 0 1px 6px #251c5699;
-  pointer-events: none;
-}
 .stage-button {
   position: absolute;
   bottom: 16px;
@@ -326,6 +310,9 @@ footer a:hover {
 }
 .toggle {
   left: 17px;
+}
+.discard {
+  right: 62px;
 }
 .expand {
   right: 17px;
@@ -759,6 +746,10 @@ footer span {
     left: 9px;
     gap: 5px;
     padding: 0 8px;
+  }
+  .discard {
+    right: 48px;
+    padding-inline: 8px;
   }
   .expand {
     right: 9px;

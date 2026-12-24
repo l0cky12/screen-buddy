@@ -36,6 +36,7 @@ Visit [localhost:3000](http://localhost:3000). For a production build, stop the 
 
 - Select **Share screen** to open the browser picker. Choose a tab, window or screen. Screen Buddy requests video only. **Capture frame** freezes one still and stops sharing. Sending a question during the preview also captures one frame and stops sharing.
 - **Upload image**, paste or drop a PNG, JPEG or WebP up to 15 MiB. Screenshots are converted to JPEG with a maximum long edge of 1,920 pixels.
+- In demo mode, tap the image or select it with Tab. Arrow keys move the spot by 5% of the image. Hold Shift for 1% steps, or press Home to center it. Choose **Mark this spot** to see the annotation. **Clear image** drops the screenshot and draft and reopens your previous lesson.
 - Type a question or select the microphone to dictate an editable draft. Press Enter to send or Shift+Enter for a new line. There is no automatic submission after dictation.
 - Use a supported browser on HTTPS or localhost for sharing. If the picker or microphone is unavailable, upload a screenshot and type. Browser and operating system speech services may process audio or text online.
 
