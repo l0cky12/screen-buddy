@@ -126,6 +126,9 @@ test("the desktop shortcut captures once, previews before asking, and clears mar
   await page.getByRole("button", { name: /Mark a spot/ }).click({ position: { x: 50, y: 100 } });
   await page.getByRole("button", { name: "Mark this spot" }).click();
   await expect(page.getByRole("button", { name: "Hide marks" })).toBeVisible();
+  const read = (await page.getByRole("button", { name: "Read aloud" }).boundingBox())!;
+  const composer = (await page.locator(".ask").boundingBox())!;
+  expect(read.y + read.height).toBeLessThanOrEqual(composer.y);
   expect(await calls(page, "show_annotations")).toEqual([
     {
       annotations: [

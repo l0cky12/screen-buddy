@@ -13,11 +13,11 @@ Ask a question about what you see. Screen Buddy draws the answer over a screensh
 Open the web app. The first lesson explains why Earth’s inner core stays solid at about 5,500°C. It needs no login, key or permission.
 
 1. Select **Solid iron** on the diagram to open its note. Try **Hide marks** to check the original. Use **Expand image** for details. Zoom with the + and − buttons, then drag or scroll to pan.
-2. Ask “Why is the outer core liquid?” and watch the marks move. **Read aloud** speaks the answer when a voice is available.
+2. Ask “Why is the outer core liquid?” and watch the marks move. Select the suggested question to work through the lesson, including how scientists use seismic waves to study Earth. **Read aloud** speaks the answer when a voice is available.
 3. Open **View in 3D**. Drag the cutaway, use the arrow keys or press the rotation buttons. **Home** resets the angle. **Explore models** also has a cube, a square pyramid, a sphere, a cylinder, a cone and a schematic atom.
 4. Switch to **Math** to find the roots of a quadratic, **Code** to fix a Python loop or **Apps** to share notes with read-only access.
 
-Demo mode matches questions to built-in lessons. On your own screenshot it can mark a spot or show a model. Choose a provider for questions that need the image interpreted. After the first visit to a production build, browsers that allow service workers can reopen the lessons offline. The cache contains the app shell, fonts, model texture and sample images.
+Demo mode uses keywords to match questions to 19 built-in explanations. On your own screenshot it can mark a spot or show a model. Choose a provider for questions that need the image interpreted. After the first visit to a production build, browsers that allow service workers can reopen the lessons offline. The cache contains the app shell, fonts, model texture and sample images.
 
 ## Run the web app
 

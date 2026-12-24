@@ -15,7 +15,7 @@ import {
   Settings2,
   Square,
 } from "lucide-react";
-import { lessons, sampleIds } from "@screen-buddy/annotations/demo";
+import { lessons, nextDemoQuestion, sampleIds } from "@screen-buddy/annotations/demo";
 import {
   AnnotationNotes,
   Buddy,
@@ -136,12 +136,10 @@ function ReplyPanel({
 }) {
   const { source, connection, reply, voice, draft, setDraft, ask, cancel, pending, error } = study;
   const model = reply?.explanation.annotations.find((mark) => mark.type === "model3d");
-  const lesson = source.kind === "sample" ? lessons[source.id] : null;
-  const suggested = lesson
-    ? reply?.question === lesson.followUp
-      ? lesson.question
-      : lesson.followUp
-    : source.kind === "image" && !reply && (study.focus ? "Mark this spot" : "Mark the center");
+  const suggested =
+    source.kind === "sample"
+      ? nextDemoQuestion(source.id, reply?.question ?? "")
+      : source.kind === "image" && !reply && (study.focus ? "Mark this spot" : "Mark the center");
   return (
     <section className="reply" aria-label="Buddy’s explanation">
       <div className="reply-top">

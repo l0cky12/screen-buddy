@@ -144,7 +144,10 @@ function Explanation({ buddy }: { buddy: Companion }) {
         <>
           <p>Demo mode can mark a spot or show a model. Choose an AI provider to read the image.</p>
           <div className="tools">
-            <button className="model" onClick={() => buddy.ask("Mark this spot")}>
+            <button
+              className="model"
+              onClick={() => buddy.ask(focus ? "Mark this spot" : "Mark the center")}
+            >
               Mark {focus ? "this spot" : "the center"}
             </button>
             <button className="model" onClick={() => buddy.ask("Show me a cube")}>

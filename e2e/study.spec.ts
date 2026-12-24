@@ -57,6 +57,14 @@ test("switches examples and teaches follow-ups offline", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Why is the outer core liquid?" }).click();
   await expect(page.getByText(/magnetic field/)).toBeVisible();
+  await page.getByRole("button", { name: "How do we know what’s inside?" }).click();
+  await expect(page.getByText(/seismic waves/i)).toBeVisible();
+  await page.getByLabel("Your question").fill("Where is the best pizza?");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".answer")).toContainText("Demo mode");
+  await expect(page.locator(".sb-ink")).toHaveCount(0);
+  await page.getByRole("button", { name: "Why is the outer core liquid?" }).click();
+  await expect(page.locator(".sb-ink")).toBeVisible();
   for (const [name, expected, next] of [
     ["Math", "Both roots", "Where is the vertex?"],
     ["Code", "loop crash", "How would you rewrite it?"],

@@ -8,9 +8,9 @@ interface Lesson {
   title: string;
   alt: string;
   question: string;
-  followUp: string;
+  topic: RegExp;
   explanation: Explanation;
-  variations: [RegExp, Explanation][];
+  followUps: { question: string; pattern: RegExp; explanation: Explanation }[];
 }
 
 const point = (x: number, y: number): Point => ({ x: x / 720, y: y / 450 });
@@ -91,7 +91,7 @@ export const lessons: Record<SampleId, Lesson> = {
     title: "Earth’s layers",
     alt: "A cutaway of Earth. The crust covers the mantle. The orange outer core surrounds the yellow inner core.",
     question: "Why is the inner core solid?",
-    followUp: "Why is the outer core liquid?",
+    topic: /inner|core|iron|pressur|melt|solid|earth|planet|center|centre/i,
     explanation: {
       answer:
         "It’s all about pressure. The weight of the layers above squeezes the iron so tightly that it stays solid, even at around 5,500°C.",
@@ -104,10 +104,11 @@ export const lessons: Record<SampleId, Lesson> = {
         earth,
       ],
     },
-    variations: [
-      [
-        /outer|liquid|magnet/i,
-        {
+    followUps: [
+      {
+        question: "Why is the outer core liquid?",
+        pattern: /outer|magnet|^(?!.*inner).*liquid/i,
+        explanation: {
           answer:
             "The outer core is under less pressure. Its iron can flow, and as Earth rotates, that moving metal generates our magnetic field.",
           annotations: [
@@ -118,34 +119,58 @@ export const lessons: Record<SampleId, Lesson> = {
             earth,
           ],
         },
-      ],
-      [
-        /mantle|tectonic|plate/i,
-        {
+      },
+      {
+        question: "How do we know what’s inside?",
+        pattern:
+          /seismic|earthquake|waves?|how (do|can) (we|you|scientists) (know|tell|see)|evidence/i,
+        explanation: {
+          answer:
+            "Earthquakes send seismic waves through Earth. Shear waves can’t travel through liquid, so the places they never reach reveal a liquid outer core.",
+          annotations: [
+            circle(351, 219, 36, 48),
+            arrow(501, 181, 388, 210),
+            card(
+              547,
+              155,
+              "Waves stop here",
+              "A liquid can’t carry the sideways motion of a shear wave.",
+            ),
+            earth,
+          ],
+        },
+      },
+      {
+        question: "How does the mantle move?",
+        pattern: /mantle|tectonic|plates?\b/i,
+        explanation: {
           answer:
             "The mantle is mostly solid rock. Over millions of years, hot rock creeps upward and cooler rock sinks. That slow motion helps move the plates above.",
           annotations: [box(529, 136, 96, 41), pointer(399, 184), circle(392, 175, 36, 34), earth],
         },
-      ],
-      [
-        /crust|surface|thin/i,
-        {
+      },
+      {
+        question: "How thick is the crust?",
+        pattern: /crust|surface|\bthin(ner)?\b/i,
+        explanation: {
           answer:
-            "The crust is the thin, rocky skin we live on. It’s generally thinner under the oceans than under continents. The drawing makes it thicker so you can see it.",
+            "The crust is a thin layer of rock. It’s about 5 to 10 km thick under oceans and up to 70 km under continents. The diagram exaggerates its thickness.",
           annotations: [circle(391, 103, 25, 25), pointer(398, 119), box(530, 54, 76, 40), earth],
         },
-      ],
-      [
-        /temperature|how hot|degrees/i,
-        {
+      },
+      {
+        question: "How hot is the center?",
+        pattern: /temperature|how hot|degrees/i,
+        explanation: {
           answer:
             "Estimates put the center of Earth near 5,500°C. That’s close to the temperature at the Sun’s visible surface. Pressure keeps the inner core solid.",
           annotations: [circle(282, 224, 48, 48), pointer(301, 242), earth],
         },
-      ],
-      [
-        /layers|label|structure|diagram|what is this|how many|show me/i,
-        {
+      },
+      {
+        question: "Can I see all the layers?",
+        pattern: /layer|label|structure|diagram|how many|cutaway|3d/i,
+        explanation: {
           answer: modelLibrary.earth[2],
           annotations: [
             box(526, 48, 150, 318),
@@ -154,7 +179,7 @@ export const lessons: Record<SampleId, Lesson> = {
             earth,
           ],
         },
-      ],
+      },
     ],
   },
   math: {
@@ -162,7 +187,7 @@ export const lessons: Record<SampleId, Lesson> = {
     title: "Solving a quadratic",
     alt: "The graph of y equals x squared minus four x plus three crosses the horizontal axis at one and three.",
     question: "How do I find both roots?",
-    followUp: "Where is the vertex?",
+    topic: /quadratic|root|parabola|graph|equation|solv|cross|x.intercept|zero|plotted|dots/i,
     explanation: {
       answer:
         "Set y to zero. The quadratic factors into (x − 1)(x − 3). Either factor can equal zero, so the roots are x = 1 and x = 3. The dots show both crossings.",
@@ -174,10 +199,11 @@ export const lessons: Record<SampleId, Lesson> = {
         card(332, 230, "Roots", "At both crossings the height is zero."),
       ],
     },
-    variations: [
-      [
-        /vertex|minimum|turn|symmetr|lowest/i,
-        {
+    followUps: [
+      {
+        question: "Where is the vertex?",
+        pattern: /vertex|minimum|turning|symmetr|lowest/i,
+        explanation: {
           answer:
             "The roots are 1 and 3. Their midpoint is x = 2. Substitute 2 into the equation to get 4 − 8 + 3 = −1, so the vertex is (2, −1).",
           annotations: [
@@ -187,10 +213,11 @@ export const lessons: Record<SampleId, Lesson> = {
             pointer(511, 392),
           ],
         },
-      ],
-      [
-        /factor|split|multiply|simpl/i,
-        {
+      },
+      {
+        question: "How do I factor it?",
+        pattern: /factor|split|multiply|simpl|expand/i,
+        explanation: {
           answer:
             "Look for two numbers that multiply to 3 and add to −4. They’re −1 and −3. Expanding (x − 1)(x − 3) gives x² − 4x + 3 again.",
           annotations: [
@@ -200,15 +227,16 @@ export const lessons: Record<SampleId, Lesson> = {
             ...roots,
           ],
         },
-      ],
-      [
-        /intercept.*y|y.intercept|vertical axis/i,
-        {
+      },
+      {
+        question: "What is the y-intercept?",
+        pattern: /intercept.*y\b|y.intercept|vertical axis/i,
+        explanation: {
           answer:
             "Set x to zero for the y-intercept. Both terms containing x vanish, leaving y = 3. Look where the curve meets the vertical axis.",
           annotations: [circle(410, 200, 22, 22), pointer(416, 209), arrow(523, 164, 437, 189)],
         },
-      ],
+      },
     ],
   },
   code: {
@@ -216,7 +244,7 @@ export const lessons: Record<SampleId, Lesson> = {
     title: "Python list indexing",
     alt: "A Python loop uses range of len of topics plus one. Line four raises IndexError because the list index is out of range.",
     question: "Why does this loop crash?",
-    followUp: "How would you rewrite it?",
+    topic: /loop|python|crash|fix|bug|code|items?|list|index|topics|print|output/i,
     explanation: {
       answer:
         "The list has three items, so its last index is 2. Adding 1 makes the loop try index 3. Remove the + 1 and the loop stops after the last item.",
@@ -228,10 +256,11 @@ export const lessons: Record<SampleId, Lesson> = {
         box(28, 374, 425, 39),
       ],
     },
-    variations: [
-      [
-        /rewrite|clean|direct|better|simpl|alternative/i,
-        {
+    followUps: [
+      {
+        question: "How would you rewrite it?",
+        pattern: /rewrite|clean|direct|better|simpl|alternative/i,
+        explanation: {
           answer:
             "Loop over the values directly. Write “for topic in topics:” and indent “print(topic)” below it. Python gives you one value at a time, so you don’t need an index.",
           annotations: [
@@ -240,15 +269,30 @@ export const lessons: Record<SampleId, Lesson> = {
             card(575, 142, "Loop over values", "Use the item itself instead of a position."),
           ],
         },
-      ],
-      [
-        /range|indexing|zero|start|length/i,
-        {
+      },
+      {
+        question: "What does IndexError mean?",
+        pattern: /indexerror|exception|traceback|line (4|four)|error message/i,
+        explanation: {
+          answer:
+            "Python tried to read a position that doesn’t exist. Line 4 fails when i reaches 3. The extra step comes from + 1 on the line above.",
+          annotations: [
+            box(28, 374, 425, 39),
+            box(93, 198, 260, 37),
+            pointer(289, 224),
+            card(534, 225, "Check the index", "The last item, biology, is at position 2."),
+          ],
+        },
+      },
+      {
+        question: "Where does range stop?",
+        pattern: /range|indexing|zero|start|length|\blen\b/i,
+        explanation: {
           answer:
             "range stops just before its upper bound. For three items, range(3) gives 0, 1 and 2. With + 1, it produces an extra index of 3.",
           annotations: [box(206, 155, 274, 40), arrow(531, 279, 439, 199), pointer(439, 180)],
         },
-      ],
+      },
     ],
   },
   workflow: {
@@ -256,7 +300,7 @@ export const lessons: Record<SampleId, Lesson> = {
     title: "Sharing biology notes",
     alt: "A sharing dialog shows Anyone with the link, a Viewer menu, and a Copy link button.",
     question: "How do I share a read-only link?",
-    followUp: "Who can see my notes?",
+    topic: /shar(e|ing)|read.only|view(ing|er)?|copy|link|notes|send/i,
     explanation: {
       answer:
         "Keep the permission set to Viewer, then choose Copy link. Anyone who gets this link can read the notes. For private work, share only with specific people.",
@@ -268,10 +312,11 @@ export const lessons: Record<SampleId, Lesson> = {
         card(566, 215, "View only", "Readers can’t change the original document."),
       ],
     },
-    variations: [
-      [
-        /private|who|access|restrict|safe/i,
-        {
+    followUps: [
+      {
+        question: "Who can see my notes?",
+        pattern: /private|who (can|has)|access|restrict|safe|public|sign.in/i,
+        explanation: {
           answer:
             "Right now, anyone with the link can open the notes without signing in. Change General access to Restricted and invite the people you choose before sharing private work.",
           annotations: [
@@ -280,18 +325,45 @@ export const lessons: Record<SampleId, Lesson> = {
             card(491, 205, "Check access", "Viewer prevents edits, but the link is still public."),
           ],
         },
-      ],
-      [
-        /edit|write|permission|role/i,
-        {
+      },
+      {
+        question: "How do I stop sharing?",
+        pattern: /stop|revoke|turn off|disable|unshare|remove/i,
+        explanation: {
+          answer:
+            "Change Anyone with the link to Restricted. Then check the list of people you invited. They may still have access through their own accounts.",
+          annotations: [
+            box(107, 230, 338, 92),
+            pointer(260, 278),
+            card(527, 210, "Two ways in", "Check both link access and individual invitations."),
+          ],
+        },
+      },
+      {
+        question: "Can viewers edit the file?",
+        pattern: /edit|write|permission|role/i,
+        explanation: {
           answer:
             "The Viewer menu controls what people can do. An Editor can change the original, so limit access to people you trust before giving them that role.",
           annotations: [box(489, 261, 122, 58), pointer(583, 290)],
         },
-      ],
+      },
     ],
   },
 };
+
+function matchTopic(lesson: Lesson, question: string) {
+  return lesson.followUps.findIndex(({ pattern }) => pattern.test(question));
+}
+
+export function nextDemoQuestion(sample: SampleId, question: string): string {
+  const lesson = lessons[sample];
+  const index = matchTopic(lesson, question);
+  return lesson.followUps[index + 1]?.question ?? lesson.question;
+}
+
+const generalQuestion =
+  /^(please |can you |could you )?(help|what is this|show me|explain)( me| this| it| please)?[.!?]*$/i;
 
 export function explainDemo(question: string, sample?: SampleId, focus?: Point): Explanation {
   const concept = question
@@ -300,8 +372,15 @@ export function explainDemo(question: string, sample?: SampleId, focus?: Point):
   if (concept) return { answer: modelLibrary[concept][2], annotations: [demoModel(concept)] };
   if (sample) {
     const lesson = lessons[sample];
-    const variation = lesson.variations.find(([pattern]) => pattern.test(question));
-    return variation?.[1] ?? lesson.explanation;
+    const followUp = lesson.followUps[matchTopic(lesson, question)];
+    if (followUp) return followUp.explanation;
+    if (lesson.topic.test(question) || generalQuestion.test(question)) return lesson.explanation;
+    if (!/\bearth\b/i.test(question)) {
+      return {
+        answer: `Demo mode has a few built-in answers for “${lesson.title}”. Try the suggested question below or choose an AI provider in settings for other questions.`,
+        annotations: [],
+      };
+    }
   }
   if (/\b(earth|crust|mantle|core)\b/i.test(question)) {
     return { answer: modelLibrary.earth[2], annotations: [earth] };
@@ -310,8 +389,9 @@ export function explainDemo(question: string, sample?: SampleId, focus?: Point):
   const x = Math.max(0.125, Math.min(0.875, target.x));
   const y = Math.max(0.125, Math.min(0.875, target.y));
   return {
-    answer:
-      "Demo mode can mark a spot, but it can’t read your screenshot. Try describing the part in the box in your own words. For an explanation of the image, choose an AI provider in settings.",
+    answer: /^mark (this spot|the center)$/i.test(question)
+      ? "Look inside the box. What do you recognize? Try explaining it in your own words."
+      : "Demo mode can mark a spot, but it can’t read your screenshot. Choose an AI provider in settings to explain the image.",
     annotations: [
       { type: "box", x: x - 0.125, y: y - 0.125, width: 0.25, height: 0.25 },
       { type: "pointer", ...target },
@@ -320,7 +400,7 @@ export function explainDemo(question: string, sample?: SampleId, focus?: Point):
         x,
         y: y < 0.5 ? y + 0.22 : y - 0.22,
         title: "Start here",
-        body: "What do you recognize? Which part is new?",
+        body: "Tap a different part of the screenshot to move this mark.",
       },
     ],
   };
