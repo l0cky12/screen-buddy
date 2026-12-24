@@ -1,0 +1,72 @@
+name: Check Screen Buddy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint, typecheck, test and build both frontends
+        run: npm run check
+        env:
+          OPENAI_API_KEY: screen-buddy-ci-openai-canary
+          ANTHROPIC_API_KEY: screen-buddy-ci-anthropic-canary
+      - name: Keep server settings out of public files
+        run: |
+          test -s apps/web/public/sw.js
+          test -s apps/web/.next/server/app/index.html
+          if grep -raEl 'screen-buddy-ci-(openai|anthropic)-canary' apps/web/.next/static apps/web/.next/server/app/*.html apps/web/public apps/desktop/dist; then
+            echo "A test provider key leaked into client output."
+            exit 1
+          fi
+      - run: npx playwright install chromium
+      - run: npm run test:e2e
+      - name: Save browser failure traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-failures
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  linux:
+    runs-on: ubuntu-24.04
+    container: rust:1-bookworm
+    timeout-minutes: 30
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install GTK and WebKit development files
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libxdo-dev
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - name: Test Linux capture and window geometry
+        run: cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml

@@ -1,0 +1,171 @@
+//! The floating pill ('main' window): initial placement and expand/collapse.
+
+use tauri::{AppHandle, PhysicalPosition, PhysicalSize, WebviewWindow};
+
+use crate::app_windows;
+use crate::error::AppError;
+use crate::monitor::{self, MonitorGeometry};
+use crate::state::AppState;
+
+const COLLAPSED_LOGICAL: (f64, f64) = (310.0, 62.0);
+const EXPANDED_LOGICAL: (f64, f64) = (410.0, 600.0);
+const MARGIN_LOGICAL: f64 = 24.0;
+
+fn physical_size(logical: (f64, f64), scale_factor: f64) -> PhysicalSize<u32> {
+    PhysicalSize::new(
+        (logical.0 * scale_factor).round() as u32,
+        (logical.1 * scale_factor).round() as u32,
+    )
+}
+
+fn initial_origin(bounds: &MonitorGeometry) -> PhysicalPosition<i32> {
+    let pill = physical_size(COLLAPSED_LOGICAL, bounds.scale_factor);
+    let centre = bounds.position.x + (bounds.size.width as i32 - pill.width as i32) / 2;
+    let top = bounds.position.y + (MARGIN_LOGICAL * bounds.scale_factor).round() as i32;
+    PhysicalPosition::new(centre, top)
+}
+
+fn expanded_origin(
+    current: PhysicalPosition<i32>,
+    size: PhysicalSize<u32>,
+    bounds: &MonitorGeometry,
+) -> PhysicalPosition<i32> {
+    // The starter annotation points to the centre. Leave that area clear,
+    // unless the student has already put the pill somewhere else.
+    let initial = initial_origin(bounds);
+    if initial.x.abs_diff(current.x) > 1 || initial.y.abs_diff(current.y) > 1 {
+        return current;
+    }
+    let margin = (MARGIN_LOGICAL * bounds.scale_factor).round() as i32;
+    let right = bounds.position.x + bounds.size.width as i32;
+    PhysicalPosition::new(right - size.width as i32 - margin, current.y)
+}
+
+fn place(
+    window: &WebviewWindow,
+    position: PhysicalPosition<i32>,
+    size: PhysicalSize<u32>,
+) -> Result<(), AppError> {
+    #[cfg(target_os = "linux")]
+    {
+        // GTK uses the requested size as the natural size of a fixed window.
+        // Leaving it unspecified gives even a collapsed pill a 200px minimum.
+        use gtk::prelude::WidgetExt;
+        let logical = size.to_logical::<i32>(window.scale_factor()?);
+        window
+            .gtk_window()?
+            .set_size_request(logical.width, logical.height);
+    }
+    window.set_size(size)?;
+    window.set_position(position)?;
+    Ok(())
+}
+
+/// Puts the collapsed pill at the top centre of the primary monitor.
+pub fn place_initially(app: &AppHandle) {
+    let result = (|| -> Result<(), AppError> {
+        let window = app_windows::get(app, app_windows::MAIN)?;
+        let bounds = monitor::work_area(&monitor::primary_monitor(app)?);
+        let size = physical_size(COLLAPSED_LOGICAL, bounds.scale_factor);
+        let (position, size) = monitor::fit_within(initial_origin(&bounds), size, &bounds);
+        place(&window, position, size)
+    })();
+    if let Err(error) = result {
+        eprintln!("screen-buddy: could not place the pill window: {error}");
+    }
+}
+
+/// Where the window goes after resizing: expanding remembers the collapsed
+/// origin; collapsing restores it if the user has not moved the window since.
+fn target_origin(
+    state: &AppState,
+    open: bool,
+    current: PhysicalPosition<i32>,
+) -> PhysicalPosition<i32> {
+    let mut anchor = state.panel();
+    if open {
+        anchor.collapsed_origin.get_or_insert(current);
+        return current;
+    }
+    let collapsed = anchor.collapsed_origin.take();
+    let expanded = anchor.expanded_origin.take();
+    match (collapsed, expanded) {
+        (Some(collapsed), Some(expanded)) if expanded == current => collapsed,
+        _ => current,
+    }
+}
+
+pub fn set_open(app: &AppHandle, state: &AppState, open: bool) -> Result<(), AppError> {
+    let window = app_windows::get(app, app_windows::MAIN)?;
+    let bounds = monitor::work_area(&match window.current_monitor()? {
+        Some(monitor) => monitor,
+        None => monitor::primary_monitor(app)?,
+    });
+    let logical = if open {
+        EXPANDED_LOGICAL
+    } else {
+        COLLAPSED_LOGICAL
+    };
+    let size = physical_size(logical, window.scale_factor()?);
+    let origin = target_origin(state, open, window.outer_position()?);
+    let origin = if open {
+        expanded_origin(origin, size, &bounds)
+    } else {
+        origin
+    };
+    let (position, size) = monitor::fit_within(origin, size, &bounds);
+
+    place(&window, position, size)?;
+    if open {
+        state.panel().expanded_origin = Some(position);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn at(x: i32, y: i32) -> PhysicalPosition<i32> {
+        PhysicalPosition::new(x, y)
+    }
+
+    #[test]
+    fn the_default_panel_leaves_the_centre_clear_at_high_dpi() {
+        let bounds = MonitorGeometry {
+            position: at(-2560, 0),
+            size: PhysicalSize::new(2560, 1440),
+            scale_factor: 2.0,
+        };
+        let size = physical_size(EXPANDED_LOGICAL, bounds.scale_factor);
+        let centre = initial_origin(&bounds);
+        assert_eq!(centre, at(-1590, 48));
+        assert_eq!(expanded_origin(centre, size, &bounds), at(-868, 48));
+        let moved = at(-2050, 111);
+        assert_eq!(expanded_origin(moved, size, &bounds), moved);
+    }
+
+    #[test]
+    fn collapsing_restores_the_origin_when_the_window_was_not_moved() {
+        let state = AppState::default();
+        assert_eq!(target_origin(&state, true, at(100, 900)), at(100, 900));
+        state.panel().expanded_origin = Some(at(100, 480));
+        assert_eq!(target_origin(&state, false, at(100, 480)), at(100, 900));
+    }
+
+    #[test]
+    fn collapsing_keeps_the_position_after_the_user_dragged_the_window() {
+        let state = AppState::default();
+        target_origin(&state, true, at(100, 900));
+        state.panel().expanded_origin = Some(at(100, 480));
+        assert_eq!(target_origin(&state, false, at(300, 200)), at(300, 200));
+    }
+
+    #[test]
+    fn expanding_twice_keeps_the_first_collapsed_origin() {
+        let state = AppState::default();
+        target_origin(&state, true, at(100, 900));
+        target_origin(&state, true, at(100, 480));
+        assert_eq!(state.panel().collapsed_origin, Some(at(100, 900)));
+    }
+}

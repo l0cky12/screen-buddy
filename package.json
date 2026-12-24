@@ -1,0 +1,42 @@
+{
+  "name": "screen-buddy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @screen-buddy/web",
+    "build": "npm run build -w @screen-buddy/web",
+    "start": "npm run start -w @screen-buddy/web",
+    "desktop": "npm run tauri -w @screen-buddy/desktop -- dev",
+    "build:desktop": "npm run build -w @screen-buddy/desktop",
+    "package:windows": "npm run tauri -w @screen-buddy/desktop -- build --ci -- --locked",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.tests.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run build:desktop",
+    "samples": "node --experimental-strip-types scripts/samples.mts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}
