@@ -1,0 +1,37 @@
+//! Screen Buddy native host: a floating pill window, a click-through annotation
+//! overlay, a global capture shortcut and native screen capture.
+//!
+//! The frontend (one `index.html` shared by both windows) distinguishes the
+//! windows by label; see [`app_windows`] for the labels and the commands module for
+//! the IPC surface.
+
+pub mod app_windows;
+pub mod capture;
+pub mod commands;
+pub mod error;
+pub mod monitor;
+pub mod overlay;
+pub mod panel;
+pub mod shortcut;
+pub mod state;
+
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(shortcut::plugin())
+        .manage(state::AppState::default())
+        .setup(|app| {
+            let handle = app.handle();
+            panel::place_initially(handle);
+            shortcut::register(handle);
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::capture_screen,
+            commands::set_panel_open,
+            commands::show_annotations,
+            commands::hide_annotations,
+            commands::quit_app,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running Screen Buddy");
+}
