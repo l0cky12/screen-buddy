@@ -3,11 +3,13 @@ import { buildVisionPrompt, type ExplainRequest } from "./index";
 import {
   ANTHROPIC_ENDPOINT,
   DEFAULT_MODELS,
+  explainThrough,
   inspectImage,
   OPENAI_ENDPOINT,
   parseExplanation,
   ProviderError,
   requestExplanation,
+  type Send,
 } from "./providers";
 
 const dataUrl = (type: string, bytes: number[]) =>
@@ -393,5 +395,20 @@ describe("inspectImage", () => {
     expect(inspectImage("data:image/png;base64,AAAA")).toBeNull();
     expect(inspectImage("data:text/html;base64," + btoa("<script>alert(1)</script>"))).toBeNull();
     expect(inspectImage("")).toBeNull();
+  });
+});
+
+describe("explainThrough", () => {
+  it("hands the host a finished request and checks the reply like any other", async () => {
+    const send = vi.fn<Send>(async () => reply(anthropicReply(JSON.stringify(explanation))));
+    await expect(explainThrough(request({ provider: "anthropic" }), send)).resolves.toEqual(
+      explanation,
+    );
+    const [provider, body] = send.mock.calls[0]!;
+    expect(provider).toBe("anthropic");
+    expect(JSON.parse(body)).toMatchObject({ model: DEFAULT_MODELS.anthropic });
+
+    const refused = await fail(explainThrough(request(), async () => reply({}, 401)));
+    expect(refused.status).toBe(401);
   });
 });

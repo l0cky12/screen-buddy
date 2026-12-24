@@ -1,4 +1,5 @@
 import {
+  API_KEY_PATTERN,
   buildVisionPrompt,
   explainRequestSchema,
   explanationSchema,
@@ -19,15 +20,14 @@ export const ANTHROPIC_ENDPOINT = "https://api.anthropic.com/v1/messages";
 export const PROVIDER_TIMEOUT_MS = 55_000;
 const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_OUTPUT_TOKENS = 6000;
-const KEY_PATTERN = /^[\x21-\x7e]{8,512}$/;
 const MODEL_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,99}$/;
 
-export type ExplainOptions = {
-  apiKey: string;
-  model?: string;
-  fetch?: typeof fetch;
-  signal?: AbortSignal;
-};
+type CallOptions = { model?: string; signal?: AbortSignal };
+
+/** Delivers a request body to a provider and returns its raw reply. */
+export type Send = (provider: Provider, body: string, signal: AbortSignal) => Promise<Response>;
+
+export type ExplainOptions = CallOptions & { apiKey: string; fetch?: typeof fetch };
 
 /**
  * A failure that is safe to show to a person: the message is fixed, friendly and
@@ -199,69 +199,90 @@ export function parseExplanation(text: string): Explanation {
   return result.data;
 }
 
-type Call = { url: string; headers: Record<string, string>; body: unknown };
-
-function buildCall(
+function buildBody(
   provider: Provider,
   request: ExplainRequest,
   image: { mediaType: string; data: string },
-  options: { apiKey: string; model: string },
-): Call {
+  model: string,
+): unknown {
   const system = buildVisionPrompt();
   const question = `Student question:\n${request.question}`;
   if (provider === "openai") {
     return {
-      url: OPENAI_ENDPOINT,
-      headers: { authorization: `Bearer ${options.apiKey}` },
-      body: {
-        model: options.model,
-        instructions: system,
-        input: [
-          {
-            role: "user",
-            content: [
-              { type: "input_text", text: question },
-              { type: "input_image", image_url: request.image },
-            ],
-          },
-        ],
-        text: { format: { type: "json_object" } },
-        max_output_tokens: MAX_OUTPUT_TOKENS,
-        store: false,
-      },
-    };
-  }
-  return {
-    url: ANTHROPIC_ENDPOINT,
-    headers: { "x-api-key": options.apiKey, "anthropic-version": "2023-06-01" },
-    body: {
-      model: options.model,
-      max_tokens: MAX_OUTPUT_TOKENS,
-      system,
-      messages: [
+      model,
+      instructions: system,
+      input: [
         {
           role: "user",
           content: [
-            {
-              type: "image",
-              source: { type: "base64", media_type: image.mediaType, data: image.data },
-            },
-            { type: "text", text: question },
+            { type: "input_text", text: question },
+            { type: "input_image", image_url: request.image },
           ],
         },
       ],
-    },
+      text: { format: { type: "json_object" } },
+      max_output_tokens: MAX_OUTPUT_TOKENS,
+      store: false,
+    };
+  }
+  return {
+    model,
+    max_tokens: MAX_OUTPUT_TOKENS,
+    system,
+    messages: [
+      {
+        role: "user",
+        content: [
+          {
+            type: "image",
+            source: { type: "base64", media_type: image.mediaType, data: image.data },
+          },
+          { type: "text", text: question },
+        ],
+      },
+    ],
   };
 }
 
+function direct(apiKey: string, send: typeof fetch): Send {
+  return (provider, body, signal) => {
+    const key = typeof apiKey === "string" ? apiKey.trim() : "";
+    if (!API_KEY_PATTERN.test(key)) throw new ProviderError("Add a valid API key first.", 401);
+    const headers: Record<string, string> =
+      provider === "openai"
+        ? { authorization: `Bearer ${key}` }
+        : { "x-api-key": key, "anthropic-version": "2023-06-01" };
+    return send(provider === "openai" ? OPENAI_ENDPOINT : ANTHROPIC_ENDPOINT, {
+      method: "POST",
+      headers: { ...headers, "content-type": "application/json" },
+      body,
+      redirect: "error",
+      signal,
+    });
+  };
+}
+
+/** Asks OpenAI or Anthropic with a key this process holds. See {@link explainThrough}. */
+export function requestExplanation(
+  request: ExplainRequest,
+  { apiKey, fetch: send, ...options }: ExplainOptions,
+): Promise<Explanation> {
+  return explainThrough(
+    request,
+    direct(apiKey, send ?? ((input, init) => globalThis.fetch(input, init))),
+    options,
+  );
+}
+
 /**
- * Asks OpenAI or Anthropic to explain an image and returns validated teaching annotations.
- * Pass `fetch` to route the call through another HTTP client (for example Tauri's).
+ * Asks a provider to explain an image and returns validated teaching annotations. `send`
+ * owns the address and the key, so a host such as the desktop app can keep both out of here.
  * Throws {@link ProviderError} for every failure.
  */
-export async function requestExplanation(
+export async function explainThrough(
   request: ExplainRequest,
-  options: ExplainOptions,
+  send: Send,
+  options: CallOptions = {},
 ): Promise<Explanation> {
   const parsed = explainRequestSchema.safeParse(request);
   if (!parsed.success) {
@@ -271,24 +292,15 @@ export async function requestExplanation(
   const image = inspectImage(parsed.data.image);
   if (!image) throw new ProviderError("Use a PNG, JPEG or WebP screenshot.", 400);
 
-  const apiKey = typeof options.apiKey === "string" ? options.apiKey.trim() : "";
-  if (!KEY_PATTERN.test(apiKey)) throw new ProviderError("Add a valid API key first.", 401);
   const model = options.model?.trim() || DEFAULT_MODELS[provider];
   if (!MODEL_PATTERN.test(model)) throw new ProviderError("That model name is not valid.", 400);
 
-  const call = buildCall(provider, parsed.data, image, { apiKey, model });
+  const body = JSON.stringify(buildBody(provider, parsed.data, image, model));
   const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
-  const send = options.fetch ?? ((input, init) => globalThis.fetch(input, init));
 
   try {
-    const response = await send(call.url, {
-      method: "POST",
-      headers: { ...call.headers, "content-type": "application/json" },
-      body: JSON.stringify(call.body),
-      redirect: "error",
-      signal,
-    });
+    const response = await send(provider, body, signal);
     if (response.redirected || (response.status >= 300 && response.status < 400)) {
       await response.body?.cancel().catch(() => undefined);
       throw new ProviderError("The AI provider sent an unexpected response.", 502, response.status);

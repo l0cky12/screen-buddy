@@ -1,28 +1,35 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  explanationSchema,
-  type Explanation,
-  type Point,
-  type Mode,
+import type {
+  Annotation,
+  ExplainRequest,
+  Explanation,
+  Mode,
+  Point,
 } from "@screen-buddy/annotations";
 import { explainDemo, lessons, type SampleId } from "@screen-buddy/annotations/demo";
-import {
-  loadStill,
-  takeStill,
-  uploadStill,
-  useVoice,
-  type Connection,
-  type Still,
-} from "@screen-buddy/ui";
+import { loadStill, takeStill, uploadStill, type Still } from "../image";
+import { useVoice, type Listen } from "../voice";
 
-export type Picture = { kind: "sample"; id: SampleId } | ({ kind: "image"; name: string } & Still);
+/** A screenshot that knows how to draw marks back over the screen it came from. */
+export type Capture = Still & { show?: (marks: Annotation[]) => Promise<void> };
+export type Picture =
+  { kind: "sample"; id: SampleId } | ({ kind: "image"; name: string } & Capture);
 export type Source = Picture | { kind: "live"; stream: MediaStream };
-type Reply = { question: string; explanation: Explanation; mode: Mode };
+export type Reply = { question: string; explanation: Explanation; mode: Mode };
 
-export function imageUrl(source: Picture) {
-  return source.kind === "sample" ? `/samples/${source.id}.webp` : source.url;
+/** What the website and the desktop app each do in their own way. */
+export interface StudyHost {
+  /** Who answers questions. This package answers in demo mode. */
+  provider: Mode;
+  sampleUrl: (id: SampleId) => string;
+  /** Asks the provider. Rejects with an `Error` whose message can be shown to a person. */
+  explain: (request: ExplainRequest, signal: AbortSignal) => Promise<Explanation>;
+  /** Captures the screen natively. Without it, the browser's screen sharing is offered. */
+  capture?: () => Promise<Capture>;
+  /** Hears a question. Without it, the browser's speech recognition is used. */
+  listen?: Listen;
 }
 
 function preview(id: SampleId): Reply {
@@ -46,51 +53,11 @@ function sharingIssue(error: unknown) {
   return "Couldn’t start screen sharing. Try another tab or upload a screenshot.";
 }
 
-function hostError(status: number) {
-  if (status === 413) return "This image is too large for the server. Try a smaller screenshot.";
-  if (status === 408 || status === 504)
-    return "The server took too long to reply. Please try again.";
-  if (status === 429) return "The server is busy. Please try again in a minute.";
-  return "Buddy couldn’t answer that. Please try again.";
-}
-
-async function explainRemote(
-  connection: Exclude<Connection, { provider: "demo" }>,
-  picture: Picture,
-  question: string,
-  signal: AbortSignal,
-): Promise<Explanation> {
-  const image = picture.kind === "sample" ? (await loadStill(imageUrl(picture))).url : picture.url;
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
-  if (connection.apiKey) headers.Authorization = "Bearer " + connection.apiKey;
-  const response = await fetch("/api/explain", {
-    method: "POST",
-    headers,
-    redirect: "error",
-    signal,
-    body: JSON.stringify({ provider: connection.provider, question, image }),
-  });
-  // The hosting platform may return an HTML or plain-text error before the
-  // route runs. Never insert its response body into the explanation panel.
-  const body: unknown = response.headers.get("content-type")?.includes("application/json")
-    ? await response.json().catch(() => null)
-    : null;
-  if (!response.ok)
-    throw new Error(
-      body && typeof body === "object" && "error" in body && typeof body.error === "string"
-        ? body.error
-        : hostError(response.status),
-    );
-  const result = explanationSchema.safeParse(body);
-  if (!result.success) throw new Error("The answer was incomplete. Please try again.");
-  return result.data;
-}
-
-export function useStudy() {
+export function useStudy(host: StudyHost) {
+  const { provider } = host;
   const [source, setSource] = useState<Source>(initial);
   const [reply, setReply] = useState<Reply | null>(() => preview(initial.id));
   const [draft, setDraft] = useState("");
-  const [connection, setConnection] = useState<Connection>({ provider: "demo" });
   const [hidden, setHidden] = useState(false);
   const [pending, setPending] = useState("");
   const [error, setError] = useState("");
@@ -100,14 +67,8 @@ export function useStudy() {
   const sourceJob = useRef(0);
   const lastLesson = useRef<SampleId>(initial.id);
   const video = useRef<HTMLVideoElement>(null);
-  const voice = useVoice();
+  const voice = useVoice(host.listen);
   const stopVoice = voice.stop;
-  useEffect(() => {
-    if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      // Private browsing and restrictive storage policies can block registration.
-      void navigator.serviceWorker.register("/sw.js").catch(() => {});
-    }
-  }, []);
 
   const cancel = useCallback(() => {
     job.current?.abort();
@@ -124,14 +85,14 @@ export function useStudy() {
   );
 
   const choose = useCallback(
-    (next: Source) => {
+    (next: Source, answer?: Reply) => {
       sourceJob.current++;
       cancel();
       stopVoice();
       setBusy(false);
       if (next.kind === "sample") lastLesson.current = next.id;
       setSource(next);
-      setReply(next.kind === "sample" ? preview(next.id) : null);
+      setReply(next.kind === "sample" ? preview(next.id) : (answer ?? null));
       setDraft("");
       setError("");
       setFocus(undefined);
@@ -166,21 +127,33 @@ export function useStudy() {
     };
   }, [source, discard]);
 
-  const upload = useCallback(
-    async (file: File) => {
+  const load = useCallback(
+    async (name: string, take: () => Promise<Capture>, fallback: string) => {
       const current = ++sourceJob.current;
       setBusy(true);
       try {
-        const still = await uploadStill(file);
-        if (current === sourceJob.current)
-          choose({ kind: "image", name: "Uploaded screenshot", ...still });
+        const still = await take();
+        if (current === sourceJob.current) choose({ kind: "image", name, ...still });
       } catch (e) {
         if (current === sourceJob.current) {
-          setError(e instanceof Error ? e.message : "Choose another screenshot.");
+          setError(e instanceof Error ? e.message : fallback);
           setBusy(false);
         }
       }
     },
+    [choose],
+  );
+
+  const upload = useCallback(
+    (file: File) =>
+      load("Uploaded screenshot", () => uploadStill(file), "Choose another screenshot."),
+    [load],
+  );
+
+  /** Shows a screenshot, and its answer if there is one, that another window took. */
+  const open = useCallback(
+    (still: Capture, answer?: Reply) =>
+      choose({ kind: "image", name: "Screen capture", ...still }, answer),
     [choose],
   );
 
@@ -200,6 +173,8 @@ export function useStudy() {
   }, [upload]);
 
   async function share() {
+    if (host.capture)
+      return load("Screen capture", host.capture, "Couldn’t capture your screen. Try again.");
     if (!navigator.mediaDevices?.getDisplayMedia) {
       setError(
         "Screen sharing needs a supported browser on HTTPS or localhost. You can upload a screenshot instead.",
@@ -223,7 +198,7 @@ export function useStudy() {
     }
   }
 
-  function capture(): Picture | null {
+  function freeze(): Picture | null {
     const element = video.current;
     if (!element || element.readyState < 2) {
       setError("Wait for your screen preview, then try again.");
@@ -242,7 +217,7 @@ export function useStudy() {
   }
 
   async function ask(question: string) {
-    const picture = source.kind === "live" ? capture() : source;
+    const picture = source.kind === "live" ? freeze() : source;
     if (!picture) return;
     cancel();
     stopVoice();
@@ -253,11 +228,21 @@ export function useStudy() {
     setPending(question);
     try {
       const explanation =
-        connection.provider === "demo"
+        provider === "demo"
           ? explainDemo(question, picture.kind === "sample" ? picture.id : undefined, focus)
-          : await explainRemote(connection, picture, question, request.signal);
+          : await host.explain(
+              {
+                provider,
+                question,
+                image:
+                  picture.kind === "sample"
+                    ? (await loadStill(host.sampleUrl(picture.id))).url
+                    : picture.url,
+              },
+              request.signal,
+            );
       if (request.signal.aborted) return;
-      setReply({ question, explanation, mode: connection.provider });
+      setReply({ question, explanation, mode: provider });
       setDraft("");
     } catch (e) {
       if (request.signal.aborted) return;
@@ -274,11 +259,21 @@ export function useStudy() {
     }
   }
 
-  function save(next: Connection) {
+  /** Drops the current question, for example because the student switched provider. */
+  function interrupt() {
     cancel();
     stopVoice();
     setError("");
-    setConnection(next);
+  }
+
+  async function showOnScreen() {
+    if (source.kind !== "image" || !source.show || !reply) return;
+    setError("");
+    try {
+      await source.show(reply.explanation.annotations.filter((mark) => mark.type !== "model3d"));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Couldn’t draw on your screen. Try again.");
+    }
   }
 
   function mark(point: Point) {
@@ -291,11 +286,20 @@ export function useStudy() {
 
   return {
     source,
+    pictureUrl:
+      source.kind === "sample"
+        ? host.sampleUrl(source.id)
+        : source.kind === "image"
+          ? source.url
+          : "",
+    native: Boolean(host.capture),
     reply,
     draft,
     setDraft,
-    connection,
-    save,
+    provider,
+    interrupt,
+    open,
+    showOnScreen,
     hidden,
     setHidden,
     pending,
@@ -309,7 +313,7 @@ export function useStudy() {
     choose,
     discard,
     share,
-    capture,
+    freeze,
     upload,
     ask,
   };
