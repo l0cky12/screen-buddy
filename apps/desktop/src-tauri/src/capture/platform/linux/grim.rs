@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use image::RgbImage;
 
-use super::tools::{self, TempPng};
+use super::tools;
 use crate::monitor::MonitorGeometry;
 
 const TIMEOUT: Duration = Duration::from_secs(10);
@@ -25,10 +25,10 @@ fn region_argument(geometry: &MonitorGeometry) -> String {
 }
 
 pub fn capture(geometry: &MonitorGeometry) -> Result<RgbImage, String> {
-    let file = TempPng::new();
+    let file = tools::temp_png()?;
     let path = file.path().to_string_lossy();
     tools::run("grim", &["-g", &region_argument(geometry), &path], TIMEOUT)?;
-    file.read_rgb()
+    tools::read_png(file.path())
 }
 
 #[cfg(test)]

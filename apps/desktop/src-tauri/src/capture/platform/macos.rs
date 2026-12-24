@@ -4,9 +4,8 @@
 //! image of the desktop wallpaper only.
 
 use std::fs;
-use std::path::PathBuf;
 use std::process::Command;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 use image::{ImageFormat, RgbImage};
 
@@ -15,24 +14,24 @@ use crate::monitor::MonitorGeometry;
 
 pub const WINDOW_HIDE_SETTLE: Duration = Duration::from_millis(250);
 
-fn temp_png_path() -> PathBuf {
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |elapsed| elapsed.as_nanos());
-    std::env::temp_dir().join(format!("screen-buddy-{}-{nanos}.png", std::process::id()))
-}
-
 /// `-D 1` is the main display, which is the primary monitor.
 pub fn capture(_geometry: &MonitorGeometry) -> Result<RgbImage, CaptureError> {
-    let path = temp_png_path();
+    let file = tempfile::Builder::new()
+        .prefix("screen-buddy-")
+        .suffix(".png")
+        .tempfile()
+        .map_err(|error| {
+            CaptureError::Failed(format!("could not create a temporary screenshot: {error}"))
+        })?;
+    let path = file.path();
     let output = Command::new("screencapture")
         .args(["-x", "-t", "png", "-D", "1"])
-        .arg(&path)
+        .arg(path)
         .output()
         .map_err(|error| CaptureError::Failed(format!("could not run screencapture: {error}")))?;
 
-    let result = if output.status.success() {
-        fs::read(&path)
+    if output.status.success() {
+        fs::read(path)
             .map_err(|error| {
                 CaptureError::Failed(format!("could not read the screenshot: {error}"))
             })
@@ -49,7 +48,5 @@ pub fn capture(_geometry: &MonitorGeometry) -> Result<RgbImage, CaptureError> {
             output.status,
             String::from_utf8_lossy(&output.stderr).trim()
         )))
-    };
-    let _ = fs::remove_file(&path);
-    result
+    }
 }

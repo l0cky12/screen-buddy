@@ -2,44 +2,21 @@
 
 use std::fs;
 use std::io::{ErrorKind, Read};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::thread;
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant};
 
 use image::{ImageFormat, RgbImage};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(25);
 
-/// A scratch PNG path that is deleted on drop. It prefers `XDG_RUNTIME_DIR`
-/// (private to the user) over the shared temp directory.
-pub struct TempPng(PathBuf);
-
-impl TempPng {
-    pub fn new() -> Self {
-        let dir = std::env::var_os("XDG_RUNTIME_DIR")
-            .map(PathBuf::from)
-            .filter(|dir| dir.is_dir())
-            .unwrap_or_else(std::env::temp_dir);
-        let nanos = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map_or(0, |elapsed| elapsed.as_nanos());
-        Self(dir.join(format!("screen-buddy-{}-{nanos}.png", std::process::id())))
-    }
-
-    pub fn path(&self) -> &Path {
-        &self.0
-    }
-
-    pub fn read_rgb(&self) -> Result<RgbImage, String> {
-        read_png(&self.0)
-    }
-}
-
-impl Drop for TempPng {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.0);
-    }
+pub fn temp_png() -> Result<tempfile::NamedTempFile, String> {
+    tempfile::Builder::new()
+        .prefix("screen-buddy-")
+        .suffix(".png")
+        .tempfile()
+        .map_err(|error| format!("could not create a temporary screenshot: {error}"))
 }
 
 pub fn read_png(path: &Path) -> Result<RgbImage, String> {
