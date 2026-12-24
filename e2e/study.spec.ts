@@ -1,0 +1,111 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("the first lesson and its marks work at desktop, tablet and phone widths", async ({
+  page,
+}, testInfo) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.getByRole("heading", { name: "Why is the inner core solid?" })).toBeVisible();
+  await expect(page.getByText("It’s all about pressure.", { exact: false })).toBeVisible();
+  await page.locator(".picture img").evaluate((element: HTMLImageElement) => element.decode());
+  for (const [width, height] of [
+    [1440, 900],
+    [1280, 800],
+    [960, 768],
+    [768, 1024],
+    [390, 844],
+    [320, 700],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const image = await page.locator(".picture img").boundingBox();
+    const overlay = await page.locator(".sb-ink").boundingBox();
+    expect(image).toEqual(overlay);
+    expect(image!.width).toBeGreaterThan(width < 600 ? width * 0.85 : 430);
+    expect(Math.abs(image!.width / image!.height - 1.6)).toBeLessThan(0.02);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await page.screenshot({ path: testInfo.outputPath(`study-${width}.png`) });
+  }
+  await page.getByRole("button", { name: /Solid iron/ }).click();
+  await expect(page.getByText(/Extreme pressure keeps/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText(/Extreme pressure keeps/)).toBeHidden();
+  await page.getByRole("button", { name: "Hide marks" }).click();
+  await expect(page.locator(".sb-ink")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show marks" }).click();
+  await page.getByRole("button", { name: "Expand image" }).click();
+  await expect(page.getByRole("dialog").locator(".sb-ink")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("switches examples and teaches follow-ups offline", async ({ page }) => {
+  const remote: string[] = [];
+  page.on("request", (req) => {
+    if (req.url().includes("/api/")) remote.push(req.url());
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Why is the outer core liquid?" }).click();
+  await expect(page.getByText(/magnetic field/)).toBeVisible();
+  for (const [name, expected, next] of [
+    ["Math", "Both roots", "Where is the vertex?"],
+    ["Code", "loop crash", "How would you rewrite it?"],
+    ["Apps", "read-only link", "Who can see my notes?"],
+  ] as const) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.getByRole("heading", { name: new RegExp(expected, "i") })).toBeVisible();
+    await page.locator(".picture img").evaluate((element: HTMLImageElement) => element.decode());
+    await page.getByRole("textbox", { name: "Your question" }).fill(next);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { name: next })).toBeVisible();
+  }
+  expect(remote).toEqual([]);
+});
+
+test("the model draws real pixels, rotates and resets", async ({ page }, testInfo) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "View in 3D" }).click();
+  const canvas = page.locator("canvas");
+  await expect(canvas).toBeVisible();
+  await expect
+    .poll(() =>
+      canvas.evaluate(
+        (el: HTMLCanvasElement) =>
+          el.getContext("2d")!.getImageData(el.width / 2, el.height / 2, 1, 1).data[3],
+      ),
+    )
+    .toBe(255);
+  const original = await canvas.screenshot();
+  await page.screenshot({ path: testInfo.outputPath("globe.png") });
+  await canvas.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect.poll(async () => Buffer.compare(original, await canvas.screenshot())).not.toBe(0);
+  await page.getByRole("button", { name: "Reset rotation" }).click();
+  await expect.poll(async () => Buffer.compare(original, await canvas.screenshot())).toBe(0);
+  const bounds = (await canvas.boundingBox())!;
+  await page.mouse.move(bounds.x + 100, bounds.y + 100);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + 200, bounds.y + 130, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(async () => Buffer.compare(original, await canvas.screenshot())).not.toBe(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "View in 3D" })).toBeFocused();
+});
+
+test("the starter lesson has no automated WCAG A or AA violations", async ({ page }) => {
+  await page.goto("/");
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(
+    result.violations.map((rule) => ({
+      id: rule.id,
+      targets: rule.nodes.map((node) => [node.target, node.failureSummary]),
+    })),
+  ).toEqual([]);
+});
