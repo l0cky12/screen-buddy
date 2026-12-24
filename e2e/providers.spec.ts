@@ -242,3 +242,32 @@ test("long questions and edge callouts stay usable on a phone and on a laptop", 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
+
+test("forgetting the active key also stops using it if settings close without saving", async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route("**/api/explain", async (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: { providers: [] } });
+    requests++;
+    await route.fulfill({ json: { answer: "Remote", annotations: [] } });
+  });
+  await page.goto("/");
+  const dialog = await settings(page, "Anthropic");
+  await dialog.getByLabel("Anthropic API key").fill("example-anthropic-credential");
+  await dialog.getByLabel("Remember key on this device").check();
+  await dialog.getByRole("button", { name: "Use Anthropic" }).click();
+  await settings(page, "Anthropic");
+  await dialog.getByRole("button", { name: "Forget saved key" }).click();
+  await expect(dialog.getByLabel("Anthropic API key")).toHaveValue("");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: /Buddy settings, Demo mode/ })).toBeVisible({
+    timeout: 2500,
+  });
+  await page.getByLabel("Your question").fill("Why is the outer core liquid?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/magnetic field/)).toBeVisible();
+  expect(requests).toBe(0);
+  await settings(page, "Anthropic");
+  await expect(dialog.getByLabel("Anthropic API key")).toHaveValue("");
+});

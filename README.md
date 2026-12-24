@@ -50,7 +50,7 @@ Open **Demo mode** beside Buddy and select a provider. Each question sends the c
 | Web with a host key   | The same site forwards the request using its configured key           | Server environment only                                                                                                 |
 | Desktop with your key | The native client sends the request directly to the selected provider | In memory until you switch modes or quit                                                                                |
 
-Use your own key only on a site you trust. On a private device you can select **Remember key on this device**. **Forget saved key** removes that saved copy. Reloading the web app always starts in demo mode. The app does not save a screenshot history or cache API replies. Provider charges and data policies apply.
+Use your own key only on a site you trust. On a private device you can select **Remember key on this device**. **Forget saved key** removes the stored copy. If the key is active, Buddy cancels the current request and switches to demo mode. A provider may already have received the request. Reloading the web app always starts in demo mode. The app does not save a screenshot history or cache API replies. Provider charges and data policies apply.
 
 ### Configure a host key
 

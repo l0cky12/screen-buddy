@@ -30,13 +30,15 @@ function ProviderFields({
   provider,
   connection,
   save,
+  close,
   desktop,
-}: Omit<SettingsProps, "close"> & { provider: Provider }) {
+}: SettingsProps & { provider: Provider }) {
   const [saved, setSaved] = useState(() => (desktop ? "" : readLocal(provider)));
   const [remember, setRemember] = useState(Boolean(saved));
   const [key, setKey] = useState(connection.provider === provider ? connection.apiKey : saved);
   const [available, setAvailable] = useState<Provider[] | undefined>(desktop ? [] : undefined);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const name = providerNames[provider];
   const hosted = available?.includes(provider);
   useEffect(() => {
@@ -86,6 +88,7 @@ function ProviderFields({
         }
         if (!desktop && (remember || saved) && !persist(remember ? apiKey : "")) return;
         save({ provider, apiKey });
+        close();
       }}
     >
       <p>
@@ -103,6 +106,7 @@ function ProviderFields({
           value={key}
           onChange={(event) => {
             setKey(event.target.value);
+            setNotice("");
             setError("");
           }}
           placeholder={hosted ? "Leave empty to use the server key" : "Paste your key"}
@@ -129,6 +133,11 @@ function ProviderFields({
               className="sb-forget"
               onClick={() => {
                 if (persist("")) {
+                  const active = connection.provider === provider && connection.apiKey === saved;
+                  if (active) save({ provider: "demo" });
+                  setNotice(
+                    active ? "Key removed. Buddy is back in demo mode." : "Saved key removed.",
+                  );
                   setKey("");
                   setRemember(false);
                   setError("");
@@ -140,6 +149,7 @@ function ProviderFields({
           )}
         </>
       )}
+      {notice && <p role="status">{notice}</p>}
       {error && (
         <p role="alert" className="sb-field-error">
           {error}
@@ -180,7 +190,14 @@ export function Settings({ connection, close, save, desktop = false }: SettingsP
               Your browser or operating system may use an online service for voice input or
               read-aloud.
             </p>
-            <button type="button" className="sb-primary" onClick={() => save({ provider: "demo" })}>
+            <button
+              type="button"
+              className="sb-primary"
+              onClick={() => {
+                save({ provider: "demo" });
+                close();
+              }}
+            >
               Use demo mode
             </button>
           </div>
@@ -190,6 +207,7 @@ export function Settings({ connection, close, save, desktop = false }: SettingsP
             provider={mode}
             connection={connection}
             save={save}
+            close={close}
             desktop={desktop}
           />
         )}

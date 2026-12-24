@@ -119,7 +119,6 @@ export function useCompanion() {
   function save(next: Connection) {
     cancel();
     voice.stop();
-    setModal(null);
     setError("");
     setConnection(next);
   }

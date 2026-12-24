@@ -272,14 +272,7 @@ export function Study() {
         )}
       </div>
       {panel === "settings" && (
-        <Settings
-          connection={study.connection}
-          close={close}
-          save={(connection) => {
-            study.save(connection);
-            close();
-          }}
-        />
+        <Settings connection={study.connection} close={close} save={study.save} />
       )}
       {panel === "zoom" && (
         <Dialog wide title={title} close={close}>
