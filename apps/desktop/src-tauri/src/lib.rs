@@ -15,17 +15,27 @@ pub mod panel;
 pub mod shortcut;
 pub mod state;
 
+use tauri::Manager;
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(shortcut::plugin())
+        .plugin(tauri_plugin_http::init())
         .manage(state::AppState::default())
         .setup(|app| {
             let handle = app.handle();
             panel::place_initially(handle);
-            shortcut::register(handle);
+            handle.manage(shortcut::register(handle));
             Ok(())
         })
+        .on_window_event(|window, event| {
+            if window.label() == app_windows::MAIN && matches!(event, tauri::WindowEvent::Destroyed)
+            {
+                window.app_handle().exit(0);
+            }
+        })
         .invoke_handler(tauri::generate_handler![
+            shortcut::shortcut_available,
             commands::capture_screen,
             commands::set_panel_open,
             commands::show_annotations,

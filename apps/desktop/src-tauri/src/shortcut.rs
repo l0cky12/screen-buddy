@@ -26,8 +26,17 @@ pub fn plugin<R: Runtime>() -> tauri::plugin::TauriPlugin<R> {
 
 /// Registers Ctrl+Shift+Space. Another app may already own it, which must not
 /// stop the app from starting: the capture button still works.
-pub fn register(app: &AppHandle) {
+pub fn register(app: &AppHandle) -> ShortcutAvailable {
     if let Err(error) = app.global_shortcut().register(capture_shortcut()) {
         eprintln!("screen-buddy: could not register Ctrl+Shift+Space: {error}");
+        return ShortcutAvailable(false);
     }
+    ShortcutAvailable(true)
+}
+
+pub struct ShortcutAvailable(bool);
+
+#[tauri::command]
+pub fn shortcut_available(available: tauri::State<'_, ShortcutAvailable>) -> bool {
+    available.0
 }
