@@ -3,8 +3,5 @@
   "identifier": "overlay-window",
   "description": "Click-through annotation overlay: it only listens for the annotations event.",
   "windows": ["overlay"],
-  "permissions": [
-    "core:event:allow-listen",
-    "core:event:allow-unlisten"
-  ]
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
 }

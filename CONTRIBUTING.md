@@ -25,6 +25,14 @@ npm run test:e2e
 
 The first command runs lint, TypeScript, Vitest, the Next.js production build and the Vite desktop frontend build. Playwright then starts both builds on local ports 18307 and 18308. Keep those ports free. Rebuild after a source change. The browser tests use synthetic images, fake speech and screen streams, and a simulated desktop bridge. They make no billable provider requests.
 
+For changes to screen capture, speech, provider requests or offline support, check Firefox and WebKit too. The test server loads [a local provider fixture](e2e/provider-fixture.mjs) so a request that misses browser interception still stays local.
+
+```sh
+npx playwright install firefox webkit
+npm run test:e2e -- --browser=firefox
+npm run test:e2e -- --browser=webkit
+```
+
 | Task                                                      | Command                                 |
 | --------------------------------------------------------- | --------------------------------------- |
 | Check JavaScript and TypeScript lint rules                | `npm run lint`                          |
@@ -77,6 +85,8 @@ npm run tauri -w @screen-buddy/desktop -- build --ci --no-bundle -- --locked
 3. Pick a word in the preview and choose **Mark this spot**. Collapse the panel. Click through the overlay and type in the editor. Check that the mark points to the word.
 4. Hide the marks, move the editor and retake the screenshot. Check that the previous marks stay hidden. Open a 3D model, rotate it, clear the screenshot and quit.
 5. On Windows, repeat at 100% and 150% scaling. For installer changes, test install, launch and uninstall of each package on a clean Windows profile.
+
+For an X11 test, use a compositing window manager so transparent areas show the underlying app. If only the moving parts of the overlay appear, check whether your session sets `WEBKIT_DISABLE_DMABUF_RENDERER=1`. We reproduced this on Xvfb and restored normal drawing by leaving the variable unset.
 
 ## Open a pull request
 
