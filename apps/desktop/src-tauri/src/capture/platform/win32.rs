@@ -84,6 +84,9 @@ pub fn capture(geometry: &MonitorGeometry) -> Result<RgbImage, CaptureError> {
         }
 
         let previous = SelectObject(memory.0, HGDIOBJ(bitmap.0 .0));
+        if previous.is_invalid() {
+            return Err(failure("Could not select the capture bitmap"));
+        }
         let copied = BitBlt(
             memory.0,
             0,
@@ -96,7 +99,11 @@ pub fn capture(geometry: &MonitorGeometry) -> Result<RgbImage, CaptureError> {
             SRCCOPY | CAPTUREBLT,
         );
         // `GetDIBits` requires the bitmap not to be selected into a device context.
-        SelectObject(memory.0, previous);
+        if SelectObject(memory.0, previous).is_invalid() {
+            // Drop the DC before its still-selected bitmap.
+            drop(memory);
+            return Err(failure("Could not release the capture bitmap"));
+        }
         copied.map_err(|error| CaptureError::Failed(format!("BitBlt failed: {error}")))?;
 
         read_bgra(&memory, &bitmap, width, height)
@@ -146,8 +153,8 @@ unsafe fn read_bgra(
 /// GDI leaves the alpha byte at zero, so it is dropped rather than copied.
 fn bgra_to_rgb(bgra: &[u8], width: u32, height: u32) -> RgbImage {
     let mut rgb = Vec::with_capacity(bgra.len() / 4 * 3);
-    for pixel in bgra.chunks_exact(4) {
-        rgb.extend_from_slice(&[pixel[2], pixel[1], pixel[0]]);
+    for &[blue, green, red, _] in bgra.as_chunks::<4>().0 {
+        rgb.extend_from_slice(&[red, green, blue]);
     }
     RgbImage::from_raw(width, height, rgb).expect("buffer holds width * height RGB pixels")
 }
