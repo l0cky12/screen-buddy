@@ -2,6 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
 
+// Active workers can bypass Playwright route interception in WebKit.
+// The offline suite runs with service workers enabled.
+test.use({ serviceWorkers: "block" });
+
 async function settings(page: Page, provider: "OpenAI" | "Anthropic") {
   await page.getByRole("button", { name: /Buddy settings/ }).click();
   const dialog = page.getByRole("dialog");
@@ -271,3 +275,45 @@ test("forgetting the active key also stops using it if settings close without sa
   await settings(page, "Anthropic");
   await expect(dialog.getByLabel("Anthropic API key")).toHaveValue("");
 });
+
+test("non-JSON hosting errors explain what to do and keep the draft", async ({ page }) => {
+  let status = 413;
+  await page.route("**/api/explain", async (route) => {
+    if (route.request().method() === "GET")
+      return route.fulfill({ json: { providers: ["openai"] } });
+    await route.fulfill({ status, contentType: "text/html", body: "<h1>Host diagnostics</h1>" });
+  });
+  await page.goto("/");
+  const dialog = await settings(page, "OpenAI");
+  await dialog.getByRole("button", { name: "Use OpenAI" }).click();
+  const draft = page.getByLabel("Your question");
+  await draft.fill("Explain the chart");
+  for (const [code, message] of [
+    [413, "smaller screenshot"],
+    [504, "too long"],
+    [429, "busy"],
+    [502, "try again"],
+  ] as const) {
+    status = code;
+    await draft.press("Enter");
+    const error = page.getByRole("main").getByRole("alert");
+    await expect(error).toContainText(message, { timeout: 2500 });
+    await expect(error).not.toContainText("Host diagnostics");
+    await expect(draft).toHaveValue("Explain the chart");
+  }
+});
+
+for (const provider of ["OpenAI", "Anthropic"] as const) {
+  test(`the production route handles ${provider} image requests with a local provider`, async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const dialog = await settings(page, provider);
+    await dialog.getByLabel(provider + " API key").fill("screen-buddy-fixture");
+    await dialog.getByRole("button", { name: "Use " + provider }).click();
+    await page.getByLabel("Your question").fill("What is under the crust?");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("Local test reply for " + provider)).toBeVisible();
+    await expect(page.locator(".sb-cursor")).toHaveCount(1);
+  });
+}

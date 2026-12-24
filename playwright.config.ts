@@ -20,7 +20,12 @@ export default defineConfig({
       command: "npm run start -w @screen-buddy/web -- --hostname 127.0.0.1 --port 18307",
       url: baseURL,
       timeout: 90000,
-      env: { NEXT_TELEMETRY_DISABLED: "1", OPENAI_API_KEY: "", ANTHROPIC_API_KEY: "" },
+      env: {
+        NEXT_TELEMETRY_DISABLED: "1",
+        OPENAI_API_KEY: "",
+        ANTHROPIC_API_KEY: "",
+        NODE_OPTIONS: "--import=" + new URL("./e2e/provider-fixture.mjs", import.meta.url).href,
+      },
     },
     {
       command:

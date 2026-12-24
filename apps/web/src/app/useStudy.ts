@@ -46,6 +46,14 @@ function sharingIssue(error: unknown) {
   return "Couldn’t start screen sharing. Try another tab or upload a screenshot.";
 }
 
+function hostError(status: number) {
+  if (status === 413) return "This image is too large for the server. Try a smaller screenshot.";
+  if (status === 408 || status === 504)
+    return "The server took too long to reply. Please try again.";
+  if (status === 429) return "The server is busy. Please try again in a minute.";
+  return "Buddy couldn’t answer that. Please try again.";
+}
+
 async function explainRemote(
   connection: Exclude<Connection, { provider: "demo" }>,
   picture: Picture,
@@ -62,12 +70,16 @@ async function explainRemote(
     signal,
     body: JSON.stringify({ provider: connection.provider, question, image }),
   });
-  const body: unknown = await response.json();
+  // The hosting platform may return an HTML or plain-text error before the
+  // route runs. Never insert its response body into the explanation panel.
+  const body: unknown = response.headers.get("content-type")?.includes("application/json")
+    ? await response.json().catch(() => null)
+    : null;
   if (!response.ok)
     throw new Error(
       body && typeof body === "object" && "error" in body && typeof body.error === "string"
         ? body.error
-        : "Buddy couldn’t answer that. Please try again.",
+        : hostError(response.status),
     );
   const result = explanationSchema.safeParse(body);
   if (!result.success) throw new Error("The answer was incomplete. Please try again.");
