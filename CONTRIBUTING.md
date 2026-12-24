@@ -62,7 +62,7 @@ Install stable Rust with Cargo, rustfmt and Clippy. Follow the [Tauri 2 prerequi
 | Linux       | GTK 3, WebKitGTK 4.1, libxdo and librsvg development packages. For capture install `grim` on Wayland or `scrot` on X11, or use a desktop portal with a Screenshot backend.                          |
 | macOS       | Xcode Command Line Tools and Screen Recording permission for the host.                                                                                                                              |
 
-`npm run desktop` starts Vite on port 1420 and opens the native pill. For changes to capture, shortcuts, window placement or the bridge, run the native checks too.
+`npm run desktop` starts Vite on port 1420 and opens the Buddy window and the pill. Each window has its own page in `apps/desktop`. The pages call the Rust commands through [native.ts](apps/desktop/src/native.ts). Rust owns the state both windows show and sends the provider requests, so a saved key never reaches a page. For changes to capture, shortcuts, window placement or the bridge, run the native checks too.
 
 ```sh
 cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml --check
@@ -70,7 +70,15 @@ cargo clippy --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --all-ta
 cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
 ```
 
-On Windows, run `npm run package:windows`. It builds both installers under `apps/desktop/src-tauri/target/release/bundle/` in the `nsis` and `msi` folders. The [Windows workflow](.github/workflows/release-windows.yml) runs the same packaging command. The first build downloads bundling tools.
+On Windows, run `npm run package:windows`. It builds both installers under `apps/desktop/src-tauri/target/release/bundle/` in the `nsis` and `msi` folders. The first build downloads bundling tools.
+
+The smoke test installs a package, tries a lesson, a capture and the overlay in the installed app, then uninstalls it. It stops if Screen Buddy is already installed. Use the MSI from an elevated prompt.
+
+```sh
+node --experimental-strip-types scripts/smoke-windows.mts path/to/installer
+```
+
+The [Windows workflow](.github/workflows/release-windows.yml) runs the native checks, the same packaging command and the smoke test for both packages. The version comes from [apps/desktop/package.json](apps/desktop/package.json). Raise it with the one in `Cargo.toml` for a release, because the installers use it to recognise an upgrade.
 
 For a release executable without installers, run this on the host you want to test.
 
@@ -80,11 +88,13 @@ npm run tauri -w @screen-buddy/desktop -- build --ci --no-bundle -- --locked
 
 ### Manual desktop check
 
-1. Use a test desktop with a blank text editor and a short line of sample text. Keep private windows and notifications off the primary monitor.
-2. Drag the pill, switch focus to the editor and press Ctrl+Shift+Space. Confirm that the preview shows the editor without the pill.
-3. Pick a word in the preview and choose **Mark this spot**. Collapse the panel. Click through the overlay and type in the editor. Check that the mark points to the word.
-4. Hide the marks, move the editor and retake the screenshot. Check that the previous marks stay hidden. Open a 3D model, rotate it, clear the screenshot and quit.
-5. On Windows, repeat at 100% and 150% scaling. For installer changes, test install, launch and uninstall of each package on a clean Windows profile.
+1. Use a test desktop with a blank text editor and a short line of sample text. Keep private windows and notifications off the display you capture.
+2. Drag the pill, switch focus to the editor and press Ctrl+Shift+Space. Confirm that the preview shows the editor without the pill or the Buddy window.
+3. Pick a word in the preview and choose **Mark this spot**. Collapse the panel. Click through the overlay and type in the editor. Check that the mark points to the word. Press Esc and check that the marks go away.
+4. Move the editor and retake the screenshot. Check that the previous marks stay hidden. Open the Buddy window from the pill and check that the screenshot comes along. Select **Show on screen**.
+5. Close the Buddy window and open it again from the pill. Start the app a second time and check that the running one comes forward. Open a 3D model, rotate it, clear the screenshot and quit.
+6. On Windows, repeat steps 2 and 3 at 100% and 150% scaling, and on a second display with a different scale. Capture each display and check that the marks line up on it.
+7. For changes to keys, save a fake key, restart and check that settings still list it. Then forget it and check that Credential Manager has no **Screen Buddy** entry.
 
 For an X11 test, use a compositing window manager so transparent areas show the underlying app. If only the moving parts of the overlay appear, check whether your session sets `WEBKIT_DISABLE_DMABUF_RENDERER=1`. We reproduced this on Xvfb and restored normal drawing by leaving the variable unset.
 
