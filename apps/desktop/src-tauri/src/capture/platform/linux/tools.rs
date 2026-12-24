@@ -1,7 +1,8 @@
 //! Helpers for backends that shell out to a screenshot tool.
 
 use std::fs;
-use std::io::{ErrorKind, Read};
+use std::io::ErrorKind;
+use std::os::unix::fs::FileExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::thread;
@@ -30,11 +31,15 @@ pub fn read_png(path: &Path) -> Result<RgbImage, String> {
 /// Runs `program`, killing it if it outlives `timeout`. Output is discarded
 /// except stderr, which is reported when the tool fails.
 pub fn run(program: &str, args: &[&str], timeout: Duration) -> Result<(), String> {
+    // A pipe can fill while we wait for the child. An anonymous file also
+    // lets us read only the first part of a failure without waiting for EOF.
+    let diagnostics = tempfile::tempfile().map_err(|error| error.to_string())?;
+    let stderr = diagnostics.try_clone().map_err(|error| error.to_string())?;
     let mut child = Command::new(program)
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
-        .stderr(Stdio::piped())
+        .stderr(stderr)
         .spawn()
         .map_err(|error| match error.kind() {
             ErrorKind::NotFound => format!("`{program}` is not installed"),
@@ -58,12 +63,47 @@ pub fn run(program: &str, args: &[&str], timeout: Duration) -> Result<(), String
     if status.success() {
         return Ok(());
     }
-    let mut stderr = String::new();
-    if let Some(mut pipe) = child.stderr.take() {
-        let _ = pipe.read_to_string(&mut stderr);
-    }
+    let mut buffer = [0; 1024];
+    let count = diagnostics.read_at(&mut buffer, 0).unwrap_or(0);
+    let stderr = String::from_utf8_lossy(&buffer[..count]);
     Err(format!(
         "`{program}` exited with {status}: {}",
         stderr.trim()
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn large_diagnostics_do_not_block_a_successful_capture() {
+        run(
+            "sh",
+            &["-c", "head -c 1048576 /dev/zero >&2"],
+            Duration::from_secs(2),
+        )
+        .unwrap();
+    }
+
+    #[test]
+    fn failed_tools_report_a_bounded_message_even_with_invalid_utf8() {
+        let error = run(
+            "sh",
+            &[
+                "-c",
+                r"printf 'capture failed\377' >&2; head -c 16384 /dev/zero >&2; exit 1",
+            ],
+            Duration::from_secs(2),
+        )
+        .unwrap_err();
+        assert!(error.contains("capture failed"));
+        assert!(error.len() < 4096);
+    }
+
+    #[test]
+    fn timed_out_tools_are_stopped() {
+        let error = run("sleep", &["20"], Duration::from_millis(50)).unwrap_err();
+        assert!(error.contains("timed out"));
+    }
 }

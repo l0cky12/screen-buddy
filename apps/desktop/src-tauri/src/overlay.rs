@@ -24,10 +24,13 @@ pub fn show(app: &AppHandle, state: &AppState, annotations: Vec<Value>) -> Resul
     overlay.set_always_on_top(true)?;
     // Emit before showing so the overlay never flashes stale annotations.
     app.emit_to(app_windows::OVERLAY, ANNOTATIONS_EVENT, &annotations)?;
+    // Windows already has an HWND. Set click-through before the first frame
+    // so a full-screen overlay cannot intercept a click as it appears.
+    #[cfg(windows)]
+    overlay.set_ignore_cursor_events(true)?;
     overlay.show()?;
-    // Click-through must be applied after `show`: on Linux a window that was
-    // never shown has no GDK window yet, and tao panics when asked to set its
-    // input shape. Re-applying on every show is harmless.
+    // On Linux, tao needs the realized GDK window before setting its input shape.
+    #[cfg(not(windows))]
     if let Err(error) = overlay.set_ignore_cursor_events(true) {
         // A full-screen window must never trap input if click-through fails.
         overlay.hide()?;
