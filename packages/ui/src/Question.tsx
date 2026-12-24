@@ -48,6 +48,7 @@ export function Question({
   return (
     <form
       className="sb-question"
+      autoComplete="off"
       onSubmit={(event) => {
         event.preventDefault();
         submit();
@@ -56,6 +57,7 @@ export function Question({
       <div className="sb-composer" data-listening={listening}>
         <textarea
           aria-label="Your question"
+          autoComplete="off"
           value={value}
           ref={ref}
           placeholder={listening ? "Listening…" : placeholder}
