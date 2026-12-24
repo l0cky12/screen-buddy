@@ -22,6 +22,9 @@ test("the first lesson and its marks work at desktop, tablet and phone widths", 
     await page.setViewportSize({ width, height });
     const image = await page.locator(".picture img").boundingBox();
     const overlay = await page.locator(".sb-ink").boundingBox();
+    const brand = (await page.getByRole("link", { name: "Screen Buddy home" }).boundingBox())!;
+    const links = (await page.getByRole("navigation").boundingBox())!;
+    expect(links.x - brand.x - brand.width).toBeGreaterThan(10);
     expect(image).toEqual(overlay);
     expect(image!.width).toBeGreaterThan(width < 600 ? width * 0.85 : 430);
     expect(Math.abs(image!.width / image!.height - 1.6)).toBeLessThan(0.02);
@@ -29,6 +32,8 @@ test("the first lesson and its marks work at desktop, tablet and phone widths", 
       width,
     );
     await page.screenshot({ path: testInfo.outputPath(`study-${width}.png`) });
+    if (width === 320 || width === 1440)
+      await page.screenshot({ path: testInfo.outputPath(`full-${width}.png`), fullPage: true });
   }
   await page.getByRole("button", { name: /Solid iron/ }).click();
   await expect(page.getByText(/Extreme pressure keeps/)).toBeVisible();

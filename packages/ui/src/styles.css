@@ -161,7 +161,7 @@ svg.lucide {
   pointer-events: none;
 }
 .sb-overlay {
-  container-type: inline-size;
+  container-type: size;
   isolation: isolate;
   color: var(--marker);
   overflow: hidden;
@@ -219,41 +219,52 @@ svg.lucide {
 }
 
 .sb-pin {
-  --note-width: min(210px, 52cqw);
+  --anchor: min(100% - 12px, clamp(100px, 26cqw, 260px));
+  --note: min(246px, 100% - 14px);
+  --center: clamp(25px, var(--y), 100% - 25px);
+  --offset: clamp(21px, 4.4cqw, 29px);
   position: absolute;
+  inset: 0;
   z-index: 1;
-  top: clamp(20px, var(--y), 100% - 20px);
-  left: clamp(4px, var(--x) - 13cqw, 100% - 26cqw - 4px);
-  width: 26cqw;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  translate: 0 -50%;
   color: #292246;
   font-size: clamp(11px, 2.05cqw, 16px);
   letter-spacing: -0.012em;
 }
-.sb-pin:focus-within,
 .sb-pin:has(.sb-pin-note:not([hidden])) {
   z-index: 2;
+}
+.sb-pin:focus-within {
+  z-index: 3;
+}
+.sb-anchor {
+  position: absolute;
+  top: var(--center);
+  left: clamp(6px, var(--x) - var(--anchor) / 2, 100% - var(--anchor) - 6px);
+  width: var(--anchor);
+  display: flex;
+  justify-content: center;
+  translate: 0 -50%;
 }
 .sb-pin-label {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   line-height: 1.2;
-  justify-content: flex-start;
   text-align: left;
   gap: 0.5em;
   padding: 0.38em 0.89em 0.38em 0.4em;
   border-radius: 1.4em;
-  max-width: max(100%, 90px);
+  max-width: 100%;
+  min-height: 28px;
   font-weight: 700;
   color: white;
-  flex-shrink: 0;
   background: var(--marker);
   box-shadow: 0 3px 10px #2917702b;
-  overflow-wrap: anywhere;
+}
+.sb-pin-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .sb-pin-label:hover {
   background: #4629b8;
@@ -271,23 +282,71 @@ svg.lucide {
   font-variant-numeric: tabular-nums;
 }
 .sb-pin-note {
+  pointer-events: auto;
   position: absolute;
-  top: calc(100% + 6px);
-  left: 50%;
-  width: var(--note-width);
-  padding: 0.8em 1em;
-  font-size: 0.93em;
+  top: calc(var(--center) + var(--offset));
+  left: clamp(7px, var(--x) - var(--note) / 2, 100% - var(--note) - 7px);
+  width: var(--note);
+  max-height: calc(100% - var(--center) - var(--offset) - 6px);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0.65em 0.9em;
+  font-size: max(12px, 0.93em);
   text-align: left;
   overflow-wrap: anywhere;
   border-radius: 12px;
   background: white;
   box-shadow: 0 3px 20px #271c4c2b;
   line-height: 1.4;
-  translate: var(--horizontal) 0;
 }
 .sb-pin[data-above="true"] .sb-pin-note {
   top: auto;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% - var(--center) + var(--offset));
+  max-height: calc(var(--center) - var(--offset) - 6px);
+}
+@container (max-width: 200px) {
+  .sb-pin {
+    --anchor: 32px;
+  }
+  .sb-pin-label {
+    padding: 5px;
+  }
+  .sb-pin-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+.sb-notes {
+  font-size: 0.875rem;
+  margin: 10px 0 2px;
+  color: #514e66;
+}
+.sb-notes summary {
+  cursor: pointer;
+  color: var(--accent-hover);
+  font-weight: 630;
+  width: fit-content;
+  padding: 4px 0;
+}
+.sb-notes summary:focus-visible {
+  outline-offset: -1px;
+}
+.sb-notes ol {
+  margin: 0;
+  padding: 0 0 0 1.4em;
+}
+.sb-notes li {
+  margin-top: 8px;
+}
+.sb-notes li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+.sb-notes strong {
+  display: block;
+  color: var(--ink);
 }
 .sb-overlay[data-passive="true"] * {
   pointer-events: none;

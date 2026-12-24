@@ -58,7 +58,7 @@ test("share is one click away, asks for video only and stops after one frame", a
   await startSharing(page);
   await page.getByLabel("Your question").fill("Can you mark the middle?");
   await page.getByRole("button", { name: "Send question" }).click();
-  await expect(page.getByText("Start here", { exact: false })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Start here/ })).toBeVisible();
   await expect.poll(() => tracks(page)).toEqual(["ended", "ended"]);
   expect(posts).toEqual([]);
 });

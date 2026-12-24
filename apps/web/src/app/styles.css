@@ -21,6 +21,9 @@ body {
 .skip:focus {
   transform: translateY(0);
 }
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
 .site-header,
 footer {
   display: flex;
@@ -206,8 +209,9 @@ footer a:hover {
 .workspace {
   min-height: clamp(410px, 36vw, 454px);
 }
-.stage[data-image="true"] {
+.stage[data-controls-below="true"] {
   background: #f0eff6;
+  padding: 10px 0 56px;
 }
 .stage[data-expanded="true"] {
   width: 100%;
@@ -320,6 +324,15 @@ footer a:hover {
   margin: 21px 0 auto;
   padding-bottom: 21px;
   overflow-wrap: anywhere;
+}
+.reply-text {
+  max-height: clamp(235px, 24vw, 285px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.reply-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .reply h2 {
   font-size: 1.29rem;
@@ -563,6 +576,10 @@ footer span {
     aspect-ratio: 1.6;
     min-height: 0;
   }
+  .workspace > .stage[data-controls-below="true"] {
+    min-height: clamp(275px, 49dvh, 420px);
+    padding-bottom: 48px;
+  }
   .workspace > .stage::before {
     display: none;
   }
@@ -713,6 +730,9 @@ footer span {
   }
 }
 @media (max-width: 380px) {
+  .site-header {
+    padding-inline: 13px;
+  }
   .site-header nav {
     gap: 10px;
     font-size: 0.76rem;
@@ -723,6 +743,9 @@ footer span {
   .site-header .brand svg {
     width: 28px;
   }
+  .site-header .repo svg {
+    display: none;
+  }
   .examples button {
     font-size: 0.78rem;
   }
@@ -731,6 +754,9 @@ footer span {
   }
   .hero .rays {
     right: 0;
+  }
+  .hero p {
+    font-size: 0.875rem;
   }
   .sources button {
     font-size: 0.8rem;

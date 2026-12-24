@@ -166,3 +166,79 @@ for (const action of ["cancel", "change image"] as const) {
     expect(submissions).toBe(1);
   });
 }
+
+test("long questions and edge callouts stay usable on a phone and on a laptop", async ({
+  page,
+}, info) => {
+  const question = "How do I read this? " + "x".repeat(780);
+  const answer = "This answer is long. ".repeat(83) + "The end.";
+  const body = "Test note. ".repeat(14).trim();
+  const title = "An exceptionally long label for a small diagram";
+  await page.route("**/api/explain", (route) =>
+    route.fulfill({
+      json:
+        route.request().method() === "GET"
+          ? { providers: ["openai"] }
+          : {
+              answer,
+              annotations: [
+                { type: "card", title, x: 0, y: 0, body },
+                { type: "card", title: "Bottom right", x: 1, y: 1, body },
+                { type: "card", title: "Beside the first", x: 0, y: 0, body },
+                { type: "model3d", model: "cube", title: "X".repeat(48), caption: "Y".repeat(160) },
+              ],
+            },
+    }),
+  );
+  await page.goto("/");
+  const dialog = await settings(page, "OpenAI");
+  await dialog.getByRole("button", { name: "Use OpenAI" }).click();
+  await page.getByLabel("Your question").fill(question);
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(answer)).toBeVisible();
+  for (const [width, height] of [
+    [1250, 800],
+    [320, 700],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    const image = (await page.locator(".picture").boundingBox())!;
+    expect(image.height).toBeLessThan(550);
+    expect((await page.locator(".reply").boundingBox())!.height).toBeLessThan(650);
+    const notes = page.locator(".sb-notes");
+    await notes.locator("summary").click();
+    await expect(notes.getByRole("listitem")).toHaveCount(3);
+    await expect(notes.getByText(title)).toBeVisible();
+    await notes.locator("summary").click();
+    for (const label of [/exceptionally long/, /Bottom right/, /Beside the first/]) {
+      const pin = page.getByRole("button", { name: label });
+      await pin.scrollIntoViewIfNeeded();
+      expect(
+        await pin.evaluate((el) => {
+          const { x, y, width, height } = el.getBoundingClientRect();
+          return [0.25, 0.5, 0.75].every((offset) =>
+            el.contains(document.elementFromPoint(x + width * offset, y + height / 2)),
+          );
+        }),
+      ).toBe(true);
+      await pin.click();
+      const note = page.locator(".sb-pin-note:visible");
+      await expect(note).toHaveText(body);
+      const bounds = (await page.locator(".picture").boundingBox())!;
+      for (const node of [pin, note]) {
+        const rect = (await node.boundingBox())!;
+        expect(rect.x).toBeGreaterThanOrEqual(bounds.x - 1);
+        expect(rect.y).toBeGreaterThanOrEqual(bounds.y - 1);
+        expect(rect.x + rect.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+        expect(rect.y + rect.height).toBeLessThanOrEqual(bounds.y + bounds.height + 1);
+      }
+      await page.keyboard.press("Escape");
+      await expect(note).toHaveCount(0);
+    }
+    await page.getByRole("button", { name: "View in 3D" }).click();
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.keyboard.press("Escape");
+    await page.locator(".study").screenshot({ path: info.outputPath("long-" + width + ".png") });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});

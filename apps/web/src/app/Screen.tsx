@@ -26,8 +26,9 @@ export function Screen({ study, expand }: { study: StudyState; expand?: () => vo
   const marks = reply?.explanation.annotations.filter((mark) => mark.type !== "model3d") ?? [];
   const canMark = source.kind === "image" && connection.provider === "demo" && !pending;
   const toggle = hidden ? "Show marks" : "Hide marks";
+  const separateControls = source.kind === "image" || (reply && reply.mode !== "demo");
   return (
-    <div className="stage" data-image={source.kind === "image"} data-expanded={!expand}>
+    <div className="stage" data-controls-below={separateControls} data-expanded={!expand}>
       <div className="picture" style={{ "--ratio": width / height } as CSSProperties}>
         <Image
           unoptimized

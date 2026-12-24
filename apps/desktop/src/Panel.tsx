@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import {
+  AnnotationNotes,
   Buddy,
   ModelDialog,
   Overlay,
@@ -145,6 +146,7 @@ function Explanation({ buddy }: { buddy: Companion }) {
       <>
         <h1>{reply.question}</h1>
         <p>{reply.explanation.answer}</p>
+        <AnnotationNotes annotations={reply.explanation.annotations} />
         <div className="tools">
           {buddy.model && (
             <button className="model" onClick={() => buddy.setModal("model")}>

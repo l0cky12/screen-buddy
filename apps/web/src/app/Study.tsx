@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { lessons, sampleIds } from "@screen-buddy/annotations/demo";
 import {
+  AnnotationNotes,
   Buddy,
   Dialog,
   ModelDialog,
@@ -162,7 +163,7 @@ function ReplyPanel({
         </button>
       </div>
       <div className="reply-main">
-        <div aria-live="polite" aria-atomic="true">
+        <div aria-live="polite" aria-atomic="true" className="reply-text">
           {pending ? (
             <>
               <h2>{pending}</h2>
@@ -175,6 +176,9 @@ function ReplyPanel({
             <>
               <h2>{reply.question}</h2>
               <p className="answer">{reply.explanation.answer}</p>
+              {(reply.mode !== "demo" || source.kind === "image") && (
+                <AnnotationNotes annotations={reply.explanation.annotations} />
+              )}
             </>
           ) : (
             <Prompt study={study} settings={settings} />

@@ -1,7 +1,7 @@
 export { Buddy } from "./Buddy";
 export { ModelDialog } from "./ModelViewer";
 export { Dialog } from "./Dialog";
-export { Overlay } from "./Overlay";
+export { AnnotationNotes, Overlay } from "./Overlay";
 export { Question, ReadButton } from "./Question";
 export { Settings, providerNames, type Connection } from "./Settings";
 export { useVoice } from "./voice";
