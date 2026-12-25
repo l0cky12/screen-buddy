@@ -1,0 +1,418 @@
+{
+ "claude/skeleton/p01": {
+  "legible": true,
+  "reason": "Stage boxes, arrows and description boxes all line up; no overlap."
+ },
+ "claude/skeleton/p02": {
+  "legible": true,
+  "reason": "All molecules labeled in order; CO2/NADH side arrows share one line from the connector, minor clutter only."
+ },
+ "claude/skeleton/p03": {
+  "legible": true,
+  "reason": "Flowchart with decision diamond, labeled yes/no, loop back; worked example column clear."
+ },
+ "claude/skeleton/p04": {
+  "legible": true,
+  "reason": "Three columns, row labels, arrows connect; text fits boxes."
+ },
+ "claude/skeleton/p05": {
+  "legible": true,
+  "reason": "Incline, block and force vectors with labels are readable; side step list fits."
+ },
+ "claude/skeleton/p06": {
+  "legible": true,
+  "reason": "Two branches merge into range step; labels fit; example row clear."
+ },
+ "claude/skeleton/p07": {
+  "legible": true,
+  "reason": "Snake layout of 16 dated boxes, arrows connect, text fits."
+ },
+ "claude/skeleton/p08": {
+  "legible": true,
+  "reason": "Four causes feed one box then a July crisis chain; all arrows attached."
+ },
+ "claude/skeleton/p09": {
+  "legible": true,
+  "reason": "Axes, two demand curves, supply, equilibria and dashed guides are legible; step list fits."
+ },
+ "claude/skeleton/p10": {
+  "legible": true,
+  "reason": "Circular flow with colored labeled arrows; busy but no overlapping labels."
+ },
+ "claude/skeleton/p11": {
+  "legible": true,
+  "reason": "Two lifelines with state boxes and labeled message arrows; readable."
+ },
+ "claude/skeleton/p12": {
+  "legible": true,
+  "reason": "Flowchart with loop back; labels sit on edges; start ellipse text fits."
+ },
+ "claude/skeleton/p13": {
+  "legible": true,
+  "reason": "Clean tree; arrows from child to parent connect."
+ },
+ "claude/skeleton/p14": {
+  "legible": true,
+  "reason": "Pyramid with five stages and notes below; arrows connect."
+ },
+ "claude/skeleton/p15": {
+  "legible": true,
+  "reason": "Two-column proof steps with apply arrows; long box text fits."
+ },
+ "claude/skeleton/p16": {
+  "legible": true,
+  "reason": "Decision flowchart with three branches; text fits boxes."
+ },
+ "claude/skeleton/p17": {
+  "legible": true,
+  "reason": "Water cycle with 10 nodes and labeled colored arrows; no overlaps."
+ },
+ "claude/skeleton/p18": {
+  "legible": true,
+  "reason": "Hub-and-spoke with 12 organelles; arrows connect, text fits."
+ },
+ "claude/skeleton/p19": {
+  "legible": true,
+  "reason": "Hierarchy plus six checks-and-balances boxes; text fits."
+ },
+ "claude/skeleton/p20": {
+  "legible": true,
+  "reason": "Mind map with 5 branches and 10 leaves; arrows connect."
+ },
+ "claude/mermaid/p01": {
+  "legible": true,
+  "reason": "Stair-step flowchart; each stage has a labeled detail box, no overlaps."
+ },
+ "claude/mermaid/p02": {
+  "legible": true,
+  "reason": "Linear chain with side outputs (dashed); tall but all labels readable."
+ },
+ "claude/mermaid/p03": {
+  "legible": true,
+  "reason": "Tall flowchart with decisions; loop and branches are followable."
+ },
+ "claude/mermaid/p04": {
+  "legible": true,
+  "reason": "Three clean columns with labeled edges."
+ },
+ "claude/mermaid/p05": {
+  "legible": false,
+  "reason": "Edges cross through boxes and the \"perpendicular to slope\" label sits on top of the friction box and a crossing edge."
+ },
+ "claude/mermaid/p06": {
+  "legible": true,
+  "reason": "Flowchart with two branches and a decision; labels clear."
+ },
+ "claude/mermaid/p07": {
+  "legible": true,
+  "reason": "Native timeline with year bands and event cards; small text at full width but nothing overlaps."
+ },
+ "claude/mermaid/p08": {
+  "legible": true,
+  "reason": "Causes feed one chain; one edge label is clipped by a curved edge (minor)."
+ },
+ "claude/mermaid/p09": {
+  "legible": false,
+  "reason": "Mermaid has no axes: it became a quadrant chart with scattered dots; labels straddle quadrant borders and the curves are not drawn."
+ },
+ "claude/mermaid/p10": {
+  "legible": false,
+  "reason": "Spaghetti: about 20 long curved edges across a very wide canvas, edge labels collide (government purchases / goods and services)."
+ },
+ "claude/mermaid/p11": {
+  "legible": true,
+  "reason": "Native sequence diagram with lifelines, states and labeled messages."
+ },
+ "claude/mermaid/p12": {
+  "legible": true,
+  "reason": "Flowchart with decisions and repeat loops; readable."
+ },
+ "claude/mermaid/p13": {
+  "legible": true,
+  "reason": "Class diagram with attributes and methods; clean hierarchy."
+ },
+ "claude/mermaid/p14": {
+  "legible": false,
+  "reason": "Stair-step plot is lost: some edges have no arrowheads, detail boxes hang off crossing lines, and an edge label touches a box corner."
+ },
+ "claude/mermaid/p15": {
+  "legible": true,
+  "reason": "Busy with dashed apply edges crossing, but every box and label is readable."
+ },
+ "claude/mermaid/p16": {
+  "legible": true,
+  "reason": "Tall flowchart, three branches, text fits."
+ },
+ "claude/mermaid/p17": {
+  "legible": true,
+  "reason": "Cycle drawn as a tall chain with long return edges; labels readable."
+ },
+ "claude/mermaid/p18": {
+  "legible": true,
+  "reason": "Left-to-right tree, 5 groups and 12 leaves; very tall but clean."
+ },
+ "claude/mermaid/p19": {
+  "legible": false,
+  "reason": "Tangled: dashed checks-and-balances edges cross each other with labels on top of lines; one label runs off the edge."
+ },
+ "claude/mermaid/p20": {
+  "legible": true,
+  "reason": "Left-to-right mind map, clean."
+ },
+ "codex/mermaid/p01": {
+  "legible": true,
+  "reason": "Single vertical chain, stage then detail; clean."
+ },
+ "codex/mermaid/p02": {
+  "legible": true,
+  "reason": "Cycle as a chain with a return edge; CO2/NADH/ATP only appear as edge labels."
+ },
+ "codex/mermaid/p03": {
+  "legible": true,
+  "reason": "Flowchart with two loops and clear yes/no labels."
+ },
+ "codex/mermaid/p04": {
+  "legible": true,
+  "reason": "Three clean columns."
+ },
+ "codex/mermaid/p05": {
+  "legible": true,
+  "reason": "Edges cross once but labels sit on lines and no box is covered."
+ },
+ "codex/mermaid/p06": {
+  "legible": true,
+  "reason": "Tall chain with two branches; readable."
+ },
+ "codex/mermaid/p07": {
+  "legible": true,
+  "reason": "Timeline as one tall chain of 18 boxes; narrow but readable."
+ },
+ "codex/mermaid/p08": {
+  "legible": true,
+  "reason": "Causes feed a crisis chain; the one label sits on its edge."
+ },
+ "codex/mermaid/p09": {
+  "legible": false,
+  "reason": "Supply and demand became a node graph with edges that connect axes labels and curves; no graph, edges tangle through boxes."
+ },
+ "codex/mermaid/p10": {
+  "legible": false,
+  "reason": "Wide spaghetti of 13 curved edges, labels sit on top of other edges."
+ },
+ "codex/mermaid/p11": {
+  "legible": true,
+  "reason": "Native sequence diagram; participant names show literal quote marks, otherwise clean."
+ },
+ "codex/mermaid/p12": {
+  "legible": true,
+  "reason": "Flowchart with loops; two edge labels crowd each other near the bottom (minor)."
+ },
+ "codex/mermaid/p13": {
+  "legible": true,
+  "reason": "Clean tree."
+ },
+ "codex/mermaid/p14": {
+  "legible": true,
+  "reason": "Plot stages as a chain with climax at the top; unusual order but readable."
+ },
+ "codex/mermaid/p15": {
+  "legible": true,
+  "reason": "Very tall single chain; readable."
+ },
+ "codex/mermaid/p16": {
+  "legible": true,
+  "reason": "Decision flowchart, three branches, clean."
+ },
+ "codex/mermaid/p17": {
+  "legible": true,
+  "reason": "Cycle with long return edges; readable."
+ },
+ "codex/mermaid/p18": {
+  "legible": true,
+  "reason": "Clean tree but wide, so text is small at fit-to-width."
+ },
+ "codex/mermaid/p19": {
+  "legible": false,
+  "reason": "Tangled cross-branch edges, labels cut by lines, one label runs off the edge."
+ },
+ "codex/mermaid/p20": {
+  "legible": true,
+  "reason": "Clean tree but wide, so text is small at fit-to-width."
+ },
+ "codex/skeleton/p01": {
+  "legible": true,
+  "reason": "Five stage boxes chained down, each with an attached description box; text fits."
+ },
+ "codex/skeleton/p02": {
+  "legible": true,
+  "reason": "Cycle of nine labeled molecules with attached arrows; NADH/FADH2/ATP side outputs hang off cycle edges, summary list in the middle is clear."
+ },
+ "codex/skeleton/p03": {
+  "legible": true,
+  "reason": "Vertical flowchart with a decision diamond, yes/no loop and a worked-example column; the 'No' label sits slightly off its line, nothing overlaps."
+ },
+ "codex/skeleton/p04": {
+  "legible": true,
+  "reason": "Clean 3x4 comparison grid with row labels; no arrows needed and text fits every cell."
+ },
+ "codex/skeleton/p05": {
+  "legible": true,
+  "reason": "Incline, block and force vectors are labeled and readable; 'Friction fk' label touches the incline line but stays readable; side boxes fit."
+ },
+ "codex/skeleton/p06": {
+  "legible": true,
+  "reason": "Nine step boxes snake right, left, right with attached arrows; all formulas fit, exam tips below."
+ },
+ "codex/skeleton/p07": {
+  "legible": true,
+  "reason": "Snake layout of 15 dated boxes with attached arrows in date order; text fits."
+ },
+ "codex/skeleton/p08": {
+  "legible": true,
+  "reason": "Four causes feed a tension box, then a trigger chain; every arrow attached, labels fit."
+ },
+ "codex/skeleton/p09": {
+  "legible": true,
+  "reason": "Real axes with S, D1, D2, E1, E2 and dashed guides to P and Q; the only flaw is E1 and E2 labels sitting close to the curves."
+ },
+ "codex/skeleton/p10": {
+  "legible": true,
+  "reason": "Circular flow with 8 colored, labeled arrows and a legend; busy but labels sit on their own arrows and nothing collides."
+ },
+ "codex/skeleton/p11": {
+  "legible": true,
+  "reason": "Two lifelines, state boxes and seven labeled message arrows in order; slightly tilted arrows but all readable."
+ },
+ "codex/skeleton/p12": {
+  "legible": true,
+  "reason": "Binary search flowchart with two diamonds, yes/no labels and a purple loop-back; loop lines run along the left edge but are followable."
+ },
+ "codex/skeleton/p13": {
+  "legible": true,
+  "reason": "Three-level hierarchy with elbow arrows into parents; legend explains direction."
+ },
+ "codex/skeleton/p14": {
+  "legible": true,
+  "reason": "Five-step pyramid with climax at the top, detail box under each stage; arrows attached."
+ },
+ "codex/skeleton/p15": {
+  "legible": true,
+  "reason": "Two columns of six steps, arrows across and down; the arrow into the last row touches the final text line of step 5, still readable."
+ },
+ "codex/skeleton/p16": {
+  "legible": true,
+  "reason": "Quadratic flowchart with two diamonds, yes/no labels and three branches; all text fits."
+ },
+ "codex/skeleton/p17": {
+  "legible": true,
+  "reason": "Water-cycle loop with attached labeled arrows; the 'Root uptake' label floats near a long elbow line but is clear."
+ },
+ "codex/skeleton/p18": {
+  "legible": true,
+  "reason": "Central ellipse with eight organelle boxes, all arrows attached; glossary below."
+ },
+ "codex/skeleton/p19": {
+  "legible": true,
+  "reason": "Three branches with sub-boxes and colored check arrows; explanatory text blocks sit beside arrows instead of on them, so no overlap."
+ },
+ "codex/skeleton/p20": {
+  "legible": true,
+  "reason": "Root with five technique branches each two steps deep, colored arrows attached; text fits."
+ },
+ "claude/skeleton-v1/p01": {
+  "legible": true,
+  "reason": "Stage boxes link to description boxes; short stub under each box is clutter only."
+ },
+ "claude/skeleton-v1/p02": {
+  "legible": false,
+  "reason": "Cycle arrows are stubs that do not reach the next molecule, one arrow strikes through the Succinyl-CoA label; flow direction is lost (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p03": {
+  "legible": false,
+  "reason": "Steps 1-5 have no connectors, decision arrows leave the diamonds without clear targets, stub arrows under every box."
+ },
+ "claude/skeleton-v1/p04": {
+  "legible": true,
+  "reason": "Grid with row labels carries the meaning; no arrows needed (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p05": {
+  "legible": true,
+  "reason": "Incline, block and force vectors are drawn and labeled, side boxes fit (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p06": {
+  "legible": false,
+  "reason": "Arrows are stubs; one strikes through the step 3 and worked-example labels; step order depends only on the numbers."
+ },
+ "claude/skeleton-v1/p07": {
+  "legible": true,
+  "reason": "Snake timeline; most arrows land on the next box, years column gives order."
+ },
+ "claude/skeleton-v1/p08": {
+  "legible": false,
+  "reason": "Bottom chain arrows run through box text, top-row stubs point at nothing, cause-to-box links are broken."
+ },
+ "claude/skeleton-v1/p09": {
+  "legible": true,
+  "reason": "Axes, curves, equilibria and step list are readable (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p10": {
+  "legible": false,
+  "reason": "Circular flow collapsed: stub arrows between nodes, a label struck through, flows hard to follow (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p11": {
+  "legible": true,
+  "reason": "Lifelines and message arrows are free arrows with points, so they are fine (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p12": {
+  "legible": false,
+  "reason": "Flowchart arrows are stubs or hang in empty space and labels overlap the diamond; the algorithm cannot be followed."
+ },
+ "claude/skeleton-v1/p13": {
+  "legible": false,
+  "reason": "Inheritance arrows are stubs on box corners labeled extends; no line links child to parent."
+ },
+ "claude/skeleton-v1/p14": {
+  "legible": false,
+  "reason": "Pyramid reduced to long vertical lines and stub arrows with no stage-to-stage connectors (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p15": {
+  "legible": true,
+  "reason": "Rows read left to right; main arrows land, stray stubs under boxes are clutter only."
+ },
+ "claude/skeleton-v1/p16": {
+  "legible": false,
+  "reason": "The 'no' branches of all three diamonds go to nothing, so the decision order is lost."
+ },
+ "claude/skeleton-v1/p17": {
+  "legible": false,
+  "reason": "Nodes scattered with no connectors, labels overlap nodes (judged from the contact sheet)."
+ },
+ "claude/skeleton-v1/p18": {
+  "legible": false,
+  "reason": "Eight stub arrows pile up on the central ellipse and strike through its label; none reach an organelle box."
+ },
+ "claude/skeleton-v1/p19": {
+  "legible": true,
+  "reason": "Branch boxes and the checks-and-balances rows with real arrows read well; only the top stubs are wasted."
+ },
+ "claude/skeleton-v1/p20": {
+  "legible": false,
+  "reason": "Mind map without connectors: stub arrows overlap the center and branch labels, children are not tied to parents."
+ },
+ "codex/skeleton-v1/p01": {
+  "legible": true,
+  "reason": "Stage to description links read fine; stub arrows below boxes are clutter."
+ },
+ "codex/skeleton-v1/p02": {
+  "legible": false,
+  "reason": "Arrows are stubs floating beside the molecules and one overlaps a label; cycle order unclear."
+ },
+ "codex/skeleton-v1/p03": {
+  "legible": false,
+  "reason": "Step arrows float under the boxes, flow into the decision diamond is ambiguous."
+ },
+ "codex/skeleton-v1/p04": {
+  "legible": true,
+  "reason": "Comparison grid with row labels; no arrows needed."
+ }
+}

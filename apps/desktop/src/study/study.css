@@ -1,0 +1,448 @@
+/* The study window is an ordinary opaque window, like the wizard. */
+html[data-view="study"],
+html[data-view="study"] body,
+html[data-view="study"] #root {
+  background: #faf9ff;
+}
+
+.study-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.study-window {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 300px;
+  height: 100%;
+  color: var(--ink);
+}
+.study-sidebar,
+.study-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 16px;
+  overflow: auto;
+  background: white;
+  border-right: 1px solid var(--line);
+}
+.study-chat {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+.study-sidebar h1 {
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.study-sidebar h2,
+.study-chat h2 {
+  font-size: 0.95rem;
+}
+.study-main {
+  overflow: auto;
+  padding: 18px 24px 40px;
+}
+.study-notice:empty {
+  display: none;
+}
+.study-notice {
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff1f1;
+  color: #8a1c1c;
+}
+
+.study-list ul,
+.study-marks ul,
+.study-cards,
+.study-chat ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.study-list-head,
+.study-toolbar,
+.study-pager,
+.study-actions,
+.study-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.study-list-head {
+  justify-content: space-between;
+}
+.study-toolbar {
+  margin-bottom: 14px;
+}
+.study-toolbar h2 {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+}
+.study-item {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.92rem;
+}
+.study-item:hover,
+.study-item[aria-current="true"] {
+  background: var(--accent-bg);
+}
+.study-snippet {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+.study-snippet mark,
+.study-text mark {
+  background: #ffe68a;
+  color: inherit;
+}
+.study-muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.study-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-link:disabled {
+  color: var(--muted);
+}
+.study-danger {
+  color: #a11d1d;
+}
+.study-error {
+  display: block;
+  color: #a11d1d;
+}
+.study-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+}
+.study-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+}
+.study-provider,
+.study-card-form label,
+.study-inline-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.study-inline-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+select,
+.study-card-form textarea,
+.study-title-field input,
+.study-chat textarea {
+  padding: 7px 9px;
+  border: 1px solid #c9c6da;
+  border-radius: 8px;
+  background: white;
+}
+.study-card-form {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.study-card-form h3 {
+  font-size: 1rem;
+}
+.study-card-form textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.study-view {
+  max-width: 1000px;
+}
+.study-title-field {
+  flex: 1;
+}
+.study-title-field input {
+  width: 100%;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.study-tabs {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.study-tabs button {
+  padding: 6px 12px;
+}
+.study-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.study-editor textarea {
+  width: 100%;
+  min-height: 360px;
+  padding: 14px;
+  border: 1px solid #c9c6da;
+  border-radius: 12px;
+  font:
+    0.95rem/1.6 ui-monospace,
+    "Cascadia Mono",
+    Menlo,
+    monospace;
+  resize: vertical;
+}
+.study-preview {
+  min-height: 360px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.study-preview > * + * {
+  margin-top: 10px;
+}
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.study-links legend {
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.study-links label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.study-source-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  align-items: start;
+}
+.study-hint {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+}
+.study-name-mark {
+  margin-bottom: 12px;
+}
+.study-pager {
+  margin-bottom: 8px;
+}
+.study-surface {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: 0 1px 4px #17103318;
+}
+.study-surface canvas,
+.study-surface img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.study-surface[data-drawing] {
+  cursor: crosshair;
+}
+.study-draw-layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.study-mark-box {
+  position: absolute;
+  border: 2px solid var(--marker);
+  border-radius: 4px;
+  background: #6143e91f;
+}
+.study-mark-box span {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--marker);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.study-mark-box[aria-pressed="true"] {
+  background: #6143e940;
+  box-shadow: 0 0 0 3px #ffe68a;
+}
+.study-mark-new {
+  border-style: dashed;
+  pointer-events: none;
+}
+.study-text {
+  max-height: 70vh;
+  overflow: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  white-space: pre-wrap;
+}
+.study-marks {
+  display: grid;
+  gap: 10px;
+}
+.study-marks h3 {
+  font-size: 1rem;
+}
+.study-mark-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.study-mark-item[data-selected] {
+  border-color: var(--marker);
+}
+.study-mark-item + .study-mark-item {
+  margin-top: 10px;
+}
+.study-mark-number {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--marker);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.study-cards {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+.study-view section > h3 {
+  font-size: 0.98rem;
+  margin-top: 8px;
+}
+.study-card-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.study-card-row > form {
+  flex: 1;
+}
+.study-card-front {
+  font-weight: 650;
+}
+.study-card-tools {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.study-add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.study-review {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 620px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.study-card-face {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.study-card-back {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #2c2370;
+}
+.study-empty {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.study-chat ol {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+  align-content: start;
+}
+.study-chat li {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f3f2f8;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+.study-chat li[data-role="user"] {
+  background: var(--accent-bg);
+}
+.study-chat form {
+  display: grid;
+  gap: 8px;
+}
+.study-chat textarea {
+  width: 100%;
+  min-height: 60px;
+  resize: vertical;
+}

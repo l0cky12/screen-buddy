@@ -1,0 +1,143 @@
+from manim import *
+
+NARRATION = [
+    (0.5, "Binary search finds an item quickly by cutting the problem in half."),
+    (6.0, "Start with a sorted list. We are looking for thirty one."),
+    (11.0, "Check the middle number, twenty five. Too small, so drop it and everything left of it."),
+    (18.0, "Check the new middle, forty two. Too big, so drop it and everything right of it."),
+    (25.0, "Only thirty one is left. Found it in three checks."),
+    (29.7, "Even a million sorted items need at most twenty checks."),
+    (34.4, "Remember: check the middle, drop half, and repeat."),
+]
+
+
+class Explainer(Scene):
+    def go(self, t):
+        """Wait until the scene clock reaches t seconds."""
+        dt = t - self.renderer.time
+        if dt > 0.05:
+            self.wait(dt)
+
+    def construct(self):
+        # Title card
+        title = Text("Binary Search", font_size=72, color=YELLOW)
+        subtitle = Text("Cut the problem in half", font_size=38)
+        card = VGroup(title, subtitle).arrange(DOWN, buff=0.5)
+        self.go(0.3)
+        self.play(Write(title), run_time=1.5)
+        self.go(3.0)
+        self.play(FadeIn(subtitle, shift=UP * 0.3), run_time=0.8)
+        self.go(5.3)
+        self.play(FadeOut(card), run_time=0.6)
+
+        # Step 1: sorted list and target
+        values = [3, 8, 12, 19, 25, 31, 42, 56, 67]
+        cells = VGroup()
+        for v in values:
+            box = Square(side_length=1.2, color=WHITE, stroke_width=4)
+            num = Text(str(v), font_size=38, color=WHITE).move_to(box)
+            cells.add(VGroup(box, num))
+        cells.arrange(RIGHT, buff=0.15).move_to(ORIGIN)
+
+        self.go(6.0)
+        self.play(
+            LaggedStart(*[FadeIn(c, shift=UP * 0.3) for c in cells], lag_ratio=0.12),
+            run_time=1.6,
+        )
+        target = Text("Find 31", font_size=46, color=YELLOW).move_to(UP * 3)
+        self.go(8.0)
+        self.play(FadeIn(target, shift=DOWN * 0.3), run_time=0.7)
+
+        def drop(indices):
+            anims = []
+            for i in indices:
+                anims.append(cells[i][0].animate.set_stroke(color=WHITE, opacity=0.2))
+                anims.append(cells[i][1].animate.set_opacity(0.2))
+            return anims
+
+        # Step 2: first middle, 25
+        arrow = Arrow(UP * 0.9, ORIGIN, buff=0, color=YELLOW, stroke_width=8)
+        label = Text("middle", font_size=32, color=YELLOW)
+        label.next_to(arrow, UP, buff=0.12)
+        pointer = VGroup(arrow, label)
+        pointer.next_to(cells[4], UP, buff=0.12)
+
+        self.go(11.0)
+        self.play(
+            FadeIn(pointer, shift=DOWN * 0.3),
+            cells[4][0].animate.set_stroke(color=YELLOW),
+            run_time=0.8,
+        )
+        status = Text("25 is too small", font_size=42, color=RED).move_to(DOWN * 1.8)
+        self.go(13.4)
+        self.play(FadeIn(status), run_time=0.5)
+        self.go(14.4)
+        self.play(*drop(range(0, 5)), run_time=1.2)
+        self.go(17.3)
+        self.play(FadeOut(status), run_time=0.4)
+
+        # Step 3: second middle, 42
+        self.go(18.0)
+        self.play(
+            pointer.animate.next_to(cells[6], UP, buff=0.12),
+            cells[6][0].animate.set_stroke(color=YELLOW),
+            run_time=0.9,
+        )
+        status = Text("42 is too big", font_size=42, color=RED).move_to(DOWN * 1.8)
+        self.go(20.4)
+        self.play(FadeIn(status), run_time=0.5)
+        self.go(21.4)
+        self.play(*drop(range(6, 9)), run_time=1.2)
+        self.go(24.3)
+        self.play(FadeOut(status), run_time=0.4)
+
+        # Step 4: found
+        self.go(25.0)
+        self.play(
+            pointer.animate.next_to(cells[5], UP, buff=0.12),
+            cells[5][0].animate.set_stroke(color=GREEN, width=8),
+            cells[5][1].animate.set_color(GREEN),
+            run_time=0.8,
+        )
+        status = Text("Found in 3 checks", font_size=46, color=GREEN).move_to(DOWN * 1.8)
+        self.go(26.6)
+        self.play(FadeIn(status, scale=1.2), run_time=0.6)
+        self.go(28.9)
+        self.play(FadeOut(VGroup(cells, target, pointer, status)), run_time=0.6)
+
+        # Step 5: scaling up to a million items
+        big = Text("1,000,000 items", font_size=48).move_to(UP * 2.8)
+        bars = VGroup()
+        for k in range(6):
+            bars.add(
+                Rectangle(
+                    width=11 / 2 ** k,
+                    height=0.4,
+                    stroke_width=0,
+                    fill_color=YELLOW,
+                    fill_opacity=1,
+                )
+            )
+        bars.arrange(DOWN, buff=0.18, aligned_edge=LEFT).move_to(UP * 0.2)
+        checks = Text("At most 20 checks", font_size=48, color=GREEN).move_to(DOWN * 2.6)
+
+        self.go(29.7)
+        self.play(FadeIn(big), FadeIn(bars[0]), run_time=0.6)
+        self.play(
+            LaggedStart(*[FadeIn(b, shift=DOWN * 0.2) for b in bars[1:]], lag_ratio=0.3),
+            run_time=1.4,
+        )
+        self.go(32.0)
+        self.play(FadeIn(checks, scale=1.2), run_time=0.6)
+        self.go(33.7)
+        self.play(FadeOut(VGroup(big, bars, checks)), run_time=0.5)
+
+        # Recap
+        recap = Text("Check the middle, drop half, repeat", font_size=48, color=YELLOW)
+        recap.scale_to_fit_width(11.5)
+        line = Line(LEFT * 5.75, RIGHT * 5.75, color=GREEN, stroke_width=6)
+        line.next_to(recap, DOWN, buff=0.35)
+        self.go(34.4)
+        self.play(Write(recap), run_time=1.6)
+        self.play(Create(line), run_time=0.6)
+        self.go(38.6)

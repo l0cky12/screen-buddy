@@ -1,0 +1,42 @@
+```json
+[
+  {"type":"text","x":60,"y":20,"text":"World War I Timeline, 1914-1919","fontSize":32},
+  {"type":"text","x":60,"y":70,"text":"Follow the arrows. Each color is a different year.","fontSize":18},
+
+  {"type":"rectangle","id":"e1","x":60,"y":120,"width":260,"height":110,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Jun 28, 1914\nArchduke Franz Ferdinand assassinated"}},
+  {"type":"rectangle","id":"e2","x":400,"y":120,"width":260,"height":110,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Jul 28, 1914\nAustria-Hungary declares war on Serbia"}},
+  {"type":"rectangle","id":"e3","x":740,"y":120,"width":260,"height":110,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Aug 4, 1914\nGermany invades Belgium; Britain enters"}},
+  {"type":"rectangle","id":"e4","x":1080,"y":120,"width":260,"height":110,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Sep 1914\nFirst Battle of the Marne"}},
+
+  {"type":"rectangle","id":"e5","x":1080,"y":330,"width":260,"height":110,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Apr 25, 1915\nGallipoli landings begin"}},
+  {"type":"rectangle","id":"e6","x":740,"y":330,"width":260,"height":110,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"May 7, 1915\nGerman U-boat sinks the Lusitania"}},
+  {"type":"rectangle","id":"e7","x":400,"y":330,"width":260,"height":110,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Feb-Dec 1916\nBattle of Verdun"}},
+  {"type":"rectangle","id":"e8","x":60,"y":330,"width":260,"height":110,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Jul-Nov 1916\nBattle of the Somme"}},
+
+  {"type":"rectangle","id":"e9","x":60,"y":540,"width":260,"height":110,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Mar 1917\nRussian Revolution: Tsar abdicates"}},
+  {"type":"rectangle","id":"e10","x":400,"y":540,"width":260,"height":110,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Apr 6, 1917\nUS declares war on Germany"}},
+  {"type":"rectangle","id":"e11","x":740,"y":540,"width":260,"height":110,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Nov 1917\nBolsheviks seize power in Russia"}},
+  {"type":"rectangle","id":"e12","x":1080,"y":540,"width":260,"height":110,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Mar 3, 1918\nTreaty of Brest-Litovsk: Russia exits"}},
+
+  {"type":"rectangle","id":"e13","x":1080,"y":750,"width":260,"height":110,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Mar 21, 1918\nGerman Spring Offensive begins"}},
+  {"type":"rectangle","id":"e14","x":740,"y":750,"width":260,"height":110,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Aug 8, 1918\nAllied Hundred Days Offensive begins"}},
+  {"type":"rectangle","id":"e15","x":400,"y":750,"width":260,"height":110,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Nov 11, 1918\nArmistice ends the fighting"}},
+  {"type":"rectangle","id":"e16","x":60,"y":750,"width":260,"height":110,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Jun 28, 1919\nTreaty of Versailles signed"}},
+
+  {"type":"arrow","x":320,"y":175,"points":[[0,0],[80,0]],"start":{"id":"e1"},"end":{"id":"e2"}},
+  {"type":"arrow","x":660,"y":175,"points":[[0,0],[80,0]],"start":{"id":"e2"},"end":{"id":"e3"}},
+  {"type":"arrow","x":1000,"y":175,"points":[[0,0],[80,0]],"start":{"id":"e3"},"end":{"id":"e4"}},
+  {"type":"arrow","x":1210,"y":230,"points":[[0,0],[0,100]],"start":{"id":"e4"},"end":{"id":"e5"}},
+  {"type":"arrow","x":1080,"y":385,"points":[[0,0],[-80,0]],"start":{"id":"e5"},"end":{"id":"e6"}},
+  {"type":"arrow","x":740,"y":385,"points":[[0,0],[-80,0]],"start":{"id":"e6"},"end":{"id":"e7"}},
+  {"type":"arrow","x":400,"y":385,"points":[[0,0],[-80,0]],"start":{"id":"e7"},"end":{"id":"e8"}},
+  {"type":"arrow","x":190,"y":440,"points":[[0,0],[0,100]],"start":{"id":"e8"},"end":{"id":"e9"}},
+  {"type":"arrow","x":320,"y":595,"points":[[0,0],[80,0]],"start":{"id":"e9"},"end":{"id":"e10"}},
+  {"type":"arrow","x":660,"y":595,"points":[[0,0],[80,0]],"start":{"id":"e10"},"end":{"id":"e11"}},
+  {"type":"arrow","x":1000,"y":595,"points":[[0,0],[80,0]],"start":{"id":"e11"},"end":{"id":"e12"}},
+  {"type":"arrow","x":1210,"y":650,"points":[[0,0],[0,100]],"start":{"id":"e12"},"end":{"id":"e13"}},
+  {"type":"arrow","x":1080,"y":805,"points":[[0,0],[-80,0]],"start":{"id":"e13"},"end":{"id":"e14"}},
+  {"type":"arrow","x":740,"y":805,"points":[[0,0],[-80,0]],"start":{"id":"e14"},"end":{"id":"e15"}},
+  {"type":"arrow","x":400,"y":805,"points":[[0,0],[-80,0]],"start":{"id":"e15"},"end":{"id":"e16"}}
+]
+```

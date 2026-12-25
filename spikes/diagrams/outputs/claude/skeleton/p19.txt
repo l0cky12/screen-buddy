@@ -1,0 +1,32 @@
+```json
+[
+  {"type":"text","x":390,"y":10,"text":"Three Branches of the US Government","fontSize":32},
+  {"type":"rectangle","id":"const","x":555,"y":70,"width":280,"height":60,"backgroundColor":"#e9ecef","fillStyle":"solid","label":{"text":"US Constitution"}},
+  {"type":"rectangle","id":"leg","x":20,"y":190,"width":410,"height":80,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Legislative Branch: Congress\nMakes the laws"}},
+  {"type":"rectangle","id":"exec","x":490,"y":190,"width":410,"height":80,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Executive Branch\nCarries out the laws"}},
+  {"type":"rectangle","id":"jud","x":960,"y":190,"width":410,"height":80,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Judicial Branch\nInterprets the laws"}},
+  {"type":"rectangle","id":"senate","x":20,"y":335,"width":175,"height":95,"strokeColor":"#1971c2","label":{"text":"Senate\n100 members"}},
+  {"type":"rectangle","id":"house","x":255,"y":335,"width":175,"height":95,"strokeColor":"#1971c2","label":{"text":"House of Reps\n435 members"}},
+  {"type":"rectangle","id":"pres","x":490,"y":335,"width":175,"height":95,"strokeColor":"#e03131","label":{"text":"President"}},
+  {"type":"rectangle","id":"vp","x":725,"y":335,"width":175,"height":95,"strokeColor":"#e03131","label":{"text":"Vice President,\nCabinet,\nagencies"}},
+  {"type":"rectangle","id":"sc","x":960,"y":335,"width":175,"height":95,"strokeColor":"#2f9e44","label":{"text":"Supreme Court\n9 justices"}},
+  {"type":"rectangle","id":"lower","x":1195,"y":335,"width":175,"height":95,"strokeColor":"#2f9e44","label":{"text":"Appeals and\nDistrict Courts"}},
+  {"type":"arrow","x":555,"y":100,"points":[[0,0],[-330,90]],"start":{"id":"const"},"end":{"id":"leg"}},
+  {"type":"arrow","x":695,"y":130,"points":[[0,0],[0,60]],"start":{"id":"const"},"end":{"id":"exec"}},
+  {"type":"arrow","x":835,"y":100,"points":[[0,0],[330,90]],"start":{"id":"const"},"end":{"id":"jud"}},
+  {"type":"arrow","x":107,"y":270,"points":[[0,0],[0,65]],"start":{"id":"leg"},"end":{"id":"senate"}},
+  {"type":"arrow","x":342,"y":270,"points":[[0,0],[0,65]],"start":{"id":"leg"},"end":{"id":"house"}},
+  {"type":"arrow","x":577,"y":270,"points":[[0,0],[0,65]],"start":{"id":"exec"},"end":{"id":"pres"}},
+  {"type":"arrow","x":812,"y":270,"points":[[0,0],[0,65]],"start":{"id":"exec"},"end":{"id":"vp"}},
+  {"type":"arrow","x":1047,"y":270,"points":[[0,0],[0,65]],"start":{"id":"jud"},"end":{"id":"sc"}},
+  {"type":"arrow","x":1282,"y":270,"points":[[0,0],[0,65]],"start":{"id":"jud"},"end":{"id":"lower"}},
+  {"type":"line","x":20,"y":465,"points":[[0,0],[1350,0]]},
+  {"type":"text","x":20,"y":485,"text":"Checks and Balances: how each branch above limits the other two","fontSize":26},
+  {"type":"rectangle","id":"legexec","x":20,"y":540,"width":410,"height":170,"backgroundColor":"#d0ebff","fillStyle":"solid","label":{"text":"CONGRESS CHECKS PRESIDENT\nOverrides vetoes (2/3 vote)\nImpeaches and removes\nControls spending\nSenate approves nominees, treaties"}},
+  {"type":"rectangle","id":"execleg","x":490,"y":540,"width":410,"height":170,"backgroundColor":"#ffe3e3","fillStyle":"solid","label":{"text":"PRESIDENT CHECKS CONGRESS\nVetoes bills\nCalls special sessions\nVice President breaks Senate ties"}},
+  {"type":"rectangle","id":"judleg","x":960,"y":540,"width":410,"height":170,"backgroundColor":"#d3f9d8","fillStyle":"solid","label":{"text":"COURTS CHECK CONGRESS\nStrike down unconstitutional laws\n(judicial review)\nInterpret what laws mean"}},
+  {"type":"rectangle","id":"legjud","x":20,"y":770,"width":410,"height":170,"backgroundColor":"#d0ebff","fillStyle":"solid","label":{"text":"CONGRESS CHECKS COURTS\nSenate confirms judges\nImpeaches and removes judges\nCreates lower courts\nProposes amendments"}},
+  {"type":"rectangle","id":"execjud","x":490,"y":770,"width":410,"height":170,"backgroundColor":"#ffe3e3","fillStyle":"solid","label":{"text":"PRESIDENT CHECKS COURTS\nNominates federal judges\nGrants pardons for\nfederal crimes"}},
+  {"type":"rectangle","id":"judexec","x":960,"y":770,"width":410,"height":170,"backgroundColor":"#d3f9d8","fillStyle":"solid","label":{"text":"COURTS CHECK PRESIDENT\nStrike down unconstitutional\nexecutive actions\nChief Justice presides at\npresidential impeachment trials"}}
+]
+```

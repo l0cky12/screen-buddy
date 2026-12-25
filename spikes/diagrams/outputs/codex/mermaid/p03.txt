@@ -1,0 +1,15 @@
+```mermaid
+flowchart TD
+  A["Write the unbalanced chemical equation"] --> B["List all elements present"]
+  B --> C["Count atoms on both sides"]
+  C --> D{"Are all atom counts equal?"}
+  D -->|"No"| E["Choose an unbalanced element"]
+  E --> F["Balance hydrogen and oxygen last"]
+  F --> G["Adjust coefficients without changing subscripts"]
+  G --> H["Recount atoms on both sides"]
+  H --> D
+  D -->|"Yes"| I["Convert coefficients to smallest whole-number ratio"]
+  I --> J{"Do all atom counts still match?"}
+  J -->|"No"| C
+  J -->|"Yes"| K["Equation is balanced"]
+```

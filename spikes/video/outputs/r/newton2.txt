@@ -1,0 +1,351 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Sequence,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+export const DURATION_SEC = 44;
+
+export const NARRATION: { at: number; text: string }[] = [
+  { at: 0.5, text: "Newton's second law links force, mass, and acceleration." },
+  { at: 4.5, text: "Picture a ten kilogram cart at rest on a smooth floor." },
+  { at: 9.5, text: "Push it with a net force of twenty newtons, and it speeds up." },
+  { at: 15.5, text: "The law says force equals mass times acceleration." },
+  { at: 19.5, text: "So acceleration is twenty divided by ten, which is two meters per second squared." },
+  { at: 26, text: "That means it gains two meters per second of speed every second." },
+  { at: 31.7, text: "Double the mass with the same push, and the acceleration is cut in half." },
+  { at: 38.2, text: "Remember, more force means more acceleration, and more mass means less." },
+];
+
+const BG = "#0f172a";
+const TEXT = "#f1f5f9";
+const FORCE = "#fb923c";
+const MASS = "#60a5fa";
+const ACCEL = "#4ade80";
+const FONT = "Arial, Helvetica, sans-serif";
+
+const START_X = 260;
+const CART_W = 180;
+
+// Seconds since the current scene began
+const useSeconds = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return frame / fps;
+};
+
+const fadeAt = (t: number, start: number) =>
+  interpolate(t, [start, start + 0.4], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+const Canvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill>
+    <svg width={1280} height={720} viewBox="0 0 1280 720">
+      {children}
+    </svg>
+  </AbsoluteFill>
+);
+
+const Label: React.FC<{
+  x: number;
+  y: number;
+  size?: number;
+  color?: string;
+  delay?: number;
+  bold?: boolean;
+  children: React.ReactNode;
+}> = ({ x, y, size = 40, color = TEXT, delay = 0, bold = true, children }) => {
+  const t = useSeconds();
+  const o = fadeAt(t, delay);
+  return (
+    <text
+      x={x}
+      y={y + (1 - o) * 16}
+      fontSize={size}
+      fill={color}
+      opacity={o}
+      textAnchor="middle"
+      fontFamily={FONT}
+      fontWeight={bold ? 700 : 400}
+    >
+      {children}
+    </text>
+  );
+};
+
+const Floor: React.FC<{ y: number }> = ({ y }) => (
+  <line x1={60} y1={y} x2={1220} y2={y} stroke={TEXT} strokeWidth={5} />
+);
+
+const Cart: React.FC<{
+  x: number;
+  floorY: number;
+  label: string;
+  bodyH?: number;
+}> = ({ x, floorY, label, bodyH = 110 }) => {
+  const top = floorY - 30 - bodyH;
+  return (
+    <g>
+      <rect x={x} y={top} width={CART_W} height={bodyH} rx={12} fill={MASS} />
+      <circle cx={x + 42} cy={floorY - 21} r={18} fill={TEXT} stroke={BG} strokeWidth={5} />
+      <circle cx={x + CART_W - 42} cy={floorY - 21} r={18} fill={TEXT} stroke={BG} strokeWidth={5} />
+      <text
+        x={x + CART_W / 2}
+        y={top + bodyH / 2 + 6}
+        fontSize={44}
+        fontWeight={700}
+        fontFamily={FONT}
+        fill={BG}
+        textAnchor="middle"
+      >
+        {label}
+      </text>
+    </g>
+  );
+};
+
+// Arrow that pushes on the left side of a cart
+const Push: React.FC<{ cartX: number; y: number; opacity: number }> = ({
+  cartX,
+  y,
+  opacity,
+}) => {
+  const tip = cartX - 8;
+  const tail = cartX - 170;
+  return (
+    <g opacity={opacity}>
+      <line x1={tail} y1={y} x2={tip - 28} y2={y} stroke={FORCE} strokeWidth={14} />
+      <polygon
+        points={`${tip},${y} ${tip - 36},${y - 24} ${tip - 36},${y + 24}`}
+        fill={FORCE}
+      />
+      <text
+        x={cartX - 95}
+        y={y - 36}
+        fontSize={42}
+        fontWeight={700}
+        fontFamily={FONT}
+        fill={FORCE}
+        textAnchor="middle"
+      >
+        20 N
+      </text>
+    </g>
+  );
+};
+
+const Title: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame, fps, config: { damping: 200 } });
+  return (
+    <Canvas>
+      <Label x={640} y={340} size={92}>
+        Newton's Second Law
+      </Label>
+      <rect x={640 - 260 * s} y={380} width={520 * s} height={8} fill={FORCE} />
+      <Label x={400} y={470} size={46} color={FORCE} delay={1.6}>
+        Force
+      </Label>
+      <Label x={600} y={470} size={46} color={MASS} delay={2}>
+        Mass
+      </Label>
+      <Label x={860} y={470} size={46} color={ACCEL} delay={2.6}>
+        Acceleration
+      </Label>
+    </Canvas>
+  );
+};
+
+const AtRest: React.FC = () => (
+  <Canvas>
+    <Label x={640} y={130} size={56}>
+      A cart at rest
+    </Label>
+    <Floor y={520} />
+    <Cart x={START_X} floorY={520} label="10 kg" />
+    <Label x={START_X + CART_W / 2} y={600} size={40} delay={1.8}>
+      speed = 0
+    </Label>
+  </Canvas>
+);
+
+const PushScene: React.FC = () => {
+  const t = useSeconds();
+  const x = START_X + 12 * t * t;
+  return (
+    <Canvas>
+      <Label x={640} y={130} size={56}>
+        A net force speeds it up
+      </Label>
+      <Floor y={520} />
+      <Cart x={x} floorY={520} label="10 kg" />
+      <Push cartX={x} y={435} opacity={fadeAt(t, 0)} />
+    </Canvas>
+  );
+};
+
+const Law: React.FC = () => (
+  <Canvas>
+    <Label x={280} y={370} size={170} color={FORCE} delay={0.9}>
+      F
+    </Label>
+    <Label x={450} y={370} size={130} delay={1.3}>
+      =
+    </Label>
+    <Label x={640} y={370} size={170} color={MASS} delay={1.7}>
+      m
+    </Label>
+    <Label x={820} y={370} size={130} delay={2.1}>
+      ×
+    </Label>
+    <Label x={1000} y={370} size={170} color={ACCEL} delay={2.4}>
+      a
+    </Label>
+    <Label x={280} y={470} size={42} color={FORCE} delay={0.9}>
+      force
+    </Label>
+    <Label x={640} y={470} size={42} color={MASS} delay={1.7}>
+      mass
+    </Label>
+    <Label x={1000} y={470} size={42} color={ACCEL} delay={2.4}>
+      acceleration
+    </Label>
+  </Canvas>
+);
+
+const Solve: React.FC = () => {
+  const t = useSeconds();
+  return (
+    <Canvas>
+      <Label x={640} y={190} size={76}>
+        <tspan fill={ACCEL}>a</tspan> = <tspan fill={FORCE}>F</tspan> ÷{" "}
+        <tspan fill={MASS}>m</tspan>
+      </Label>
+      <Label x={640} y={350} size={76} delay={0.9}>
+        <tspan fill={ACCEL}>a</tspan> = <tspan fill={FORCE}>20 N</tspan> ÷{" "}
+        <tspan fill={MASS}>10 kg</tspan>
+      </Label>
+      <rect
+        x={400}
+        y={430}
+        width={480}
+        height={150}
+        rx={20}
+        fill="none"
+        stroke={ACCEL}
+        strokeWidth={6}
+        opacity={fadeAt(t, 3.2)}
+      />
+      <Label x={640} y={532} size={84} color={ACCEL} delay={3.2}>
+        a = 2 m/s²
+      </Label>
+    </Canvas>
+  );
+};
+
+const SpeedBars: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const base = 570;
+  return (
+    <Canvas>
+      <Label x={640} y={120} size={56}>
+        +2 m/s every second
+      </Label>
+      <line x1={240} y1={base} x2={1040} y2={base} stroke={TEXT} strokeWidth={5} />
+      {[1, 2, 3].map((n) => {
+        const delay = 0.6 + (n - 1) * 1;
+        const s = spring({
+          frame: frame - Math.round(delay * fps),
+          fps,
+          config: { damping: 200 },
+        });
+        const h = 110 * n * s;
+        const cx = 390 + (n - 1) * 250;
+        return (
+          <g key={n}>
+            <rect x={cx - 65} y={base - h} width={130} height={h} fill={ACCEL} />
+            <Label x={cx} y={base - 110 * n - 18} size={42} color={ACCEL} delay={delay + 0.3}>
+              {`${2 * n} m/s`}
+            </Label>
+            <Label x={cx} y={625} size={40} delay={delay}>
+              {`${n} s`}
+            </Label>
+          </g>
+        );
+      })}
+    </Canvas>
+  );
+};
+
+const DoubleMass: React.FC = () => {
+  const t = useSeconds();
+  const x1 = START_X + 12 * t * t;
+  const x2 = START_X + 6 * t * t;
+  return (
+    <Canvas>
+      <Label x={640} y={110} size={54}>
+        Same push, double the mass
+      </Label>
+      <Floor y={340} />
+      <Cart x={x1} floorY={340} label="10 kg" />
+      <Push cartX={x1} y={255} opacity={1} />
+      <Label x={1130} y={270} size={48} color={ACCEL} delay={0.4}>
+        2 m/s²
+      </Label>
+      <Floor y={620} />
+      <Cart x={x2} floorY={620} label="20 kg" bodyH={160} />
+      <Push cartX={x2} y={515} opacity={1} />
+      <Label x={1130} y={530} size={48} color={ACCEL} delay={3.6}>
+        1 m/s²
+      </Label>
+    </Canvas>
+  );
+};
+
+const Recap: React.FC = () => (
+  <Canvas>
+    <Label x={640} y={330} size={130}>
+      <tspan fill={FORCE}>F</tspan> = <tspan fill={MASS}>m</tspan> ×{" "}
+      <tspan fill={ACCEL}>a</tspan>
+    </Label>
+    <Label x={640} y={460} size={44} delay={0.4}>
+      More force, more acceleration. More mass, less.
+    </Label>
+  </Canvas>
+);
+
+const SCENES: { start: number; end: number; Scene: React.FC }[] = [
+  { start: 0, end: 4.5, Scene: Title },
+  { start: 4.5, end: 9.5, Scene: AtRest },
+  { start: 9.5, end: 15.5, Scene: PushScene },
+  { start: 15.5, end: 19.5, Scene: Law },
+  { start: 19.5, end: 26, Scene: Solve },
+  { start: 26, end: 31.7, Scene: SpeedBars },
+  { start: 31.7, end: 38.2, Scene: DoubleMass },
+  { start: 38.2, end: DURATION_SEC, Scene: Recap },
+];
+
+export const Video: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ backgroundColor: BG }}>
+      {SCENES.map(({ start, end, Scene }) => {
+        const from = Math.round(start * fps);
+        const to = Math.round(end * fps);
+        return (
+          <Sequence key={start} from={from} durationInFrames={to - from}>
+            <Scene />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

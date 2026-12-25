@@ -1,0 +1,349 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+export const DURATION_SEC = 43;
+
+export const NARRATION: { at: number; text: string }[] = [
+  { at: 0.5, text: "Here is how binary search finds a number fast." },
+  { at: 4.8, text: "Start with a sorted list. We want to find thirty one." },
+  {
+    at: 10,
+    text: "Check the middle. Twenty two is too small, so discard it and everything to its left.",
+  },
+  {
+    at: 17.2,
+    text: "Check the new middle. Forty is too big, so discard it and everything to its right.",
+  },
+  {
+    at: 24.4,
+    text: "One number is left, and it is thirty one. Found in three checks.",
+  },
+  {
+    at: 30.4,
+    text: "Each check halves the list, so a million items take only about twenty checks.",
+  },
+  {
+    at: 36.8,
+    text: "In a sorted list, check the middle, discard half, and repeat.",
+  },
+];
+
+const BG = "#0f172a";
+const TEXT = "#f8fafc";
+const BLUE = "#38bdf8";
+const YELLOW = "#facc15";
+const GREEN = "#4ade80";
+
+const FONT = "Arial, Helvetica, sans-serif";
+
+const LIST = [4, 9, 15, 22, 31, 40, 57];
+const BOX = 120;
+const STEP = 140;
+const LEFT = 160;
+const BOX_TOP = 330;
+
+const clamp = {
+  extrapolateLeft: "clamp" as const,
+  extrapolateRight: "clamp" as const,
+};
+
+const ramp = (t: number, start: number, dur = 0.4) =>
+  interpolate(t, [start, start + dur], [0, 1], clamp);
+
+const windowed = (t: number, start: number, end: number) =>
+  Math.min(ramp(t, start, 0.35), 1 - ramp(t, end - 0.3, 0.3));
+
+const Line: React.FC<{
+  top: number;
+  size: number;
+  color?: string;
+  opacity?: number;
+  children: React.ReactNode;
+}> = ({ top, size, color = TEXT, opacity = 1, children }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: 60,
+      width: 1160,
+      top,
+      textAlign: "center",
+      fontSize: size,
+      lineHeight: 1.2,
+      fontWeight: 700,
+      color,
+      opacity,
+      whiteSpace: "nowrap",
+    }}
+  >
+    {children}
+  </div>
+);
+
+const TitleScene: React.FC<{ t: number }> = ({ t }) => {
+  const widths = [640, 320, 160, 80];
+  return (
+    <AbsoluteFill style={{ opacity: windowed(t, 0, 4.7) }}>
+      <Line top={190} size={96}>
+        Binary Search
+      </Line>
+      <Line top={320} size={42} color={BLUE} opacity={ramp(t, 0.8)}>
+        Find it by halving
+      </Line>
+      {widths.map((w, i) => (
+        <div
+          key={w}
+          style={{
+            position: "absolute",
+            top: 430 + i * 38,
+            left: 640 - w / 2,
+            width: w * ramp(t, 1.2 + i * 0.5, 0.5),
+            height: 22,
+            borderRadius: 11,
+            background: i === 3 ? GREEN : BLUE,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+const ListScene: React.FC<{ t: number }> = ({ t }) => {
+  const { fps } = useVideoConfig();
+  const discardLeftAt = 13.4;
+  const discardRightAt = 20.8;
+  const foundAt = 25.6;
+
+  const discardLeft = ramp(t, discardLeftAt, 0.6);
+  const discardRight = ramp(t, discardRightAt, 0.6);
+  const found = t >= foundAt;
+
+  const headers = [
+    { text: "A sorted list", from: 4.8, to: 10 },
+    { text: "Check 1", from: 10, to: 17.2 },
+    { text: "Check 2", from: 17.2, to: 24.4 },
+    { text: "Check 3", from: 24.4, to: 31 },
+  ];
+
+  const verdicts = [
+    { text: "22 < 31: too small", color: YELLOW, from: 11.2, to: 17.2 },
+    { text: "40 > 31: too big", color: YELLOW, from: 18.8, to: 24.4 },
+    { text: "Found in 3 checks!", color: GREEN, from: 27.4, to: 31 },
+  ];
+
+  const midIndex = interpolate(
+    t,
+    [17.2, 17.8, 24.4, 25],
+    [3, 5, 5, 4],
+    clamp
+  );
+  const pointerX = LEFT + BOX / 2 + midIndex * STEP;
+
+  const rangeStart = interpolate(discardLeft, [0, 1], [0, 4]);
+  const rangeEnd = interpolate(discardRight, [0, 1], [6, 4]);
+
+  const pop = spring({
+    frame: (t - foundAt) * fps,
+    fps,
+    config: { damping: 10 },
+  });
+
+  return (
+    <AbsoluteFill style={{ opacity: windowed(t, 4.7, 30.3) }}>
+      {headers.map((h) => (
+        <Line
+          key={h.text}
+          top={55}
+          size={54}
+          opacity={windowed(t, h.from, h.to)}
+        >
+          {h.text}
+        </Line>
+      ))}
+
+      <Line top={140} size={42} color={GREEN} opacity={ramp(t, 6.8)}>
+        Find 31
+      </Line>
+
+      <div
+        style={{
+          position: "absolute",
+          left: pointerX - 80,
+          width: 160,
+          top: 226,
+          textAlign: "center",
+          color: YELLOW,
+          fontSize: 32,
+          lineHeight: 1.2,
+          fontWeight: 700,
+          opacity: ramp(t, 10),
+        }}
+      >
+        middle
+        <svg
+          width={40}
+          height={46}
+          viewBox="0 0 40 46"
+          style={{ display: "block", margin: "4px auto 0" }}
+        >
+          <line x1={20} y1={0} x2={20} y2={28} stroke={YELLOW} strokeWidth={6} />
+          <polygon points="4,24 36,24 20,44" fill={YELLOW} />
+        </svg>
+      </div>
+
+      {LIST.map((n, i) => {
+        const appear = ramp(t, 4.9 + i * 0.15, 0.3);
+        const gone = i <= 3 ? discardLeft : i >= 5 ? discardRight : 0;
+        const isFound = i === 4 && found;
+        const isMiddle =
+          (i === 3 && t >= 10 && t < 17.2) ||
+          (i === 5 && t >= 17.7 && t < 24.4) ||
+          (i === 4 && t >= 24.9);
+        const border = isFound ? GREEN : isMiddle ? YELLOW : BLUE;
+        return (
+          <div
+            key={n}
+            style={{
+              position: "absolute",
+              left: LEFT + i * STEP,
+              top: BOX_TOP,
+              width: BOX,
+              height: BOX,
+              boxSizing: "border-box",
+              borderRadius: 16,
+              border: `6px solid ${border}`,
+              background: isFound ? GREEN : BG,
+              color: isFound ? BG : TEXT,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 50,
+              fontWeight: 700,
+              opacity: appear * (1 - 0.7 * gone),
+              transform: `translateY(${(1 - appear) * 30}px) scale(${
+                isFound ? 1 + 0.08 * pop : 1 - 0.12 * gone
+              })`,
+            }}
+          >
+            {n}
+          </div>
+        );
+      })}
+
+      <div
+        style={{
+          position: "absolute",
+          top: 478,
+          left: LEFT + rangeStart * STEP,
+          width: (rangeEnd - rangeStart) * STEP + BOX,
+          height: 10,
+          borderRadius: 5,
+          background: found ? GREEN : BLUE,
+          opacity: ramp(t, 6),
+        }}
+      />
+
+      {verdicts.map((v) => (
+        <Line
+          key={v.text}
+          top={540}
+          size={54}
+          color={v.color}
+          opacity={windowed(t, v.from, v.to)}
+        >
+          {v.text}
+        </Line>
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+const HalvingScene: React.FC<{ t: number }> = ({ t }) => {
+  const rows = [
+    { label: "1,000,000", width: 800 },
+    { label: "500,000", width: 400 },
+    { label: "250,000", width: 200 },
+    { label: "125,000", width: 100 },
+    { label: "... 1", width: 10 },
+  ];
+  return (
+    <AbsoluteFill style={{ opacity: windowed(t, 30.3, 36.7) }}>
+      <Line top={55} size={54}>
+        Each check halves the list
+      </Line>
+      {rows.map((r, i) => {
+        const p = ramp(t, 30.7 + i * 0.6, 0.5);
+        const last = i === rows.length - 1;
+        return (
+          <React.Fragment key={r.label}>
+            <div
+              style={{
+                position: "absolute",
+                left: 80,
+                width: 240,
+                top: 165 + i * 78,
+                textAlign: "right",
+                fontSize: 40,
+                lineHeight: "50px",
+                fontWeight: 700,
+                color: last ? GREEN : TEXT,
+                opacity: p,
+              }}
+            >
+              {r.label}
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                left: 350,
+                top: 165 + i * 78,
+                width: r.width * p,
+                height: 50,
+                borderRadius: Math.min(10, r.width / 2),
+                background: last ? GREEN : BLUE,
+              }}
+            />
+          </React.Fragment>
+        );
+      })}
+      <Line top={580} size={60} color={YELLOW} opacity={ramp(t, 34.2)}>
+        About 20 checks
+      </Line>
+    </AbsoluteFill>
+  );
+};
+
+const RecapScene: React.FC<{ t: number }> = ({ t }) => (
+  <AbsoluteFill style={{ opacity: ramp(t, 36.7) }}>
+    <Line top={300} size={54}>
+      <span style={{ color: YELLOW, opacity: ramp(t, 37.8) }}>
+        Check the middle.
+      </span>{" "}
+      <span style={{ color: BLUE, opacity: ramp(t, 39.1) }}>Discard half.</span>{" "}
+      <span style={{ color: GREEN, opacity: ramp(t, 40.1) }}>Repeat.</span>
+    </Line>
+    <Line top={400} size={36} opacity={ramp(t, 36.8)}>
+      Works on sorted lists
+    </Line>
+  </AbsoluteFill>
+);
+
+export const Video: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+
+  return (
+    <AbsoluteFill style={{ background: BG, color: TEXT, fontFamily: FONT }}>
+      {t < 4.7 && <TitleScene t={t} />}
+      {t >= 4.7 && t < 30.3 && <ListScene t={t} />}
+      {t >= 30.3 && t < 36.7 && <HalvingScene t={t} />}
+      {t >= 36.7 && <RecapScene t={t} />}
+    </AbsoluteFill>
+  );
+};

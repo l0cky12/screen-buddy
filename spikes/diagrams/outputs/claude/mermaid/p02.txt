@@ -1,0 +1,19 @@
+```mermaid
+flowchart TD
+  P["Pyruvate (3C)"] -->|"CO2 + NADH released"| A["Acetyl-CoA (2C)"]
+  A -->|"joins cycle, CoA released"| C["Citrate (6C)"]
+  O["Oxaloacetate (4C)"] -->|"combines with acetyl-CoA"| C
+  C -->|"rearranged"| I["Isocitrate (6C)"]
+  I -->|"oxidized"| K["Alpha-ketoglutarate (5C)"]
+  K -->|"oxidized, CoA added"| SC["Succinyl-CoA (4C)"]
+  SC -->|"CoA released"| S["Succinate (4C)"]
+  S -->|"oxidized"| F["Fumarate (4C)"]
+  F -->|"H2O added"| M["Malate (4C)"]
+  M -->|"oxidized, cycle restarts"| O
+  I -.->|"releases"| R1["CO2 + NADH"]
+  K -.->|"releases"| R2["CO2 + NADH"]
+  SC -.->|"produces"| R3["ATP (or GTP)"]
+  S -.->|"produces"| R4["FADH2"]
+  M -.->|"produces"| R5["NADH"]
+  T["Per turn: 2 CO2, 3 NADH,<br/>1 FADH2, 1 ATP"]
+```

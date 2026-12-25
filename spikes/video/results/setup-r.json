@@ -1,0 +1,22 @@
+﻿{
+    "pipeline":  "r",
+    "installed_at":  "2026-12-24T14:40:27.0195744-06:00",
+    "steps":  [
+                  {
+                      "step":  "npm install",
+                      "seconds":  24.8
+                  },
+                  {
+                      "step":  "remotion browser ensure (Chrome Headless Shell)",
+                      "seconds":  17.8
+                  }
+              ],
+    "sizes_mb":  {
+                     "node_modules_total_mb":  490.4,
+                     "chrome_headless_shell_mb":  303,
+                     "node_modules_without_browser_mb":  187.4,
+                     "compositor_mb (ffmpeg+ffprobe+renderer)":  28.4,
+                     "node_exe_mb (sidecar runtime a student lacks)":  95.3,
+                     "npm_cache_mb":  58.5
+                 }
+}

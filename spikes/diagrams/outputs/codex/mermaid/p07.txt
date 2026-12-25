@@ -1,0 +1,24 @@
+```mermaid
+flowchart TD
+  A["June 1914: Archduke Franz Ferdinand assassinated"]
+  B["July 1914: Austria-Hungary declares war on Serbia"]
+  C["August 1914: Germany invades Belgium"]
+  D["September 1914: First Battle of the Marne"]
+  E["Late 1914: Trench warfare becomes established"]
+  F["April 1915: Gallipoli landings begin"]
+  G["May 1915: Lusitania sunk"]
+  H["February 1916: Battle of Verdun begins"]
+  I["July 1916: Battle of the Somme begins"]
+  J["April 1917: United States enters war"]
+  K["November 1917: Bolsheviks seize power in Russia"]
+  L["March 1918: Treaty of Brest-Litovsk"]
+  M["March 1918: German Spring Offensive begins"]
+  N["August 1918: Allied Hundred Days Offensive begins"]
+  O["11 November 1918: Armistice ends fighting"]
+  P["January 1919: Paris Peace Conference begins"]
+  Q["28 June 1919: Treaty of Versailles signed"]
+  A --> B --> C --> D --> E
+  E --> F --> G --> H --> I
+  I --> J --> K --> L --> M
+  M --> N --> O --> P --> Q
+```

@@ -1,0 +1,23 @@
+```mermaid
+flowchart TD
+  SUN["Sun heats Earth's surface"]
+  OCEAN["Oceans, lakes and rivers"]
+  PLANTS["Plants"]
+  VAPOR["Water vapor in atmosphere"]
+  CLOUDS["Clouds"]
+  LAND["Land surface"]
+  SOIL["Soil moisture"]
+  GROUND["Groundwater"]
+
+  SUN -->|"provides energy"| OCEAN
+  OCEAN -->|"evaporation"| VAPOR
+  PLANTS -->|"transpiration"| VAPOR
+  VAPOR -->|"condensation"| CLOUDS
+  CLOUDS -->|"precipitation"| LAND
+  CLOUDS -->|"precipitation"| OCEAN
+  LAND -->|"runoff"| OCEAN
+  LAND -->|"infiltration"| SOIL
+  SOIL -->|"root uptake"| PLANTS
+  SOIL -->|"percolation"| GROUND
+  GROUND -->|"groundwater flow"| OCEAN
+```

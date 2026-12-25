@@ -1,0 +1,29 @@
+```json
+[
+  {"type":"text","x":375,"y":20,"text":"How to Balance a Chemical Equation","fontSize":32},
+  {"type":"rectangle","id":"a","x":50,"y":100,"width":340,"height":90,"label":{"text":"Write the unbalanced\nequation"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"b","x":530,"y":100,"width":340,"height":90,"label":{"text":"List all elements\nin the equation"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"c","x":1010,"y":100,"width":340,"height":90,"label":{"text":"Count atoms of each\nelement on both sides"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"d","x":1010,"y":300,"width":340,"height":100,"label":{"text":"Choose an element\nwith unequal counts"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"e","x":530,"y":300,"width":340,"height":100,"label":{"text":"Adjust coefficients to\nbalance an element"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"f","x":50,"y":300,"width":340,"height":100,"label":{"text":"Recount all atoms\non both sides"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"g","x":50,"y":550,"width":340,"height":100,"label":{"text":"Compare reactant and\nproduct atom counts"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"diamond","id":"h","x":510,"y":490,"width":380,"height":220,"label":{"text":"All elements\nbalanced?"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"i","x":1010,"y":550,"width":340,"height":100,"label":{"text":"Reduce coefficients to\nsmallest whole numbers"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"j","x":1010,"y":790,"width":340,"height":100,"label":{"text":"Check each element has\nequal atoms on both sides"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"ellipse","id":"k","x":530,"y":780,"width":340,"height":120,"label":{"text":"Equation balanced!"},"strokeColor":"#2b8a3e","backgroundColor":"#8ce99a","fillStyle":"solid"},
+  {"type":"arrow","x":390,"y":145,"start":{"id":"a"},"end":{"id":"b"}},
+  {"type":"arrow","x":870,"y":145,"start":{"id":"b"},"end":{"id":"c"}},
+  {"type":"arrow","x":1180,"y":190,"start":{"id":"c"},"end":{"id":"d"}},
+  {"type":"arrow","x":1010,"y":350,"start":{"id":"d"},"end":{"id":"e"}},
+  {"type":"arrow","x":530,"y":350,"start":{"id":"e"},"end":{"id":"f"}},
+  {"type":"arrow","x":220,"y":400,"start":{"id":"f"},"end":{"id":"g"}},
+  {"type":"arrow","x":390,"y":600,"start":{"id":"g"},"end":{"id":"h"}},
+  {"type":"arrow","x":700,"y":490,"start":{"id":"h"},"end":{"id":"e"},"label":{"text":"No"}},
+  {"type":"arrow","x":890,"y":600,"start":{"id":"h"},"end":{"id":"i"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":1180,"y":650,"start":{"id":"i"},"end":{"id":"j"}},
+  {"type":"arrow","x":1010,"y":840,"start":{"id":"j"},"end":{"id":"k"}},
+  {"type":"text","x":50,"y":770,"text":"Important rule","fontSize":24,"strokeColor":"#c92a2a"},
+  {"type":"text","x":50,"y":815,"text":"Change coefficients only.\nNever change subscripts.","fontSize":21,"strokeColor":"#c92a2a"}
+]
+```

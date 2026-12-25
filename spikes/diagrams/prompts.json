@@ -1,0 +1,22 @@
+[
+  { "id": "p01", "subject": "biology", "kind": "process", "prompt": "Draw the stages of mitosis (prophase, metaphase, anaphase, telophase, cytokinesis) with one line on what happens in each." },
+  { "id": "p02", "subject": "biology", "kind": "cycle", "prompt": "Diagram the Krebs cycle: show the main molecules in order, where CO2 is released, and where NADH, FADH2 and ATP are produced." },
+  { "id": "p03", "subject": "chemistry", "kind": "flowchart", "prompt": "Make a flowchart for balancing a chemical equation, from writing the unbalanced equation to checking that atoms match on both sides." },
+  { "id": "p04", "subject": "chemistry", "kind": "comparison", "prompt": "Compare ionic, covalent and metallic bonds: how each forms, what particles are involved, and one example of each." },
+  { "id": "p05", "subject": "physics", "kind": "free-body", "prompt": "Draw the forces on a block sliding down a frictionless-ish incline: weight, its components along and perpendicular to the slope, the normal force and friction." },
+  { "id": "p06", "subject": "physics", "kind": "process", "prompt": "Show how to solve a projectile motion problem step by step, from splitting the velocity into components to finding range and time of flight." },
+  { "id": "p07", "subject": "history", "kind": "timeline", "prompt": "Make a timeline of the main events of World War I from the assassination of Archduke Franz Ferdinand in 1914 to the Treaty of Versailles in 1919." },
+  { "id": "p08", "subject": "history", "kind": "causes", "prompt": "Diagram the causes of World War I (militarism, alliances, imperialism, nationalism) and how they led to the outbreak of war in 1914." },
+  { "id": "p09", "subject": "economics", "kind": "chart", "prompt": "Draw a supply and demand graph with the equilibrium price and quantity, and show what happens to the equilibrium when demand increases." },
+  { "id": "p10", "subject": "economics", "kind": "cycle", "prompt": "Diagram the circular flow of the economy between households, firms, product markets, factor markets and the government." },
+  { "id": "p11", "subject": "computer science", "kind": "sequence", "prompt": "Show the TCP three-way handshake and connection teardown between a client and a server as a sequence diagram." },
+  { "id": "p12", "subject": "computer science", "kind": "flowchart", "prompt": "Make a flowchart of the binary search algorithm on a sorted array, including the cases where the target is found, too small, too large, or missing." },
+  { "id": "p13", "subject": "computer science", "kind": "hierarchy", "prompt": "Draw a class hierarchy for an Animal base class with Mammal, Bird and Reptile subclasses, and two concrete animals under each subclass." },
+  { "id": "p14", "subject": "literature", "kind": "structure", "prompt": "Diagram Freytag's pyramid for plot structure (exposition, rising action, climax, falling action, resolution) and fill each stage with an event from Romeo and Juliet." },
+  { "id": "p15", "subject": "mathematics", "kind": "proof", "prompt": "Lay out the steps of a proof by induction, then apply them to prove that the sum of the first n positive integers equals n(n+1)/2." },
+  { "id": "p16", "subject": "mathematics", "kind": "decision", "prompt": "Make a decision flowchart for solving a quadratic equation: when to factor, when to complete the square, and when to use the quadratic formula." },
+  { "id": "p17", "subject": "geography", "kind": "cycle", "prompt": "Draw the water cycle with evaporation, condensation, precipitation, runoff, infiltration and transpiration." },
+  { "id": "p18", "subject": "biology", "kind": "mind map", "prompt": "Make a mind map of the main organelles in a eukaryotic cell with a short note on the function of each." },
+  { "id": "p19", "subject": "civics", "kind": "hierarchy", "prompt": "Diagram the three branches of the US government, the main bodies in each, and the checks and balances between the branches." },
+  { "id": "p20", "subject": "study skills", "kind": "mind map", "prompt": "Make a mind map of study techniques for exam preparation: active recall, spaced repetition, practice problems, teaching others, and planning." }
+]

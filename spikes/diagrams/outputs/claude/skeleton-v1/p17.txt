@@ -1,0 +1,28 @@
+```json
+[
+  {"type":"text","x":560,"y":20,"text":"The Water Cycle","fontSize":32},
+
+  {"type":"ellipse","id":"sun","x":40,"y":100,"width":200,"height":100,"label":{"text":"Sun (energy)"},"strokeColor":"#f08c00","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"vapor","x":380,"y":110,"width":240,"height":80,"label":{"text":"Water vapor in air"},"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid"},
+  {"type":"ellipse","id":"clouds","x":980,"y":100,"width":240,"height":100,"label":{"text":"Clouds"},"strokeColor":"#495057","backgroundColor":"#dee2e6","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"plants","x":560,"y":420,"width":200,"height":80,"label":{"text":"Plants"},"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"land","x":980,"y":420,"width":240,"height":80,"label":{"text":"Land surface"},"strokeColor":"#846358","backgroundColor":"#eaddd7","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"ocean","x":40,"y":600,"width":240,"height":90,"label":{"text":"Oceans and lakes"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"rivers","x":560,"y":605,"width":220,"height":80,"label":{"text":"Rivers and streams"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"soil","x":980,"y":660,"width":240,"height":80,"label":{"text":"Soil water"},"strokeColor":"#846358","backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"rectangle","id":"ground","x":980,"y":860,"width":240,"height":80,"label":{"text":"Groundwater"},"strokeColor":"#0c8599","backgroundColor":"#99e9f2","fillStyle":"solid"},
+
+  {"type":"arrow","x":140,"y":200,"start":{"id":"sun"},"end":{"id":"ocean"},"label":{"text":"heats water"},"strokeColor":"#f08c00"},
+  {"type":"arrow","x":220,"y":600,"start":{"id":"ocean"},"end":{"id":"vapor"},"label":{"text":"Evaporation"},"strokeColor":"#e03131"},
+  {"type":"arrow","x":640,"y":420,"start":{"id":"plants"},"end":{"id":"vapor"},"label":{"text":"Transpiration"},"strokeColor":"#2f9e44"},
+  {"type":"arrow","x":620,"y":150,"start":{"id":"vapor"},"end":{"id":"clouds"},"label":{"text":"Condensation (cooling)"},"strokeColor":"#495057"},
+  {"type":"arrow","x":1100,"y":200,"start":{"id":"clouds"},"end":{"id":"land"},"label":{"text":"Precipitation"},"strokeColor":"#1971c2"},
+  {"type":"arrow","x":980,"y":490,"start":{"id":"land"},"end":{"id":"rivers"},"label":{"text":"Runoff"},"strokeColor":"#1971c2"},
+  {"type":"arrow","x":560,"y":645,"start":{"id":"rivers"},"end":{"id":"ocean"},"label":{"text":"flows to sea"},"strokeColor":"#1971c2"},
+  {"type":"arrow","x":1100,"y":500,"start":{"id":"land"},"end":{"id":"soil"},"label":{"text":"Infiltration"},"strokeColor":"#846358"},
+  {"type":"arrow","x":1100,"y":740,"start":{"id":"soil"},"end":{"id":"ground"},"label":{"text":"Percolation"},"strokeColor":"#846358"},
+  {"type":"arrow","x":980,"y":900,"start":{"id":"ground"},"end":{"id":"ocean"},"label":{"text":"Groundwater flow"},"strokeColor":"#0c8599"}
+]
+```

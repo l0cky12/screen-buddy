@@ -1,0 +1,372 @@
+/* The wizard is a normal opaque window; the pill's global styles make the page transparent. */
+html[data-view="setup"],
+html[data-view="setup"] body {
+  background: #faf9ff;
+  overflow: auto;
+}
+html[data-view="setup"] #root {
+  overflow: visible;
+  height: auto;
+  min-height: 100%;
+  background: transparent;
+}
+
+.wizard {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 32px 32px;
+  color: #1c1733;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.wizard h1 {
+  margin: 18px 0 8px;
+  font-size: 1.7rem;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.wizard p {
+  margin: 0 0 14px;
+}
+.wizard .small {
+  font-size: 0.9rem;
+  color: #5f5a78;
+}
+.wizard .small svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.card:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.test-mode {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff4d6;
+  color: #6b4b00;
+  font-size: 0.85rem;
+}
+
+.steps {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: #5f5a78;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.steps span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #cbc6e6;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.steps [data-state="now"] {
+  color: #1c1733;
+  font-weight: 700;
+}
+.steps [data-state="now"] span {
+  background: var(--accent, #6146df);
+  border-color: var(--accent, #6146df);
+  color: white;
+}
+.steps [data-state="done"] span {
+  background: #e6f6ec;
+  border-color: #3a9b5c;
+  color: #1f6e3c;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 16px;
+  border: 1.5px solid #dcd7f5;
+  border-radius: 16px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.card:hover,
+.card:focus-visible {
+  border-color: var(--accent, #6146df);
+  box-shadow: 0 0 0 3px #6146df22;
+  outline: none;
+}
+.card strong {
+  font-size: 1.15rem;
+}
+.badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--accent-bg, #f0edff);
+  color: var(--accent, #6146df);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.maker {
+  font-size: 0.88rem;
+  color: #5f5a78;
+}
+.chip {
+  margin-top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1eff9;
+  font-size: 0.8rem;
+  color: #4d4766;
+}
+.chip[data-ready="true"] {
+  background: #e6f6ec;
+  color: #1f6e3c;
+}
+
+.how {
+  margin: 12px 0 20px;
+  padding-left: 22px;
+}
+.how li {
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+.wizard button.primary,
+.wizard button.quiet {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wizard button.primary {
+  border: 0;
+  background: var(--accent, #6146df);
+  color: white;
+}
+.wizard button.primary:hover:not(:disabled) {
+  background: var(--accent-hover, #4c31c0);
+}
+.wizard button.primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.wizard button.quiet {
+  border: 1.5px solid #dcd7f5;
+  background: white;
+  color: #1c1733;
+}
+.wizard button:focus-visible {
+  outline: 3px solid #6146df66;
+  outline-offset: 2px;
+}
+
+.busy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: #4d4766;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 3s;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.field textarea {
+  padding: 10px 12px;
+  border: 1.5px solid #dcd7f5;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.answer {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: white;
+  border: 1.5px solid #dcd7f5;
+}
+.answer p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+.trouble {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff0ee;
+  color: #7a1f12;
+}
+.trouble p {
+  margin: 2px 0 0;
+}
+
+.details {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #5f5a78;
+}
+.details pre {
+  max-height: 160px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f1eff9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wizard h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.terms {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border: 1.5px solid #dcd7f5;
+  border-radius: 14px;
+  background: white;
+}
+.terms ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.terms li {
+  margin-bottom: 6px;
+}
+.wizard button.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4a2fc4;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ece9f8;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent, #6146df);
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: #1c1733;
+}
+.command code {
+  flex: 1;
+  color: #f4f2ff;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.wizard button.small-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+}
+.alternatives {
+  margin: 8px 0 14px;
+}
+.alternatives p {
+  margin: 8px 0 0;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.wizard .actions button.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.terms {
+  padding: 14px 18px;
+}
+.terms p {
+  margin-bottom: 8px;
+}
+.terms li {
+  margin-bottom: 4px;
+}
+.confirm {
+  margin-top: 10px;
+  padding-top: 10px;
+}

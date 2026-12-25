@@ -1,0 +1,13 @@
+```mermaid
+flowchart TD
+  P["Prophase"] --> M["Metaphase"]
+  M --> A["Anaphase"]
+  A --> T["Telophase"]
+  T --> C["Cytokinesis"]
+  C --> D["Two genetically identical daughter cells"]
+  P -->|"what happens"| P1["Chromosomes condense, spindle forms,<br/>nuclear envelope breaks down"]
+  M -->|"what happens"| M1["Chromosomes line up<br/>at the cell equator"]
+  A -->|"what happens"| A1["Sister chromatids separate,<br/>move to opposite poles"]
+  T -->|"what happens"| T1["Nuclear envelopes re-form,<br/>chromosomes decondense"]
+  C -->|"what happens"| C1["Cytoplasm divides,<br/>splitting the cell in two"]
+```

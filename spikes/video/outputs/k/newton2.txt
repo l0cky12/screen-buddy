@@ -1,0 +1,148 @@
+from manim import *
+
+NARRATION = [
+    (0.5, "Newton's second law tells us how forces change motion."),
+    (5.0, "When a net force pushes on an object, the object accelerates in the direction of that force."),
+    (12.5, "The rule is simple. Force equals mass times acceleration."),
+    (17.0, "Here is an example. A ten kilogram cart is pushed with a net force of twenty newtons."),
+    (24.5, "Divide force by mass. Twenty divided by ten gives two meters per second squared."),
+    (31.0, "Double the mass with the same push, and the acceleration is cut in half."),
+    (37.5, "Remember, more force means more acceleration, and more mass means less."),
+]
+
+FORCE = YELLOW
+MASS = BLUE
+ACCEL = GREEN
+
+
+def make_cart(label, height=1.1):
+    """A labelled cart whose wheels rest at the bottom of the group."""
+    body = RoundedRectangle(
+        width=2.0, height=height, corner_radius=0.12,
+        color=MASS, fill_color=MASS, fill_opacity=0.35,
+    )
+    wheels = VGroup(*[
+        Circle(radius=0.2, color=WHITE, fill_color=BLACK, fill_opacity=1)
+        .move_to(body.get_bottom() + RIGHT * x + DOWN * 0.1)
+        for x in (-0.6, 0.6)
+    ])
+    cart = VGroup(body, wheels)
+    if label:
+        cart.add(Text(label, font_size=32).move_to(body))
+    return cart
+
+
+def make_push(cart, label):
+    """A force arrow touching the left side of the cart, with a label."""
+    tip = cart[0].get_left() + LEFT * 0.08
+    arrow = Arrow(tip + LEFT * 1.6, tip, buff=0, color=FORCE, stroke_width=8)
+    text = Text(label, font_size=30, color=FORCE).next_to(arrow, UP, buff=0.2)
+    return arrow, text
+
+
+class Explainer(Scene):
+    def construct(self):
+        # Title card: 0.0 to 5.0
+        title = Text("Newton's Second Law", font_size=64)
+        subtitle = Text("How force changes motion", font_size=36, color=FORCE)
+        card = VGroup(title, subtitle).arrange(DOWN, buff=0.5)
+        self.play(Write(title), FadeIn(subtitle), run_time=1.5)
+        self.wait(2.7)
+        self.play(FadeOut(card), run_time=0.8)
+
+        # Step 1, a push causes acceleration: 5.0 to 12.5
+        ground = Line(LEFT * 6.5, RIGHT * 6.5, color=WHITE).shift(DOWN * 1.2)
+        cart = make_cart("")
+        cart.next_to(ground, UP, buff=0.03).set_x(-3.4)
+        arrow, push_text = make_push(cart, "net force")
+        self.play(FadeIn(ground), FadeIn(cart), run_time=1.0)
+        self.play(GrowArrow(arrow), FadeIn(push_text), run_time=1.0)
+        mover = VGroup(cart, arrow, push_text)
+        accel_text = Text("It speeds up", font_size=40, color=ACCEL).move_to(UP * 2)
+        self.play(
+            mover.animate(rate_func=lambda t: t * t).shift(RIGHT * 7.5),
+            FadeIn(accel_text),
+            run_time=4.0,
+        )
+        self.wait(0.5)
+        self.play(FadeOut(VGroup(mover, ground, accel_text)), run_time=1.0)
+
+        # Step 2, the equation: 12.5 to 17.0
+        equation = Text("F  =  m  x  a", font_size=110)
+        equation.scale_to_fit_width(8.5).move_to(UP * 0.6)
+        equation[0].set_color(FORCE)
+        equation[-1].set_color(ACCEL)
+        for glyph in equation:
+            if abs(glyph.get_x() - equation.get_x()) < 1.2:
+                glyph.set_color(MASS)
+        names = VGroup(
+            Text("force", font_size=34, color=FORCE),
+            Text("mass", font_size=34, color=MASS),
+            Text("acceleration", font_size=34, color=ACCEL),
+        )
+        names[0].move_to([equation[0].get_x(), -1.2, 0])
+        names[1].move_to([equation.get_x(), -1.2, 0])
+        names[2].move_to([equation[-1].get_x(), -1.2, 0])
+        self.play(Write(equation), run_time=1.5)
+        self.play(FadeIn(names, shift=UP * 0.2), run_time=1.0)
+        self.wait(1.2)
+        self.play(FadeOut(VGroup(equation, names)), run_time=0.8)
+
+        # Step 3, the example setup: 17.0 to 24.5
+        ground = Line(LEFT * 6.3, LEFT * 0.3, color=WHITE).shift(DOWN * 1.2)
+        cart = make_cart("10 kg")
+        cart.next_to(ground, UP, buff=0.03).set_x(-2.2)
+        arrow, push_text = make_push(cart, "20 N")
+        self.play(FadeIn(ground), FadeIn(cart), run_time=1.5)
+        self.wait(1.5)
+        self.play(GrowArrow(arrow), FadeIn(push_text), run_time=1.0)
+        self.wait(3.5)
+
+        # Step 4, solve for acceleration: 24.5 to 31.0
+        work = VGroup(
+            Text("a = F / m", font_size=44),
+            Text("a = 20 / 10", font_size=44),
+            Text("a = 2 m/s²", font_size=52, color=ACCEL),
+        ).arrange(DOWN, buff=0.7, aligned_edge=LEFT).move_to(RIGHT * 3.5)
+        for line in work:
+            self.play(Write(line), run_time=1.5)
+        self.wait(1.2)
+        self.play(
+            FadeOut(VGroup(ground, cart, arrow, push_text, work)), run_time=0.8
+        )
+
+        # Step 5, same push with double the mass: 31.0 to 37.5
+        lanes = VGroup()
+        movers = []
+        results = VGroup()
+        for y, mass, height, result in (
+            (0.7, "10 kg", 1.0, "a = 2"),
+            (-2.6, "20 kg", 1.6, "a = 1"),
+        ):
+            lane = Line([-6.5, y, 0], [6.5, y, 0], color=WHITE)
+            racer = make_cart(mass, height)
+            racer.next_to(lane, UP, buff=0.03).set_x(-3.6)
+            push, force_text = make_push(racer, "20 N")
+            movers.append(VGroup(racer, push, force_text))
+            lanes.add(lane)
+            results.add(
+                Text(result, font_size=40, color=ACCEL).move_to([5.3, y + 0.9, 0])
+            )
+        self.play(FadeIn(lanes), *[FadeIn(m) for m in movers], run_time=1.5)
+        self.play(
+            movers[0].animate(rate_func=lambda t: t * t).shift(RIGHT * 6),
+            movers[1].animate(rate_func=lambda t: t * t).shift(RIGHT * 3),
+            FadeIn(results),
+            run_time=3.5,
+        )
+        self.wait(0.7)
+        self.play(FadeOut(VGroup(lanes, *movers, results)), run_time=0.8)
+
+        # Recap: 37.5 to 43.0
+        recap = Text(
+            "More force: more acceleration.  More mass: less.",
+            font_size=44,
+            t2c={"More force": FORCE, "More mass": MASS},
+        ).scale_to_fit_width(12.4)
+        self.play(FadeIn(recap, shift=UP * 0.3), run_time=1.5)
+        self.wait(4.0)

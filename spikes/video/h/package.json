@@ -1,0 +1,9 @@
+{
+  "name": "sb-video-h",
+  "private": true,
+  "type": "module",
+  "description": "Test harness only. Pipeline H ships no dependencies; playwright-core drives the installed Edge (same Chromium engine as WebView2).",
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

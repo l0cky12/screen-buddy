@@ -1,0 +1,219 @@
+from manim import *
+import numpy as np
+
+NARRATION = [
+    (0.5, "Mitosis is how one cell divides into two identical cells."),
+    (5.0, "Before it starts, the cell copies its DNA."),
+    (9.0, "In prophase, the chromosomes condense, and the nuclear envelope breaks down."),
+    (14.5, "In metaphase, spindle fibers line the chromosomes up along the middle."),
+    (20.0, "In anaphase, the sister chromatids separate and move to opposite ends."),
+    (25.5, "In telophase, a new nucleus forms around each set."),
+    (30.0, "Then cytokinesis splits the cytoplasm, leaving two identical cells."),
+    (34.8, "Remember the order: prophase, metaphase, anaphase, telophase."),
+]
+
+C1 = BLUE_C
+C2 = ORANGE
+HI = YELLOW
+CY = -0.2
+
+
+def chromatid(side, color, width=8):
+    """One half of an X shape. side = -1 for left, 1 for right."""
+    m = VMobject(stroke_color=color, stroke_width=width)
+    m.set_points_as_corners([
+        np.array([side * 0.22, 0.3, 0]),
+        np.array([side * 0.04, 0.0, 0]),
+        np.array([side * 0.22, -0.3, 0]),
+    ])
+    return m
+
+
+def chromosome(pos, color):
+    pair = VGroup(chromatid(-1, color), chromatid(1, color))
+    pair.move_to(pos)
+    return pair
+
+
+class Explainer(Scene):
+    def until(self, t):
+        gap = t - self.renderer.time
+        if gap > 0.04:
+            self.wait(gap)
+
+    def heading(self, text):
+        return Text(text, font_size=48, color=HI).move_to([0, 3.0, 0])
+
+    def caption(self, text):
+        return Text(text, font_size=34, color=WHITE).move_to([0, -3.2, 0])
+
+    def construct(self):
+        colors = [C1, C2, C1, C2]
+
+        # Title card
+        title = Text("Mitosis", font_size=84, color=HI).move_to([0, 1.8, 0])
+        sub = Text("One cell becomes two", font_size=40).move_to([0, 0.6, 0])
+        a = Circle(radius=0.8, color=WHITE).move_to([0, -1.5, 0])
+        b = a.copy()
+        self.play(FadeIn(title), FadeIn(sub), Create(a), run_time=1.0)
+        self.until(2.2)
+        self.add(b)
+        self.play(a.animate.shift(LEFT * 1.2), b.animate.shift(RIGHT * 1.2),
+                  run_time=1.4)
+        self.until(4.4)
+        self.play(FadeOut(VGroup(title, sub, a, b)), run_time=0.5)
+
+        # Step 1: DNA is copied
+        self.until(5.0)
+        cell = Circle(radius=2.3, color=WHITE, stroke_width=5).move_to([0, CY, 0])
+        nucleus = Circle(radius=1.4, color=HI, stroke_width=4).move_to([0, CY, 0])
+        rows = [0.8, 0.3, -0.2, -0.7]
+        threads = VGroup()
+        for i, row in enumerate(rows):
+            curve = ParametricFunction(
+                lambda t, r=row, p=i: np.array(
+                    [t, CY + r + 0.13 * np.sin(6 * t + p), 0]),
+                t_range=[-0.8, 0.8, 0.05],
+                color=colors[i], stroke_width=4,
+            )
+            threads.add(curve)
+        head = self.heading("Before mitosis")
+        cap = self.caption("DNA is copied")
+        self.play(FadeIn(head), Create(cell), Create(nucleus),
+                  Create(threads), run_time=1.4)
+        copies = threads.copy()
+        self.play(copies.animate.shift(DOWN * 0.17), FadeIn(cap), run_time=1.2)
+        self.until(8.6)
+        self.play(FadeOut(head), FadeOut(cap), run_time=0.35)
+
+        # Step 2: Prophase
+        self.until(9.0)
+        spots = [(-0.7, 0.6), (0.6, 0.7), (-0.5, -0.7), (0.7, -0.5)]
+        chroms = [chromosome([x, CY + y, 0], colors[i])
+                  for i, (x, y) in enumerate(spots)]
+        head = self.heading("1. Prophase")
+        cap = self.caption("Chromosomes condense")
+        self.play(
+            FadeIn(head), FadeIn(cap),
+            *[ReplacementTransform(threads[i], chroms[i][0]) for i in range(4)],
+            *[ReplacementTransform(copies[i], chroms[i][1]) for i in range(4)],
+            run_time=1.9,
+        )
+        self.until(11.4)
+        self.play(FadeOut(nucleus, scale=1.2), run_time=1.4)
+        self.until(14.1)
+        self.play(FadeOut(head), FadeOut(cap), run_time=0.35)
+
+        # Step 3: Metaphase
+        self.until(14.5)
+        ys = [1.2, 0.4, -0.4, -1.2]
+        order = [1.2, 0.4, -1.2, -0.4]
+        poles = VGroup(Dot([-2.0, CY, 0], color=HI), Dot([2.0, CY, 0], color=HI))
+        fibers = VGroup()
+        for y in order:
+            for s in (-1, 1):
+                fibers.add(Line([s * 2.0, CY, 0], [s * 0.1, CY + y, 0],
+                                color=WHITE, stroke_width=2, stroke_opacity=0.6))
+        head = self.heading("2. Metaphase")
+        cap = self.caption("Lined up in the middle")
+        self.play(FadeIn(head), FadeIn(poles), Create(fibers), run_time=1.3)
+        self.play(
+            *[chroms[i].animate.move_to([0, CY + order[i], 0]) for i in range(4)],
+            FadeIn(cap), run_time=1.6,
+        )
+        self.until(19.6)
+        self.play(FadeOut(head), FadeOut(cap), run_time=0.35)
+
+        # Step 4: Anaphase
+        self.until(20.0)
+        head = self.heading("3. Anaphase")
+        cap = self.caption("Sister chromatids separate")
+        self.play(FadeIn(head), FadeIn(cap), run_time=0.6)
+        moves = []
+        for i in range(4):
+            y = CY + 0.8 * order[i]
+            for k, s in enumerate((-1, 1)):
+                moves.append(
+                    chroms[i][k].animate.flip(UP).move_to([s * 1.7, y, 0]))
+                new_line = Line([s * 2.6, CY, 0], [s * 1.8, y, 0],
+                                color=WHITE, stroke_width=2, stroke_opacity=0.6)
+                moves.append(Transform(fibers[2 * i + k], new_line))
+        self.play(
+            *moves,
+            cell.animate.stretch(1.3, 0),
+            poles[0].animate.move_to([-2.6, CY, 0]),
+            poles[1].animate.move_to([2.6, CY, 0]),
+            run_time=2.8,
+        )
+        self.until(25.1)
+        self.play(FadeOut(head), FadeOut(cap), run_time=0.35)
+
+        # Step 5: Telophase
+        self.until(25.5)
+        left_set = VGroup(*[c[0] for c in chroms])
+        right_set = VGroup(*[c[1] for c in chroms])
+        nuc_l = Circle(radius=0.95, color=HI, stroke_width=4).move_to([-1.7, CY, 0])
+        nuc_r = nuc_l.copy().move_to([1.7, CY, 0])
+        head = self.heading("4. Telophase")
+        cap = self.caption("Two new nuclei form")
+        self.play(FadeIn(head), FadeIn(cap), FadeOut(fibers), FadeOut(poles),
+                  left_set.animate.scale(0.6), right_set.animate.scale(0.6),
+                  run_time=1.0)
+        self.play(Create(nuc_l), Create(nuc_r), run_time=1.4)
+        self.until(29.6)
+        self.play(FadeOut(head), FadeOut(cap), run_time=0.35)
+
+        # Step 6: Cytokinesis
+        self.until(30.0)
+        head = self.heading("Cytokinesis")
+        cap = self.caption("Two identical cells")
+        cell_l = cell
+        cell_r = cell.copy()
+        self.add(cell_r)
+        goal_l = Circle(radius=1.5, color=WHITE, stroke_width=5).move_to([-1.9, CY, 0])
+        goal_r = Circle(radius=1.5, color=WHITE, stroke_width=5).move_to([1.9, CY, 0])
+        self.play(
+            FadeIn(head),
+            Transform(cell_l, goal_l), Transform(cell_r, goal_r),
+            VGroup(nuc_l, left_set).animate.shift(LEFT * 0.2),
+            VGroup(nuc_r, right_set).animate.shift(RIGHT * 0.2),
+            run_time=2.0,
+        )
+        self.play(FadeIn(cap), run_time=0.5)
+        self.until(34.1)
+        self.play(FadeOut(Group(*self.mobjects)), run_time=0.5)
+
+        # Recap
+        self.until(34.8)
+        head = Text("Remember the order", font_size=48, color=HI).move_to([0, 2.6, 0])
+        self.play(FadeIn(head), run_time=0.8)
+
+        names = ["Prophase", "Metaphase", "Anaphase", "Telophase"]
+        xs = [-4.8, -1.6, 1.6, 4.8]
+        self.until(35.9)
+        for n, (name, x) in enumerate(zip(names, xs)):
+            ring = Circle(radius=1.15, color=WHITE, stroke_width=4)
+            inside = VGroup()
+            if n == 0:
+                inside.add(chromosome([-0.4, 0.3, 0], C1),
+                           chromosome([0.4, -0.3, 0], C2))
+            elif n == 1:
+                inside.add(chromosome([0, 0.4, 0], C1),
+                           chromosome([0, -0.4, 0], C2))
+            else:
+                for s in (-1, 1):
+                    for y, col in ((0.35, C1), (-0.35, C2)):
+                        part = chromatid(s, col).flip(UP)
+                        part.move_to([s * 0.6, y, 0])
+                        inside.add(part)
+                if n == 3:
+                    inside.scale(0.6)
+                    for s in (-1, 1):
+                        inside.add(Circle(radius=0.48, color=HI, stroke_width=3)
+                                   .move_to([s * 0.52, 0, 0]))
+                    for part in inside[:4]:
+                        part.set_x(0.52 * np.sign(part.get_x()))
+            word = Text(name, font_size=34).move_to([0, -1.8, 0])
+            card = VGroup(ring, inside, word).shift(RIGHT * x)
+            self.play(FadeIn(card), run_time=0.6)
+        self.until(39.4)

@@ -1,0 +1,32 @@
+```json
+[
+  {"type":"text","x":555,"y":15,"text":"The Water Cycle","fontSize":36},
+  {"type":"rectangle","id":"vapor","x":70,"y":100,"width":300,"height":90,"label":{"text":"Water vapor"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"condensation","x":550,"y":100,"width":300,"height":90,"label":{"text":"Condensation"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"ellipse","id":"clouds","x":1030,"y":100,"width":300,"height":90,"label":{"text":"Clouds"},"strokeColor":"#495057","backgroundColor":"#e9ecef","fillStyle":"solid"},
+  {"type":"rectangle","id":"evaporation","x":70,"y":330,"width":300,"height":90,"label":{"text":"Evaporation"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"transpiration","x":550,"y":330,"width":300,"height":90,"label":{"text":"Transpiration\nfrom plants"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"precipitation","x":1030,"y":330,"width":300,"height":90,"label":{"text":"Precipitation\nRain or snow"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"water","x":70,"y":570,"width":300,"height":90,"label":{"text":"Oceans, lakes\nand rivers"},"strokeColor":"#1864ab","backgroundColor":"#74c0fc","fillStyle":"solid"},
+  {"type":"rectangle","id":"runoff","x":550,"y":570,"width":300,"height":90,"label":{"text":"Surface runoff"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"land","x":1030,"y":570,"width":300,"height":90,"label":{"text":"Water on land"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"groundwater","x":70,"y":810,"width":300,"height":90,"label":{"text":"Groundwater"},"strokeColor":"#1864ab","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"soil","x":550,"y":810,"width":300,"height":90,"label":{"text":"Soil moisture"},"strokeColor":"#9c6b30","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"infiltration","x":1030,"y":810,"width":300,"height":90,"label":{"text":"Infiltration"},"strokeColor":"#9c6b30","backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"arrow","x":220,"y":570,"points":[[0,0],[0,-150]],"start":{"id":"water"},"end":{"id":"evaporation"},"label":{"text":"Sun's heat"}},
+  {"type":"arrow","x":220,"y":330,"points":[[0,0],[0,-140]],"start":{"id":"evaporation"},"end":{"id":"vapor"}},
+  {"type":"arrow","x":370,"y":145,"points":[[0,0],[180,0]],"start":{"id":"vapor"},"end":{"id":"condensation"},"label":{"text":"Cooling"}},
+  {"type":"arrow","x":850,"y":145,"points":[[0,0],[180,0]],"start":{"id":"condensation"},"end":{"id":"clouds"}},
+  {"type":"arrow","x":1180,"y":190,"points":[[0,0],[0,140]],"start":{"id":"clouds"},"end":{"id":"precipitation"}},
+  {"type":"arrow","x":1180,"y":420,"points":[[0,0],[0,150]],"start":{"id":"precipitation"},"end":{"id":"land"}},
+  {"type":"arrow","x":1030,"y":615,"points":[[0,0],[-180,0]],"start":{"id":"land"},"end":{"id":"runoff"}},
+  {"type":"arrow","x":550,"y":615,"points":[[0,0],[-180,0]],"start":{"id":"runoff"},"end":{"id":"water"}},
+  {"type":"arrow","x":1180,"y":660,"points":[[0,0],[0,150]],"start":{"id":"land"},"end":{"id":"infiltration"}},
+  {"type":"arrow","x":1030,"y":855,"points":[[0,0],[-180,0]],"start":{"id":"infiltration"},"end":{"id":"soil"}},
+  {"type":"arrow","x":550,"y":855,"points":[[0,0],[-180,0]],"start":{"id":"soil"},"end":{"id":"groundwater"},"label":{"text":"Percolation"}},
+  {"type":"arrow","x":220,"y":810,"points":[[0,0],[0,-150]],"start":{"id":"groundwater"},"end":{"id":"water"},"label":{"text":"Discharge"}},
+  {"type":"arrow","x":700,"y":810,"points":[[0,0],[0,-75],[240,-75],[240,-315],[0,-315],[0,-390]],"start":{"id":"soil"},"end":{"id":"transpiration"}},
+  {"type":"text","x":955,"y":495,"text":"Root\nuptake","fontSize":18},
+  {"type":"arrow","x":700,"y":330,"points":[[0,0],[0,-70],[-400,-70],[-400,-140]],"start":{"id":"transpiration"},"end":{"id":"vapor"}}
+]
+```

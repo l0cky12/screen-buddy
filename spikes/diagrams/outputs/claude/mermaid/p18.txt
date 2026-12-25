@@ -1,0 +1,28 @@
+```mermaid
+flowchart LR
+  ROOT["Eukaryotic Cell Organelles"]
+
+  ROOT --> G1["Genetic Control"]
+  ROOT --> G2["Synthesis and Transport"]
+  ROOT --> G3["Energy"]
+  ROOT --> G4["Breakdown and Storage"]
+  ROOT --> G5["Structure and Division"]
+
+  G1 --> A["Nucleus:<br/>stores DNA, controls gene expression"]
+  G1 --> B["Nucleolus (in nucleus):<br/>makes ribosomal subunits"]
+
+  G2 --> C["Ribosomes:<br/>build proteins from mRNA"]
+  G2 --> D["Rough ER:<br/>folds and modifies proteins"]
+  G2 --> E["Smooth ER:<br/>makes lipids, detoxifies"]
+  G2 --> F["Golgi apparatus:<br/>modifies, sorts, packages proteins"]
+
+  G3 --> H["Mitochondria:<br/>make ATP by cellular respiration"]
+  G3 --> I["Chloroplasts (plants, algae):<br/>carry out photosynthesis"]
+
+  G4 --> J["Lysosomes (mainly animal cells):<br/>digest waste and worn-out parts"]
+  G4 --> K["Peroxisomes:<br/>break down fatty acids and peroxide"]
+  G4 --> L["Vacuole:<br/>stores water, large in plants"]
+
+  G5 --> M["Cytoskeleton:<br/>supports shape, moves materials"]
+  G5 --> N["Centrioles (mainly animal cells):<br/>help organize spindle fibers"]
+```

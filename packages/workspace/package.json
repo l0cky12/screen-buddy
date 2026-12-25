@@ -1,0 +1,22 @@
+{
+  "name": "@screen-buddy/workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./store": "./src/store.ts",
+    "./memory": "./src/memory.ts",
+    "./ingest": "./src/ingest.ts",
+    "./chat": "./src/chat.ts",
+    "./testing": "./src/testing.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

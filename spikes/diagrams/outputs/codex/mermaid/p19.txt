@@ -1,0 +1,26 @@
+```mermaid
+flowchart TD
+  A["US Federal Government"] --> B["Legislative Branch"]
+  A --> C["Executive Branch"]
+  A --> D["Judicial Branch"]
+
+  B --> E["Congress"]
+  E --> F["Senate"]
+  E --> G["House of Representatives"]
+
+  C --> H["President"]
+  C --> I["Vice President"]
+  C --> J["Cabinet and Federal Agencies"]
+
+  D --> K["Supreme Court"]
+  D --> L["Lower Federal Courts"]
+
+  B -->|"Overrides vetoes and conducts impeachment"| C
+  C -->|"Vetoes legislation"| B
+
+  C -->|"Nominates federal judges"| D
+  D -->|"Declares executive actions unconstitutional"| C
+
+  B -->|"Confirms judges and conducts impeachment"| D
+  D -->|"Declares laws unconstitutional"| B
+```

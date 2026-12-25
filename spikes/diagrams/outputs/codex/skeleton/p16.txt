@@ -1,0 +1,28 @@
+```json
+[
+  {"type":"text","x":425,"y":20,"text":"Solving a Quadratic Equation","fontSize":36},
+  {"type":"rectangle","id":"start","x":490,"y":85,"width":420,"height":80,"label":{"text":"Write ax² + bx + c = 0\na ≠ 0"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"diamond","id":"factorCheck","x":480,"y":225,"width":440,"height":160,"label":{"text":"Easy to factor?"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"factor","x":35,"y":265,"width":350,"height":80,"label":{"text":"Factor the quadratic"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"zero","x":35,"y":415,"width":350,"height":80,"label":{"text":"Set each factor\nequal to zero"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"factorSolve","x":35,"y":565,"width":350,"height":80,"label":{"text":"Solve each equation\nfor x"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"diamond","id":"squareCheck","x":480,"y":455,"width":440,"height":180,"label":{"text":"Is b/a an\neven integer?"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"square","x":490,"y":705,"width":420,"height":90,"label":{"text":"Complete the square\nDivide by a, then add (b/2a)²"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"squareSolve","x":490,"y":865,"width":420,"height":95,"label":{"text":"(x + b/2a)² = (b/2a)² − c/a\nTake ± square roots and solve"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"formula","x":1010,"y":500,"width":365,"height":90,"label":{"text":"Use the quadratic formula"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"substitute","x":1010,"y":660,"width":365,"height":90,"label":{"text":"Substitute a, b and c\nx = (−b ± √(b² − 4ac))/(2a)"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"simplify","x":1010,"y":820,"width":365,"height":80,"label":{"text":"Simplify to find the roots"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"text","x":35,"y":735,"text":"Exam tip","fontSize":26},
+  {"type":"text","x":35,"y":785,"text":"The quadratic formula always\nworks. Completing the square\nis especially convenient when\nb/a is an even integer.","fontSize":19},
+  {"type":"arrow","x":700,"y":165,"points":[[0,0],[0,60]],"start":{"id":"start"},"end":{"id":"factorCheck"}},
+  {"type":"arrow","x":480,"y":305,"points":[[0,0],[-95,0]],"start":{"id":"factorCheck"},"end":{"id":"factor"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":210,"y":345,"points":[[0,0],[0,70]],"start":{"id":"factor"},"end":{"id":"zero"}},
+  {"type":"arrow","x":210,"y":495,"points":[[0,0],[0,70]],"start":{"id":"zero"},"end":{"id":"factorSolve"}},
+  {"type":"arrow","x":700,"y":385,"points":[[0,0],[0,70]],"start":{"id":"factorCheck"},"end":{"id":"squareCheck"},"label":{"text":"No"}},
+  {"type":"arrow","x":700,"y":635,"points":[[0,0],[0,70]],"start":{"id":"squareCheck"},"end":{"id":"square"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":700,"y":795,"points":[[0,0],[0,70]],"start":{"id":"square"},"end":{"id":"squareSolve"}},
+  {"type":"arrow","x":920,"y":545,"points":[[0,0],[90,0]],"start":{"id":"squareCheck"},"end":{"id":"formula"},"label":{"text":"No"}},
+  {"type":"arrow","x":1192.5,"y":590,"points":[[0,0],[0,70]],"start":{"id":"formula"},"end":{"id":"substitute"}},
+  {"type":"arrow","x":1192.5,"y":750,"points":[[0,0],[0,70]],"start":{"id":"substitute"},"end":{"id":"simplify"}}
+]
+```

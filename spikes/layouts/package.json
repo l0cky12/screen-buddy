@@ -1,0 +1,21 @@
+{
+  "name": "layouts-spike",
+  "private": true,
+  "type": "module",
+  "description": "Phase 0 spike: three competing workspace layouts, measured with Playwright. Standalone, outside the npm workspaces. @playwright/test, @axe-core/playwright, sharp and zod resolve from the repo root install on purpose: a second copy of @playwright/test breaks `npx playwright test` run from the root.",
+  "scripts": {
+    "dev": "vite --port 4177 --strictPort",
+    "build": "vite build",
+    "report": "node report-tables.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}

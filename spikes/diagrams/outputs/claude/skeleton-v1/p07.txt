@@ -1,0 +1,47 @@
+```json
+[
+  {"type":"text","x":330,"y":20,"text":"World War I Timeline, 1914-1919","fontSize":36},
+  {"type":"text","x":40,"y":125,"text":"1914","fontSize":28},
+  {"type":"text","x":40,"y":285,"text":"1915-16","fontSize":28},
+  {"type":"text","x":40,"y":445,"text":"1917","fontSize":28},
+  {"type":"text","x":40,"y":605,"text":"1918","fontSize":28},
+  {"type":"text","x":40,"y":765,"text":"1918-19","fontSize":28},
+
+  {"type":"rectangle","id":"e1","x":180,"y":95,"width":320,"height":90,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Jun 28, 1914\nFranz Ferdinand assassinated"}},
+  {"type":"rectangle","id":"e2","x":580,"y":95,"width":320,"height":90,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Jul 28, 1914\nAustria declares war on Serbia"}},
+  {"type":"rectangle","id":"e3","x":980,"y":95,"width":320,"height":90,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Aug 4, 1914\nGermany invades Belgium"}},
+
+  {"type":"rectangle","id":"e4","x":980,"y":255,"width":320,"height":90,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Sep 1914\nFirst Battle of the Marne"}},
+  {"type":"rectangle","id":"e5","x":580,"y":255,"width":320,"height":90,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"May 7, 1915\nLusitania sunk by U-boat"}},
+  {"type":"rectangle","id":"e6","x":180,"y":255,"width":320,"height":90,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Feb-Dec 1916\nBattle of Verdun"}},
+
+  {"type":"rectangle","id":"e7","x":180,"y":415,"width":320,"height":90,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Jul-Nov 1916\nBattle of the Somme"}},
+  {"type":"rectangle","id":"e8","x":580,"y":415,"width":320,"height":90,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Apr 6, 1917\nUS declares war on Germany"}},
+  {"type":"rectangle","id":"e9","x":980,"y":415,"width":320,"height":90,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Nov 1917\nBolsheviks seize power in Russia"}},
+
+  {"type":"rectangle","id":"e10","x":980,"y":575,"width":320,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Mar 3, 1918\nRussia exits: Brest-Litovsk"}},
+  {"type":"rectangle","id":"e11","x":580,"y":575,"width":320,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Mar 21, 1918\nGerman Spring Offensive begins"}},
+  {"type":"rectangle","id":"e12","x":180,"y":575,"width":320,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Aug 8, 1918\nHundred Days Offensive begins"}},
+
+  {"type":"rectangle","id":"e13","x":180,"y":735,"width":320,"height":90,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Nov 11, 1918\nArmistice ends fighting"}},
+  {"type":"rectangle","id":"e14","x":580,"y":735,"width":320,"height":90,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Jan 18, 1919\nParis Peace Conference opens"}},
+  {"type":"rectangle","id":"e15","x":980,"y":735,"width":320,"height":90,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Jun 28, 1919\nTreaty of Versailles signed"}},
+
+  {"type":"arrow","x":500,"y":140,"start":{"id":"e1"},"end":{"id":"e2"}},
+  {"type":"arrow","x":900,"y":140,"start":{"id":"e2"},"end":{"id":"e3"}},
+  {"type":"arrow","x":1140,"y":185,"points":[[0,0],[0,70]],"start":{"id":"e3"},"end":{"id":"e4"}},
+  {"type":"arrow","x":980,"y":300,"points":[[0,0],[-80,0]],"start":{"id":"e4"},"end":{"id":"e5"}},
+  {"type":"arrow","x":580,"y":300,"points":[[0,0],[-80,0]],"start":{"id":"e5"},"end":{"id":"e6"}},
+  {"type":"arrow","x":340,"y":345,"points":[[0,0],[0,70]],"start":{"id":"e6"},"end":{"id":"e7"}},
+  {"type":"arrow","x":500,"y":460,"start":{"id":"e7"},"end":{"id":"e8"}},
+  {"type":"arrow","x":900,"y":460,"start":{"id":"e8"},"end":{"id":"e9"}},
+  {"type":"arrow","x":1140,"y":505,"points":[[0,0],[0,70]],"start":{"id":"e9"},"end":{"id":"e10"}},
+  {"type":"arrow","x":980,"y":620,"points":[[0,0],[-80,0]],"start":{"id":"e10"},"end":{"id":"e11"}},
+  {"type":"arrow","x":580,"y":620,"points":[[0,0],[-80,0]],"start":{"id":"e11"},"end":{"id":"e12"}},
+  {"type":"arrow","x":340,"y":665,"points":[[0,0],[0,70]],"start":{"id":"e12"},"end":{"id":"e13"}},
+  {"type":"arrow","x":500,"y":780,"start":{"id":"e13"},"end":{"id":"e14"}},
+  {"type":"arrow","x":900,"y":780,"start":{"id":"e14"},"end":{"id":"e15"}},
+
+  {"type":"text","x":180,"y":870,"text":"Follow the arrows: the path snakes right, then left, in date order.","fontSize":20}
+]
+```

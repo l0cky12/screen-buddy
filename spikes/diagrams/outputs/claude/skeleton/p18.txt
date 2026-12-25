@@ -1,0 +1,30 @@
+```json
+[
+  {"type":"text","x":400,"y":30,"text":"Main Organelles of a Eukaryotic Cell","fontSize":32},
+  {"type":"ellipse","id":"cell","x":560,"y":440,"width":280,"height":120,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Eukaryotic Cell"}},
+  {"type":"rectangle","id":"nucleus","x":550,"y":110,"width":300,"height":90,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Nucleus\nStores DNA, controls cell"}},
+  {"type":"rectangle","id":"ribosome","x":40,"y":110,"width":300,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Ribosomes\nBuild proteins"}},
+  {"type":"rectangle","id":"rer","x":40,"y":280,"width":300,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Rough ER\nFolds, modifies proteins"}},
+  {"type":"rectangle","id":"ser","x":40,"y":455,"width":300,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Smooth ER\nMakes lipids, detoxifies"}},
+  {"type":"rectangle","id":"golgi","x":40,"y":630,"width":300,"height":90,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Golgi Apparatus\nSorts, packages proteins"}},
+  {"type":"rectangle","id":"lysosome","x":40,"y":800,"width":300,"height":90,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Lysosomes\nDigest waste, old parts"}},
+  {"type":"rectangle","id":"nucleolus","x":1060,"y":110,"width":300,"height":90,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Nucleolus (in nucleus)\nMakes ribosome subunits"}},
+  {"type":"rectangle","id":"centrosome","x":1060,"y":280,"width":300,"height":90,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Centrosome (animals)\nOrganizes microtubules"}},
+  {"type":"rectangle","id":"vacuole","x":1060,"y":455,"width":300,"height":90,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Vacuole\nStores water, nutrients"}},
+  {"type":"rectangle","id":"chloroplast","x":1060,"y":630,"width":300,"height":90,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Chloroplast (plants, algae)\nPhotosynthesis"}},
+  {"type":"rectangle","id":"peroxisome","x":1060,"y":800,"width":300,"height":90,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Peroxisomes\nBreak down fatty acids"}},
+  {"type":"rectangle","id":"mito","x":550,"y":800,"width":300,"height":90,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Mitochondria\nMake ATP (respiration)"}},
+  {"type":"arrow","x":700,"y":440,"points":[[0,0],[0,-240]],"start":{"id":"cell"},"end":{"id":"nucleus"}},
+  {"type":"arrow","x":643,"y":445,"points":[[0,0],[-303,-290]],"start":{"id":"cell"},"end":{"id":"ribosome"}},
+  {"type":"arrow","x":607,"y":455,"points":[[0,0],[-267,-130]],"start":{"id":"cell"},"end":{"id":"rer"}},
+  {"type":"arrow","x":560,"y":500,"points":[[0,0],[-220,0]],"start":{"id":"cell"},"end":{"id":"ser"}},
+  {"type":"arrow","x":607,"y":545,"points":[[0,0],[-267,130]],"start":{"id":"cell"},"end":{"id":"golgi"}},
+  {"type":"arrow","x":643,"y":555,"points":[[0,0],[-303,290]],"start":{"id":"cell"},"end":{"id":"lysosome"}},
+  {"type":"arrow","x":757,"y":445,"points":[[0,0],[303,-290]],"start":{"id":"cell"},"end":{"id":"nucleolus"}},
+  {"type":"arrow","x":793,"y":455,"points":[[0,0],[267,-130]],"start":{"id":"cell"},"end":{"id":"centrosome"}},
+  {"type":"arrow","x":840,"y":500,"points":[[0,0],[220,0]],"start":{"id":"cell"},"end":{"id":"vacuole"}},
+  {"type":"arrow","x":793,"y":545,"points":[[0,0],[267,130]],"start":{"id":"cell"},"end":{"id":"chloroplast"}},
+  {"type":"arrow","x":757,"y":555,"points":[[0,0],[303,290]],"start":{"id":"cell"},"end":{"id":"peroxisome"}},
+  {"type":"arrow","x":700,"y":560,"points":[[0,0],[0,240]],"start":{"id":"cell"},"end":{"id":"mito"}}
+]
+```

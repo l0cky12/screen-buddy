@@ -1,0 +1,18 @@
+```mermaid
+flowchart TD
+  B["Block sliding down slope, angle θ"]
+  B -->|"straight down"| W["Weight: W = mg"]
+  B -->|"perpendicular, away from slope"| N["Normal force: N"]
+  B -->|"up the slope, opposes sliding"| F["Kinetic friction: f = μN (small)"]
+  W -->|"component along slope"| WP["Down the slope: mg sin θ"]
+  W -->|"component perpendicular to slope"| WN["Into the slope: mg cos θ"]
+  N --> E1["Perpendicular: forces balance"]
+  WN --> E1
+  E1 --> R1["N = mg cos θ"]
+  WP --> E2["Along slope: net force = ma"]
+  F --> E2
+  E2 --> R2["ma = mg sin θ - μN"]
+  R1 -->|"substitute N"| A["a = g(sin θ - μ cos θ)"]
+  R2 --> A
+  A -->|"if μ = 0"| Z["Frictionless: a = g sin θ"]
+```

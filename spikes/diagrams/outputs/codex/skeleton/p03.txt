@@ -1,0 +1,33 @@
+```json
+[
+  {"type":"text","x":355,"y":10,"text":"Balancing a Chemical Equation","fontSize":32},
+  {"type":"rectangle","id":"start","x":340,"y":70,"width":460,"height":65,"label":{"text":"Write the unbalanced equation"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"count","x":340,"y":195,"width":460,"height":65,"label":{"text":"Count each element on both sides"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"choose","x":340,"y":320,"width":460,"height":65,"label":{"text":"Choose an unbalanced element"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"adjust","x":340,"y":445,"width":460,"height":65,"label":{"text":"Adjust coefficients to balance it"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"recount","x":340,"y":570,"width":460,"height":65,"label":{"text":"Recount all atoms on both sides"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"diamond","id":"check","x":340,"y":695,"width":460,"height":160,"label":{"text":"Do all atom\ncounts match?"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"simplify","x":930,"y":740,"width":390,"height":70,"label":{"text":"Use the smallest whole-number\ncoefficients"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"finish","x":930,"y":885,"width":390,"height":75,"label":{"text":"Verify equal atom counts\nEquation balanced!"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"rule","x":930,"y":420,"width":390,"height":115,"label":{"text":"Important rule\nChange coefficients only.\nNever change subscripts."},"strokeColor":"#c92a2a","backgroundColor":"#ffe3e3","fillStyle":"solid"},
+  {"type":"text","x":930,"y":75,"text":"Worked example","fontSize":25},
+  {"type":"text","x":930,"y":115,"text":"Fe + O₂ → Fe₂O₃","fontSize":23},
+  {"type":"text","x":930,"y":195,"text":"Reactants      Products","fontSize":21},
+  {"type":"text","x":930,"y":230,"text":"Fe = 1             Fe = 2\nO = 2              O = 3","fontSize":20},
+  {"type":"text","x":930,"y":325,"text":"Balance oxygen first","fontSize":20},
+  {"type":"text","x":930,"y":355,"text":"Fe + 3O₂ → 2Fe₂O₃","fontSize":23},
+  {"type":"text","x":930,"y":570,"text":"Then balance iron","fontSize":20},
+  {"type":"text","x":930,"y":600,"text":"4Fe + 3O₂ → 2Fe₂O₃","fontSize":23},
+  {"type":"text","x":930,"y":645,"text":"Both sides have 4 Fe and 6 O","fontSize":20},
+  {"type":"arrow","x":570,"y":135,"points":[[0,0],[0,60]],"start":{"id":"start"},"end":{"id":"count"}},
+  {"type":"arrow","x":570,"y":260,"points":[[0,0],[0,60]],"start":{"id":"count"},"end":{"id":"choose"}},
+  {"type":"arrow","x":570,"y":385,"points":[[0,0],[0,60]],"start":{"id":"choose"},"end":{"id":"adjust"}},
+  {"type":"arrow","x":570,"y":510,"points":[[0,0],[0,60]],"start":{"id":"adjust"},"end":{"id":"recount"}},
+  {"type":"arrow","x":570,"y":635,"points":[[0,0],[0,60]],"start":{"id":"recount"},"end":{"id":"check"}},
+  {"type":"arrow","x":340,"y":775,"points":[[0,0],[-190,0],[-190,-423],[0,-423]],"start":{"id":"check"},"end":{"id":"choose"},"strokeColor":"#c92a2a"},
+  {"type":"text","x":195,"y":735,"text":"No","fontSize":22},
+  {"type":"text","x":25,"y":530,"text":"Repeat until\nbalanced","fontSize":18},
+  {"type":"arrow","x":800,"y":775,"points":[[0,0],[130,0]],"start":{"id":"check"},"end":{"id":"simplify"},"label":{"text":"Yes"},"strokeColor":"#2b8a3e"},
+  {"type":"arrow","x":1125,"y":810,"points":[[0,0],[0,75]],"start":{"id":"simplify"},"end":{"id":"finish"},"strokeColor":"#2b8a3e"}
+]
+```

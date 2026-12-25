@@ -1,0 +1,26 @@
+```json
+[
+  {"type":"text","x":440,"y":30,"text":"Animal Class Hierarchy (Inheritance)","fontSize":28},
+  {"type":"rectangle","id":"animal","x":560,"y":110,"width":240,"height":80,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Animal (base class)"}},
+  {"type":"rectangle","id":"mammal","x":130,"y":330,"width":200,"height":80,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Mammal"}},
+  {"type":"rectangle","id":"bird","x":580,"y":330,"width":200,"height":80,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Bird"}},
+  {"type":"rectangle","id":"reptile","x":1030,"y":330,"width":200,"height":80,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Reptile"}},
+  {"type":"rectangle","id":"dog","x":40,"y":560,"width":160,"height":70,"backgroundColor":"#d0ebff","fillStyle":"solid","label":{"text":"Dog"}},
+  {"type":"rectangle","id":"cat","x":260,"y":560,"width":160,"height":70,"backgroundColor":"#d0ebff","fillStyle":"solid","label":{"text":"Cat"}},
+  {"type":"rectangle","id":"eagle","x":490,"y":560,"width":160,"height":70,"backgroundColor":"#d3f9d8","fillStyle":"solid","label":{"text":"Eagle"}},
+  {"type":"rectangle","id":"penguin","x":710,"y":560,"width":160,"height":70,"backgroundColor":"#d3f9d8","fillStyle":"solid","label":{"text":"Penguin"}},
+  {"type":"rectangle","id":"snake","x":940,"y":560,"width":160,"height":70,"backgroundColor":"#ffe3e3","fillStyle":"solid","label":{"text":"Snake"}},
+  {"type":"rectangle","id":"lizard","x":1160,"y":560,"width":160,"height":70,"backgroundColor":"#ffe3e3","fillStyle":"solid","label":{"text":"Lizard"}},
+  {"type":"arrow","x":230,"y":330,"start":{"id":"mammal"},"end":{"id":"animal"},"label":{"text":"extends"}},
+  {"type":"arrow","x":680,"y":330,"start":{"id":"bird"},"end":{"id":"animal"},"label":{"text":"extends"}},
+  {"type":"arrow","x":1130,"y":330,"start":{"id":"reptile"},"end":{"id":"animal"},"label":{"text":"extends"}},
+  {"type":"arrow","x":120,"y":560,"start":{"id":"dog"},"end":{"id":"mammal"}},
+  {"type":"arrow","x":340,"y":560,"start":{"id":"cat"},"end":{"id":"mammal"}},
+  {"type":"arrow","x":570,"y":560,"start":{"id":"eagle"},"end":{"id":"bird"}},
+  {"type":"arrow","x":790,"y":560,"start":{"id":"penguin"},"end":{"id":"bird"}},
+  {"type":"arrow","x":1020,"y":560,"start":{"id":"snake"},"end":{"id":"reptile"}},
+  {"type":"arrow","x":1240,"y":560,"start":{"id":"lizard"},"end":{"id":"reptile"}},
+  {"type":"text","x":40,"y":700,"text":"Arrows point from each subclass to its parent class (an is-a relationship).","fontSize":20},
+  {"type":"text","x":40,"y":740,"text":"Example: a Dog is a Mammal, and a Mammal is an Animal.","fontSize":20}
+]
+```

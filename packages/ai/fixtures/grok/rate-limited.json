@@ -1,0 +1,69 @@
+{
+  "provider": "grok",
+  "scenario": "rate-limited",
+  "cliVersion": "grok 1.0.98 (11c359439e88) [stable]",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI against a local stub that returns HTTP 429 (grok body shape)",
+  "invocation": {
+    "program": "grok",
+    "args": [
+      "--prompt-json",
+      "[{\"type\":\"text\",\"text\":\"In one sentence, what is photosynthesis?\"}]",
+      "--output-format",
+      "stream-json",
+      "--system-prompt-file",
+      "system.txt",
+      "--tools",
+      "read_file",
+      "--no-memory",
+      "--no-subagents",
+      "--disable-web-search",
+      "--max-turns",
+      "6"
+    ],
+    "stdinChars": null,
+    "envRemove": [
+      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
+      "GROK_CLI_CHAT_PROXY_BASE_URL",
+      "GROK_MODELS_BASE_URL"
+    ],
+    "env": {
+      "GROK_HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "USERPROFILE": "C:/sb-spike/fx-work/profiles/grok",
+      "GROK_CLI_CHAT_PROXY_BASE_URL": "{STUB_URL}"
+    },
+    "files": [
+      {
+        "name": "system.txt",
+        "bytes": 180
+      }
+    ]
+  },
+  "stubRequests": [
+    "GET /models",
+    "GET /settings",
+    "GET /models",
+    "GET /settings",
+    "GET /settings",
+    "GET /settings",
+    "GET /settings",
+    "GET /",
+    "GET /feedback/config",
+    "POST /responses",
+    "POST /responses",
+    "POST /responses",
+    "GET /models",
+    "GET /models",
+    "GET /models",
+    "GET /models",
+    "POST /responses"
+  ],
+  "exitCode": 1,
+  "spawnFailed": null,
+  "durationMs": 147342,
+  "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"apiKeySource\":\"login\",\"cwd\":\"C:\\\\sb-spike\\\\fx-work\\\\grok-rate-limited\",\"session_id\":\"01a2aa9c-3f23-7312-bf3f-0ec0897cca2f\",\"model\":\"grok-4.6\",\"permissionMode\":\"default\"}\n{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"In one sentence, what is photosynthesis?\"}]},\"session_id\":\"01a2aa9c-3f23-7312-bf3f-0ec0897cca2f\"}\n{\"type\":\"retry\",\"subtype\":\"starting\",\"session_id\":\"01a2aa9c-3f23-7312-bf3f-0ec0897cca2f\",\"timestamp_ms\":1798158697305,\"attempt\":1,\"is_resume\":false}\n",
+  "stderr": "Error: rate_limit_exceeded: Too many requests. Please try again later.\n"
+}

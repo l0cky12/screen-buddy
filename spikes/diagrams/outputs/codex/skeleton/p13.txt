@@ -1,0 +1,29 @@
+```json
+[
+  {"type":"text","x":490,"y":40,"text":"Animal Class Hierarchy","fontSize":32},
+  {"type":"rectangle","id":"animal","x":565,"y":130,"width":250,"height":90,"label":{"text":"Animal"},"strokeColor":"#1864ab","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"mammal","x":140,"y":370,"width":220,"height":80,"label":{"text":"Mammal"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"bird","x":580,"y":370,"width":220,"height":80,"label":{"text":"Bird"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"reptile","x":1020,"y":370,"width":220,"height":80,"label":{"text":"Reptile"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"dog","x":60,"y":610,"width":160,"height":80,"label":{"text":"Dog"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"cat","x":280,"y":610,"width":160,"height":80,"label":{"text":"Cat"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"eagle","x":500,"y":610,"width":160,"height":80,"label":{"text":"Eagle"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"penguin","x":720,"y":610,"width":160,"height":80,"label":{"text":"Penguin"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"snake","x":940,"y":610,"width":160,"height":80,"label":{"text":"Snake"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"turtle","x":1160,"y":610,"width":160,"height":80,"label":{"text":"Turtle"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"arrow","x":250,"y":370,"points":[[0,0],[0,-75],[365,-75],[365,-150]],"start":{"id":"mammal"},"end":{"id":"animal"}},
+  {"type":"arrow","x":690,"y":370,"points":[[0,0],[0,-150]],"start":{"id":"bird"},"end":{"id":"animal"}},
+  {"type":"arrow","x":1130,"y":370,"points":[[0,0],[0,-75],[-365,-75],[-365,-150]],"start":{"id":"reptile"},"end":{"id":"animal"}},
+  {"type":"arrow","x":140,"y":610,"points":[[0,0],[0,-80],[60,-80],[60,-160]],"start":{"id":"dog"},"end":{"id":"mammal"}},
+  {"type":"arrow","x":360,"y":610,"points":[[0,0],[0,-80],[-60,-80],[-60,-160]],"start":{"id":"cat"},"end":{"id":"mammal"}},
+  {"type":"arrow","x":580,"y":610,"points":[[0,0],[0,-80],[60,-80],[60,-160]],"start":{"id":"eagle"},"end":{"id":"bird"}},
+  {"type":"arrow","x":800,"y":610,"points":[[0,0],[0,-80],[-60,-80],[-60,-160]],"start":{"id":"penguin"},"end":{"id":"bird"}},
+  {"type":"arrow","x":1020,"y":610,"points":[[0,0],[0,-80],[60,-80],[60,-160]],"start":{"id":"snake"},"end":{"id":"reptile"}},
+  {"type":"arrow","x":1240,"y":610,"points":[[0,0],[0,-80],[-60,-80],[-60,-160]],"start":{"id":"turtle"},"end":{"id":"reptile"}},
+  {"type":"text","x":855,"y":160,"text":"Base class","fontSize":20},
+  {"type":"text","x":40,"y":790,"text":"Inheritance","fontSize":24},
+  {"type":"arrow","x":220,"y":805,"points":[[0,0],[90,0]]},
+  {"type":"text","x":335,"y":792,"text":"Arrows point from a subclass to its parent class.","fontSize":20},
+  {"type":"text","x":335,"y":840,"text":"Example: Dog inherits from Mammal, which inherits from Animal.","fontSize":20}
+]
+```

@@ -33,6 +33,8 @@ pub enum AppError {
     Dictation(&'static str),
     #[error("background task failed: {0}")]
     TaskFailed(String),
+    #[error("{0}")]
+    Setup(String),
     #[error(transparent)]
     Capture(#[from] CaptureError),
     #[error(transparent)]

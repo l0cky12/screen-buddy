@@ -1,0 +1,27 @@
+<!--
+  Clean-machine install test for Screen Buddy. Run scripts\install\sandbox\prepare.ps1 first: it
+  copies the installer and run-in-sandbox.ps1 into C:\sb-sandbox\in and creates the empty
+  C:\sb-sandbox\out folder that collects the timeline when the Sandbox closes.
+  Then double-click this file (Windows Sandbox must be enabled: see README.md).
+-->
+<Configuration>
+  <VGpu>Default</VGpu>
+  <Networking>Default</Networking>
+  <ProtectedClient>Disable</ProtectedClient>
+  <MemoryInMB>6144</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\sb-sandbox\in</HostFolder>
+      <SandboxFolder>C:\SBIn</SandboxFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+    <MappedFolder>
+      <HostFolder>C:\sb-sandbox\out</HostFolder>
+      <SandboxFolder>C:\SBOut</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\SBIn\run-in-sandbox.ps1</Command>
+  </LogonCommand>
+</Configuration>

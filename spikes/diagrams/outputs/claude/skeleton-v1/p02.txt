@@ -1,0 +1,46 @@
+```json
+[
+  {"type":"text","x":40,"y":20,"text":"Krebs Cycle (one turn, per acetyl-CoA)","fontSize":28},
+
+  {"type":"rectangle","id":"acetyl","x":560,"y":80,"width":200,"height":60,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Acetyl-CoA (2C)"}},
+
+  {"type":"rectangle","id":"oaa","x":280,"y":180,"width":240,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Oxaloacetate (4C)"}},
+  {"type":"rectangle","id":"cit","x":800,"y":180,"width":300,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Citrate (6C)"}},
+  {"type":"rectangle","id":"iso","x":800,"y":360,"width":300,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Isocitrate (6C)"}},
+  {"type":"rectangle","id":"akg","x":800,"y":540,"width":300,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Alpha-ketoglutarate (5C)"}},
+  {"type":"rectangle","id":"scoa","x":800,"y":720,"width":300,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Succinyl-CoA (4C)"}},
+  {"type":"rectangle","id":"suc","x":280,"y":720,"width":240,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Succinate (4C)"}},
+  {"type":"rectangle","id":"fum","x":280,"y":540,"width":240,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Fumarate (4C)"}},
+  {"type":"rectangle","id":"mal","x":280,"y":360,"width":240,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Malate (4C)"}},
+
+  {"type":"arrow","x":520,"y":215,"start":{"id":"oaa"},"end":{"id":"cit"}},
+  {"type":"arrow","x":950,"y":250,"start":{"id":"cit"},"end":{"id":"iso"}},
+  {"type":"arrow","x":950,"y":430,"start":{"id":"iso"},"end":{"id":"akg"}},
+  {"type":"arrow","x":950,"y":610,"start":{"id":"akg"},"end":{"id":"scoa"}},
+  {"type":"arrow","x":800,"y":755,"start":{"id":"scoa"},"end":{"id":"suc"}},
+  {"type":"arrow","x":400,"y":720,"start":{"id":"suc"},"end":{"id":"fum"}},
+  {"type":"arrow","x":400,"y":540,"start":{"id":"fum"},"end":{"id":"mal"}},
+  {"type":"arrow","x":400,"y":360,"start":{"id":"mal"},"end":{"id":"oaa"}},
+
+  {"type":"arrow","x":660,"y":142,"points":[[0,0],[0,66]]},
+
+  {"type":"rectangle","id":"p1","x":1150,"y":455,"width":235,"height":60,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"CO2 released + NADH"}},
+  {"type":"arrow","x":958,"y":485,"points":[[0,0],[187,0]],"strokeColor":"#e03131"},
+  {"type":"rectangle","id":"p2","x":1150,"y":635,"width":235,"height":60,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"CO2 released + NADH"}},
+  {"type":"arrow","x":958,"y":665,"points":[[0,0],[187,0]],"strokeColor":"#e03131"},
+
+  {"type":"rectangle","id":"p3","x":560,"y":860,"width":200,"height":60,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"ATP (or GTP)"}},
+  {"type":"arrow","x":660,"y":763,"points":[[0,0],[0,92]],"strokeColor":"#2f9e44"},
+
+  {"type":"rectangle","id":"p4","x":40,"y":635,"width":150,"height":60,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"FADH2"}},
+  {"type":"arrow","x":392,"y":665,"points":[[0,0],[-197,0]],"strokeColor":"#6741d9"},
+
+  {"type":"rectangle","id":"w1","x":40,"y":455,"width":150,"height":60,"backgroundColor":"#e9ecef","fillStyle":"solid","label":{"text":"H2O added"}},
+  {"type":"arrow","x":195,"y":485,"points":[[0,0],[197,0]],"strokeColor":"#868e96"},
+
+  {"type":"rectangle","id":"p5","x":40,"y":275,"width":150,"height":60,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"NADH"}},
+  {"type":"arrow","x":392,"y":305,"points":[[0,0],[-197,0]],"strokeColor":"#e8590c"},
+
+  {"type":"text","x":575,"y":400,"text":"Total per turn:\n3 NADH\n1 FADH2\n1 ATP (or GTP)\n2 CO2","fontSize":22}
+]
+```

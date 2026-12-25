@@ -1,0 +1,21 @@
+```mermaid
+flowchart TD
+  N["Normal force N, perpendicular outward"]
+  F["Kinetic friction μkN, up the slope"]
+  B["Block sliding down incline at angle θ"]
+  W["Weight mg, vertically downward"]
+  P["mg sin θ, down the slope"]
+  Q["mg cos θ, into the slope"]
+  A["Acceleration down the slope"]
+  R["Net force mg sin θ − μkN"]
+
+  B -->|"normal force"| N
+  B -->|"opposes sliding"| F
+  B -->|"gravity"| W
+  W -->|"parallel component"| P
+  W -->|"perpendicular component"| Q
+  Q -->|"balanced by"| N
+  P -->|"driving force"| R
+  F -->|"resists motion"| R
+  R -->|"if positive"| A
+```

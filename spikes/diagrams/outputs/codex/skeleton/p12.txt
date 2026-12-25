@@ -1,0 +1,27 @@
+```json
+[
+  {"type":"text","x":465,"y":15,"text":"Binary Search on a Sorted Array","fontSize":30},
+  {"type":"rectangle","id":"start","x":520,"y":75,"width":360,"height":70,"label":{"text":"Start: ascending array A,\ntarget and length n"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"init","x":550,"y":205,"width":300,"height":70,"label":{"text":"low = 0\nhigh = n - 1"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"diamond","id":"range","x":550,"y":335,"width":300,"height":120,"label":{"text":"low <= high?"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"missing","x":1030,"y":360,"width":270,"height":70,"label":{"text":"Target missing\nReturn -1"},"strokeColor":"#c92a2a","backgroundColor":"#ffe3e3","fillStyle":"solid"},
+  {"type":"rectangle","id":"mid","x":505,"y":515,"width":390,"height":70,"label":{"text":"mid = low + floor((high - low) / 2)"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"diamond","id":"equal","x":530,"y":645,"width":340,"height":120,"label":{"text":"A[mid] == target?"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"found","x":1030,"y":670,"width":270,"height":70,"label":{"text":"Target found\nReturn mid"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"diamond","id":"compare","x":530,"y":825,"width":340,"height":120,"label":{"text":"A[mid] < target?"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"large","x":155,"y":845,"width":265,"height":80,"label":{"text":"A[mid] too large\nhigh = mid - 1"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"small","x":980,"y":845,"width":265,"height":80,"label":{"text":"A[mid] too small\nlow = mid + 1"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"arrow","x":700,"y":145,"points":[[0,0],[0,60]],"start":{"id":"start"},"end":{"id":"init"}},
+  {"type":"arrow","x":700,"y":275,"points":[[0,0],[0,60]],"start":{"id":"init"},"end":{"id":"range"}},
+  {"type":"arrow","x":850,"y":395,"points":[[0,0],[180,0]],"start":{"id":"range"},"end":{"id":"missing"},"label":{"text":"No"}},
+  {"type":"arrow","x":700,"y":455,"points":[[0,0],[0,60]],"start":{"id":"range"},"end":{"id":"mid"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":700,"y":585,"points":[[0,0],[0,60]],"start":{"id":"mid"},"end":{"id":"equal"}},
+  {"type":"arrow","x":870,"y":705,"points":[[0,0],[160,0]],"start":{"id":"equal"},"end":{"id":"found"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":700,"y":765,"points":[[0,0],[0,60]],"start":{"id":"equal"},"end":{"id":"compare"},"label":{"text":"No"}},
+  {"type":"arrow","x":530,"y":885,"points":[[0,0],[-110,0]],"start":{"id":"compare"},"end":{"id":"large"},"label":{"text":"No"}},
+  {"type":"arrow","x":870,"y":885,"points":[[0,0],[110,0]],"start":{"id":"compare"},"end":{"id":"small"},"label":{"text":"Yes"}},
+  {"type":"arrow","x":155,"y":885,"points":[[0,0],[-80,0],[-80,-490],[395,-490]],"start":{"id":"large"},"end":{"id":"range"},"strokeColor":"#6741d9"},
+  {"type":"arrow","x":1112,"y":925,"points":[[0,0],[0,55],[-1082,55],[-1082,-530],[-562,-530]],"start":{"id":"small"},"end":{"id":"range"},"strokeColor":"#6741d9"},
+  {"type":"text","x":185,"y":355,"text":"Repeat with reduced range","fontSize":20,"strokeColor":"#6741d9"}
+]
+```

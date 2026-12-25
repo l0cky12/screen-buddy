@@ -1,0 +1,14 @@
+{
+  "name": "screen-buddy-video-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Throwaway spike: compare H (canvas scene script), R (Remotion) and K (Manim) for the student explainer video. Not part of the npm workspaces.",
+  "scripts": {
+    "sync": "powershell -NoProfile -File setup/sync.ps1",
+    "generate": "node generate.mjs",
+    "render:h": "node h/render-h.mjs",
+    "render:r": "node r/render-r.mjs",
+    "render:k": "node k/render-k.mjs"
+  }
+}

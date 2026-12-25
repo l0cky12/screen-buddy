@@ -1,0 +1,24 @@
+```json
+[
+  {"type":"text","x":365,"y":25,"text":"Comparing the Three Types of Chemical Bonds","fontSize":30},
+  {"type":"rectangle","id":"ionic","x":230,"y":110,"width":330,"height":75,"label":{"text":"Ionic Bond"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"covalent","x":630,"y":110,"width":330,"height":75,"label":{"text":"Covalent Bond"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"metallic","x":1030,"y":110,"width":330,"height":75,"label":{"text":"Metallic Bond"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"text","x":30,"y":290,"text":"Particles\ninvolved","fontSize":24},
+  {"type":"rectangle","id":"ionic-particles","x":230,"y":255,"width":330,"height":125,"label":{"text":"Positive and negative\nions"},"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"covalent-particles","x":630,"y":255,"width":330,"height":125,"label":{"text":"Nonmetal atoms and\nshared electron pairs"},"strokeColor":"#2b8a3e","backgroundColor":"#ebfbee","fillStyle":"solid"},
+  {"type":"rectangle","id":"metallic-particles","x":1030,"y":255,"width":330,"height":125,"label":{"text":"Positive metal ions and\ndelocalized electrons"},"strokeColor":"#e67700","backgroundColor":"#fff9db","fillStyle":"solid"},
+  {"type":"text","x":30,"y":490,"text":"How it\nforms","fontSize":24},
+  {"type":"rectangle","id":"ionic-formation","x":230,"y":450,"width":330,"height":140,"label":{"text":"Electrons transfer,\nforming oppositely\ncharged ions"},"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"covalent-formation","x":630,"y":450,"width":330,"height":140,"label":{"text":"Atoms share one or\nmore electron pairs"},"strokeColor":"#2b8a3e","backgroundColor":"#ebfbee","fillStyle":"solid"},
+  {"type":"rectangle","id":"metallic-formation","x":1030,"y":450,"width":330,"height":140,"label":{"text":"Outer electrons become\ndelocalized throughout\nthe metal"},"strokeColor":"#e67700","backgroundColor":"#fff9db","fillStyle":"solid"},
+  {"type":"text","x":30,"y":690,"text":"Attractive\nforce","fontSize":24},
+  {"type":"rectangle","id":"ionic-force","x":230,"y":660,"width":330,"height":120,"label":{"text":"Oppositely charged\nions attract"},"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"covalent-force","x":630,"y":660,"width":330,"height":120,"label":{"text":"Both nuclei attract\nshared electrons"},"strokeColor":"#2b8a3e","backgroundColor":"#ebfbee","fillStyle":"solid"},
+  {"type":"rectangle","id":"metallic-force","x":1030,"y":660,"width":330,"height":120,"label":{"text":"Metal ions attract\ndelocalized electrons"},"strokeColor":"#e67700","backgroundColor":"#fff9db","fillStyle":"solid"},
+  {"type":"text","x":30,"y":880,"text":"Example","fontSize":24},
+  {"type":"rectangle","id":"ionic-example","x":230,"y":850,"width":330,"height":95,"label":{"text":"Sodium chloride\nNaCl"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"covalent-example","x":630,"y":850,"width":330,"height":95,"label":{"text":"Water\nH₂O"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"metallic-example","x":1030,"y":850,"width":330,"height":95,"label":{"text":"Copper\nCu"},"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid"}
+]
+```

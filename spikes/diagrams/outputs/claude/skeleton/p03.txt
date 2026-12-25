@@ -1,0 +1,31 @@
+```json
+[
+  {"type":"text","x":60,"y":20,"text":"Balancing a Chemical Equation","fontSize":28},
+  {"type":"rectangle","id":"s1","x":60,"y":100,"width":320,"height":80,"label":{"text":"1. Write the unbalanced equation"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"s2","x":60,"y":250,"width":320,"height":80,"label":{"text":"2. Count atoms of each element on both sides"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"diamond","id":"d1","x":60,"y":400,"width":320,"height":160,"label":{"text":"Do atoms match on both sides?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"s6","x":60,"y":650,"width":320,"height":80,"label":{"text":"Reduce to smallest whole-number coefficients"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"ellipse","id":"end","x":60,"y":810,"width":320,"height":90,"label":{"text":"Balanced equation"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"s3","x":520,"y":440,"width":320,"height":80,"label":{"text":"3. Pick an unbalanced element (leave H and O for last)"},"backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"rectangle","id":"s4","x":520,"y":250,"width":320,"height":80,"label":{"text":"4. Adjust a coefficient, then recount"},"backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"rectangle","id":"rule","x":520,"y":100,"width":320,"height":80,"label":{"text":"Rule: never change the subscripts"},"backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"text","x":960,"y":60,"text":"Worked example","fontSize":24},
+  {"type":"rectangle","id":"e1","x":960,"y":100,"width":360,"height":80,"label":{"text":"Unbalanced: H2 + O2 -> H2O"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+  {"type":"rectangle","id":"e2","x":960,"y":250,"width":360,"height":80,"label":{"text":"Left: 2 H, 2 O\nRight: 2 H, 1 O"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+  {"type":"rectangle","id":"e3","x":960,"y":400,"width":360,"height":80,"label":{"text":"Balance O: H2 + O2 -> 2 H2O"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+  {"type":"rectangle","id":"e4","x":960,"y":550,"width":360,"height":80,"label":{"text":"Balance H: 2 H2 + O2 -> 2 H2O"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+  {"type":"rectangle","id":"e5","x":960,"y":700,"width":360,"height":80,"label":{"text":"Check: 4 H and 2 O on each side"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"arrow","x":220,"y":180,"points":[[0,0],[0,70]],"start":{"id":"s1"},"end":{"id":"s2"}},
+  {"type":"arrow","x":220,"y":330,"points":[[0,0],[0,70]],"start":{"id":"s2"},"end":{"id":"d1"}},
+  {"type":"arrow","x":220,"y":560,"points":[[0,0],[0,90]],"start":{"id":"d1"},"end":{"id":"s6"},"label":{"text":"yes"}},
+  {"type":"arrow","x":220,"y":730,"points":[[0,0],[0,80]],"start":{"id":"s6"},"end":{"id":"end"}},
+  {"type":"arrow","x":380,"y":480,"points":[[0,0],[140,0]],"start":{"id":"d1"},"end":{"id":"s3"},"label":{"text":"no"}},
+  {"type":"arrow","x":680,"y":440,"points":[[0,0],[0,-110]],"start":{"id":"s3"},"end":{"id":"s4"}},
+  {"type":"arrow","x":520,"y":290,"points":[[0,0],[-140,0]],"start":{"id":"s4"},"end":{"id":"s2"},"label":{"text":"recount"}},
+  {"type":"line","x":680,"y":180,"points":[[0,0],[0,70]]},
+  {"type":"arrow","x":1140,"y":180,"points":[[0,0],[0,70]],"start":{"id":"e1"},"end":{"id":"e2"}},
+  {"type":"arrow","x":1140,"y":330,"points":[[0,0],[0,70]],"start":{"id":"e2"},"end":{"id":"e3"}},
+  {"type":"arrow","x":1140,"y":480,"points":[[0,0],[0,70]],"start":{"id":"e3"},"end":{"id":"e4"}},
+  {"type":"arrow","x":1140,"y":630,"points":[[0,0],[0,70]],"start":{"id":"e4"},"end":{"id":"e5"}}
+]
+```

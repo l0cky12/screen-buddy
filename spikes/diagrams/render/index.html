@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>diagram spike renderer</title>
+    <style>
+      body { margin: 0; background: #fff; }
+      #out { display: inline-block; padding: 24px; background: #fff; max-width: 1500px; }
+      #out svg { max-width: 1450px; height: auto; display: block; }
+    </style>
+    <script>
+      // Serve Excalidraw fonts from this page's own origin so renders are reproducible offline.
+      window.EXCALIDRAW_ASSET_PATH = "/";
+    </script>
+  </head>
+  <body>
+    <div id="out"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+```json
+[
+  {"type":"text","x":420,"y":20,"text":"Main Organelles of a Eukaryotic Cell","fontSize":30},
+  {"type":"ellipse","id":"cell","x":570,"y":430,"width":240,"height":120,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Eukaryotic cell"}},
+
+  {"type":"rectangle","id":"nucleus","x":40,"y":110,"width":300,"height":100,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Nucleus\nStores DNA, controls\ngene expression"}},
+  {"type":"rectangle","id":"ribosome","x":540,"y":110,"width":300,"height":100,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Ribosomes\nBuild proteins\nfrom mRNA"}},
+  {"type":"rectangle","id":"mito","x":1040,"y":110,"width":300,"height":100,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Mitochondria\nMake ATP by\ncellular respiration"}},
+
+  {"type":"rectangle","id":"rer","x":40,"y":280,"width":300,"height":100,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Rough ER\nFolds and modifies\nproteins"}},
+  {"type":"rectangle","id":"ser","x":40,"y":440,"width":300,"height":100,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Smooth ER\nMakes lipids,\ndetoxifies"}},
+  {"type":"rectangle","id":"golgi","x":40,"y":600,"width":300,"height":100,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Golgi apparatus\nModifies, sorts and\npackages proteins"}},
+
+  {"type":"rectangle","id":"chloro","x":1040,"y":280,"width":300,"height":100,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Chloroplasts\n(plants and algae)\nPhotosynthesis"}},
+  {"type":"rectangle","id":"lyso","x":1040,"y":440,"width":300,"height":100,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Lysosomes\nDigest waste and\nworn-out parts"}},
+  {"type":"rectangle","id":"perox","x":1040,"y":600,"width":300,"height":100,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Peroxisomes\nBreak down fatty acids\nand peroxide"}},
+
+  {"type":"rectangle","id":"vacuole","x":240,"y":790,"width":300,"height":100,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Vacuole\nStores water, ions\nand nutrients"}},
+  {"type":"rectangle","id":"centro","x":840,"y":790,"width":300,"height":100,"backgroundColor":"#eebefa","fillStyle":"solid","label":{"text":"Centrosome (animals)\nOrganizes microtubules\nand spindle"}},
+
+  {"type":"arrow","x":600,"y":440,"start":{"id":"cell"},"end":{"id":"nucleus"}},
+  {"type":"arrow","x":690,"y":430,"start":{"id":"cell"},"end":{"id":"ribosome"}},
+  {"type":"arrow","x":780,"y":440,"start":{"id":"cell"},"end":{"id":"mito"}},
+  {"type":"arrow","x":580,"y":460,"start":{"id":"cell"},"end":{"id":"rer"}},
+  {"type":"arrow","x":570,"y":490,"start":{"id":"cell"},"end":{"id":"ser"}},
+  {"type":"arrow","x":580,"y":520,"start":{"id":"cell"},"end":{"id":"golgi"}},
+  {"type":"arrow","x":800,"y":460,"start":{"id":"cell"},"end":{"id":"chloro"}},
+  {"type":"arrow","x":810,"y":490,"start":{"id":"cell"},"end":{"id":"lyso"}},
+  {"type":"arrow","x":800,"y":520,"start":{"id":"cell"},"end":{"id":"perox"}},
+  {"type":"arrow","x":640,"y":550,"start":{"id":"cell"},"end":{"id":"vacuole"}},
+  {"type":"arrow","x":740,"y":550,"start":{"id":"cell"},"end":{"id":"centro"}}
+]
+```

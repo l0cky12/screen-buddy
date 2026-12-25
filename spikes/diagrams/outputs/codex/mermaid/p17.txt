@@ -1,0 +1,19 @@
+```mermaid
+flowchart TD
+  A["Sun's heat"] --> B["Evaporation"]
+  C["Oceans, lakes and rivers"] --> B
+  B --> D["Water vapour"]
+  D --> E["Condensation"]
+  E --> F["Clouds"]
+  F --> G["Precipitation"]
+  G --> H["Surface runoff"]
+  H --> C
+  G --> I["Infiltration"]
+  I --> J["Groundwater"]
+  J --> C
+  I --> K["Soil moisture"]
+  K --> L["Plant root uptake"]
+  L --> M["Transpiration"]
+  M --> D
+  G --> C
+```

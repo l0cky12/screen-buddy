@@ -1,0 +1,20 @@
+```mermaid
+quadrantChart
+  title Demand increases from D1 to D2, so price and quantity both rise
+  x-axis "Low quantity" --> "High quantity"
+  y-axis "Low price" --> "High price"
+  "Supply S": [0.12, 0.12]
+  "S": [0.26, 0.26]
+  "S ": [0.75, 0.75]
+  "Supply S ": [0.9, 0.9]
+  "Old demand D1": [0.12, 0.68]
+  "D1": [0.26, 0.54]
+  "D1 ": [0.54, 0.26]
+  "Old demand D1 ": [0.68, 0.12]
+  "New demand D2": [0.3, 0.9]
+  "D2": [0.45, 0.75]
+  "D2 ": [0.75, 0.45]
+  "New demand D2 ": [0.88, 0.32]
+  "E1 old equilibrium (Q1, P1)": [0.4, 0.4]
+  "E2 new equilibrium (Q2, P2)": [0.6, 0.6]
+```

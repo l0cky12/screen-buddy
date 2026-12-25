@@ -1,0 +1,36 @@
+```json
+[
+  {"type":"text","x":330,"y":20,"text":"Solving a Projectile Motion Problem","fontSize":32},
+  {"type":"text","x":330,"y":66,"text":"Assumes level ground (lands at launch height) and no air resistance","fontSize":18},
+
+  {"type":"rectangle","id":"given","x":60,"y":120,"width":340,"height":80,"label":{"text":"1. List knowns: v0, angle θ, g = 9.8 m/s²"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"split","x":520,"y":120,"width":340,"height":80,"label":{"text":"2. Split v0 into x and y components"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"vx","x":300,"y":280,"width":320,"height":80,"label":{"text":"Horizontal: vx = v0 cos θ"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"vy","x":760,"y":280,"width":320,"height":80,"label":{"text":"Vertical: v0y = v0 sin θ"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"xeq","x":300,"y":430,"width":320,"height":80,"label":{"text":"No acceleration: x = vx t"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"yeq","x":760,"y":430,"width":320,"height":80,"label":{"text":"Gravity acts: y = v0y t - ½ g t²"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"time","x":760,"y":580,"width":320,"height":80,"label":{"text":"3. Set y = 0: T = 2 v0y / g"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"range","x":300,"y":580,"width":320,"height":80,"label":{"text":"4. Range: R = vx T"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+
+  {"type":"text","x":60,"y":725,"text":"Worked example: v0 = 20 m/s, θ = 30°","fontSize":24},
+  {"type":"rectangle","id":"ex1","x":60,"y":780,"width":280,"height":90,"label":{"text":"vx = 20 cos 30° = 17.3 m/s"},"backgroundColor":"#d0bfff","fillStyle":"solid"},
+  {"type":"rectangle","id":"ex2","x":400,"y":780,"width":280,"height":90,"label":{"text":"v0y = 20 sin 30° = 10 m/s"},"backgroundColor":"#d0bfff","fillStyle":"solid"},
+  {"type":"rectangle","id":"ex3","x":740,"y":780,"width":280,"height":90,"label":{"text":"T = 2(10) / 9.8 = 2.04 s"},"backgroundColor":"#d0bfff","fillStyle":"solid"},
+  {"type":"rectangle","id":"ex4","x":1080,"y":780,"width":280,"height":90,"label":{"text":"R = 17.3 × 2.04 = 35.3 m"},"backgroundColor":"#d0bfff","fillStyle":"solid"},
+
+  {"type":"arrow","x":400,"y":160,"start":{"id":"given"},"end":{"id":"split"}},
+  {"type":"arrow","x":620,"y":200,"start":{"id":"split"},"end":{"id":"vx"}},
+  {"type":"arrow","x":760,"y":200,"start":{"id":"split"},"end":{"id":"vy"}},
+  {"type":"arrow","x":460,"y":360,"start":{"id":"vx"},"end":{"id":"xeq"}},
+  {"type":"arrow","x":920,"y":360,"start":{"id":"vy"},"end":{"id":"yeq"}},
+  {"type":"arrow","x":920,"y":510,"start":{"id":"yeq"},"end":{"id":"time"}},
+  {"type":"arrow","x":460,"y":510,"start":{"id":"xeq"},"end":{"id":"range"}},
+  {"type":"arrow","x":760,"y":620,"start":{"id":"time"},"end":{"id":"range"},"label":{"text":"use T"}},
+  {"type":"arrow","x":340,"y":825,"start":{"id":"ex1"},"end":{"id":"ex2"}},
+  {"type":"arrow","x":680,"y":825,"start":{"id":"ex2"},"end":{"id":"ex3"}},
+  {"type":"arrow","x":1020,"y":825,"start":{"id":"ex3"},"end":{"id":"ex4"}}
+]
+```

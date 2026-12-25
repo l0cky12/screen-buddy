@@ -1,0 +1,58 @@
+```mermaid
+classDiagram
+  class Animal {
+    <<abstract>>
+    +String name
+    +int age
+    +eat() void
+    +makeSound() void
+  }
+  class Mammal {
+    <<abstract>>
+    +String furColor
+    +nurseYoung() void
+  }
+  class Bird {
+    <<abstract>>
+    +double wingspan
+    +layEggs() void
+  }
+  class Reptile {
+    <<abstract>>
+    +String scaleType
+    +baskInSun() void
+  }
+  class Dog {
+    +makeSound() void
+    +fetch() void
+  }
+  class Cat {
+    +makeSound() void
+    +climb() void
+  }
+  class Eagle {
+    +makeSound() void
+    +soar() void
+  }
+  class Penguin {
+    +makeSound() void
+    +swim() void
+  }
+  class Snake {
+    +makeSound() void
+    +slither() void
+  }
+  class Crocodile {
+    +makeSound() void
+    +ambushPrey() void
+  }
+  Animal <|-- Mammal
+  Animal <|-- Bird
+  Animal <|-- Reptile
+  Mammal <|-- Dog
+  Mammal <|-- Cat
+  Bird <|-- Eagle
+  Bird <|-- Penguin
+  Reptile <|-- Snake
+  Reptile <|-- Crocodile
+```

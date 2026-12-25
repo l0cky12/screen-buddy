@@ -1,0 +1,52 @@
+```json
+[
+  {"type":"text","x":390,"y":10,"text":"TCP: three-way handshake and teardown","fontSize":28},
+
+  {"type":"rectangle","id":"client","x":200,"y":60,"width":200,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Client (CLOSED)"}},
+  {"type":"rectangle","id":"server","x":900,"y":60,"width":200,"height":60,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Server (LISTEN)"}},
+
+  {"type":"rectangle","id":"c1","x":200,"y":170,"width":200,"height":60,"backgroundColor":"#e7f5ff","fillStyle":"solid","label":{"text":"SYN-SENT"}},
+  {"type":"rectangle","id":"s1","x":900,"y":230,"width":200,"height":60,"backgroundColor":"#fff4e6","fillStyle":"solid","label":{"text":"SYN-RECEIVED"}},
+  {"type":"rectangle","id":"c2","x":200,"y":290,"width":200,"height":60,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"ESTABLISHED"}},
+  {"type":"rectangle","id":"s2","x":900,"y":350,"width":200,"height":60,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"ESTABLISHED"}},
+
+  {"type":"rectangle","id":"data","x":490,"y":440,"width":320,"height":60,"backgroundColor":"#d3f9d8","fillStyle":"solid","label":{"text":"Data flows both ways"}},
+
+  {"type":"rectangle","id":"c3","x":200,"y":530,"width":200,"height":60,"backgroundColor":"#e7f5ff","fillStyle":"solid","label":{"text":"FIN-WAIT-1"}},
+  {"type":"rectangle","id":"s3","x":900,"y":590,"width":200,"height":60,"backgroundColor":"#fff4e6","fillStyle":"solid","label":{"text":"CLOSE-WAIT"}},
+  {"type":"rectangle","id":"c4","x":200,"y":650,"width":200,"height":60,"backgroundColor":"#e7f5ff","fillStyle":"solid","label":{"text":"FIN-WAIT-2"}},
+  {"type":"rectangle","id":"s4","x":900,"y":710,"width":200,"height":60,"backgroundColor":"#fff4e6","fillStyle":"solid","label":{"text":"LAST-ACK"}},
+  {"type":"rectangle","id":"c5","x":200,"y":770,"width":200,"height":60,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"TIME-WAIT"}},
+  {"type":"rectangle","id":"s5","x":900,"y":830,"width":200,"height":60,"backgroundColor":"#dee2e6","fillStyle":"solid","label":{"text":"CLOSED"}},
+  {"type":"rectangle","id":"c6","x":200,"y":890,"width":200,"height":60,"backgroundColor":"#dee2e6","fillStyle":"solid","label":{"text":"CLOSED"}},
+
+  {"type":"line","x":300,"y":120,"points":[[0,0],[0,50]],"strokeColor":"#868e96"},
+  {"type":"line","x":300,"y":230,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+  {"type":"line","x":300,"y":350,"points":[[0,0],[0,180]],"strokeColor":"#868e96"},
+  {"type":"line","x":300,"y":590,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+  {"type":"line","x":300,"y":710,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+  {"type":"line","x":1000,"y":120,"points":[[0,0],[0,110]],"strokeColor":"#868e96"},
+  {"type":"line","x":1000,"y":290,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+  {"type":"line","x":1000,"y":410,"points":[[0,0],[0,180]],"strokeColor":"#868e96"},
+  {"type":"line","x":1000,"y":650,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+  {"type":"line","x":1000,"y":770,"points":[[0,0],[0,60]],"strokeColor":"#868e96"},
+
+  {"type":"arrow","x":400,"y":200,"points":[[0,0],[500,45]],"start":{"id":"c1"},"end":{"id":"s1"},"strokeColor":"#1971c2","label":{"text":"1. SYN, seq=x"}},
+  {"type":"arrow","x":900,"y":275,"points":[[0,0],[-500,35]],"start":{"id":"s1"},"end":{"id":"c2"},"strokeColor":"#e8590c","label":{"text":"2. SYN-ACK, seq=y, ack=x+1"}},
+  {"type":"arrow","x":400,"y":330,"points":[[0,0],[500,45]],"start":{"id":"c2"},"end":{"id":"s2"},"strokeColor":"#1971c2","label":{"text":"3. ACK, seq=x+1, ack=y+1"}},
+
+  {"type":"arrow","x":400,"y":560,"points":[[0,0],[500,45]],"start":{"id":"c3"},"end":{"id":"s3"},"strokeColor":"#1971c2","label":{"text":"1. FIN, seq=u"}},
+  {"type":"arrow","x":900,"y":635,"points":[[0,0],[-500,35]],"start":{"id":"s3"},"end":{"id":"c4"},"strokeColor":"#e8590c","label":{"text":"2. ACK, ack=u+1"}},
+  {"type":"arrow","x":900,"y":740,"points":[[0,0],[-500,45]],"start":{"id":"s4"},"end":{"id":"c5"},"strokeColor":"#e8590c","label":{"text":"3. FIN, seq=w, ack=u+1"}},
+  {"type":"arrow","x":400,"y":815,"points":[[0,0],[500,45]],"start":{"id":"c5"},"end":{"id":"s5"},"strokeColor":"#1971c2","label":{"text":"4. ACK, ack=w+1"}},
+  {"type":"arrow","x":300,"y":830,"points":[[0,0],[0,60]],"start":{"id":"c5"},"end":{"id":"c6"}},
+
+  {"type":"text","x":20,"y":240,"text":"Three-way\nhandshake","fontSize":22},
+  {"type":"text","x":20,"y":455,"text":"Data transfer","fontSize":22},
+  {"type":"text","x":20,"y":650,"text":"Four-step\nteardown","fontSize":22},
+  {"type":"text","x":150,"y":850,"text":"Wait 2 x MSL","fontSize":18},
+  {"type":"text","x":1130,"y":605,"text":"Server can still\nsend data","fontSize":18},
+  {"type":"text","x":1130,"y":725,"text":"Server app closes,\nsends its FIN","fontSize":18},
+  {"type":"text","x":490,"y":910,"text":"MSL = maximum segment lifetime","fontSize":18}
+]
+```

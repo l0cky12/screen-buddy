@@ -1,0 +1,22 @@
+```mermaid
+flowchart TD
+  A["Start: quadratic equation"] --> B["Write as ax^2 + bx + c = 0"]
+  B --> C["Divide out any common factor"]
+  C --> D{"Does it factor easily?"}
+  D -->|"yes"| E["Factor into two brackets"]
+  E --> F["Set each factor equal to 0"]
+  D -->|"no"| G{"Is vertex form needed, or a = 1 and b even?"}
+  G -->|"yes"| H["Complete the square"]
+  H --> I["Divide by a, move constant to right"]
+  I --> J["Add (half the x coefficient)^2 to both sides"]
+  J --> K["Write as (x + p)^2 = q"]
+  K --> L["Square root both sides, use +/-"]
+  G -->|"no"| M["Use the quadratic formula"]
+  M --> N["x = (-b +/- sqrt(b^2 - 4ac)) / (2a)"]
+  N --> O{"Sign of b^2 - 4ac?"}
+  O -->|"positive"| P["Two real solutions"]
+  O -->|"zero"| Q["One repeated real solution"]
+  O -->|"negative"| R["No real solutions (two complex)"]
+  F --> S["Solve for x and check"]
+  L --> S
+```

@@ -1,0 +1,50 @@
+{
+  "provider": "grok",
+  "scenario": "text",
+  "cliVersion": "grok 1.0.98 (11c359439e88) [stable]",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "grok",
+    "args": [
+      "--prompt-json",
+      "[{\"type\":\"text\",\"text\":\"In one sentence, what is photosynthesis?\"}]",
+      "--output-format",
+      "stream-json",
+      "--system-prompt-file",
+      "system.txt",
+      "--tools",
+      "read_file",
+      "--no-memory",
+      "--no-subagents",
+      "--disable-web-search",
+      "--max-turns",
+      "6"
+    ],
+    "stdinChars": null,
+    "envRemove": [
+      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
+      "GROK_CLI_CHAT_PROXY_BASE_URL",
+      "GROK_MODELS_BASE_URL"
+    ],
+    "env": {
+      "GROK_HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "USERPROFILE": "C:/sb-spike/fx-work/profiles/grok"
+    },
+    "files": [
+      {
+        "name": "system.txt",
+        "bytes": 180
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 43055,
+  "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"apiKeySource\":\"login\",\"cwd\":\"C:\\\\sb-spike\\\\fx-work\\\\grok-text\",\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\",\"model\":\"grok-4.7\",\"permissionMode\":\"default\"}\n{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"In one sentence, what is photosynthesis?\"}]},\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\"}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\"The user wants a one-sentence\",\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\",\"timestamp_ms\":1798158653362}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" definition of photosynthesis.\",\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\",\"timestamp_ms\":1798158653538}\n{\"type\":\"thinking\",\"subtype\":\"completed\",\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\",\"timestamp_ms\":1798158653699}\n{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Photosynthesis is the process by which plants, algae, and some bacteria use sunlight to turn carbon dioxide and water into glucose (food) and oxygen.\"}]},\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":2825,\"duration_api_ms\":2825,\"is_error\":false,\"result\":\"Photosynthesis is the process by which plants, algae, and some bacteria use sunlight to turn carbon dioxide and water into glucose (food) and oxygen.\",\"session_id\":\"01a2aa9b-8ca6-7052-8ca4-5b3daad96ff6\",\"request_id\":\"483769b4-8b9e-4849-a3d8-055a8ea53822\",\"usage\":{\"inputTokens\":4041,\"outputTokens\":90,\"cacheReadTokens\":1152,\"cacheWriteTokens\":0,\"reasoningTokens\":60}}\n",
+  "stderr": ""
+}

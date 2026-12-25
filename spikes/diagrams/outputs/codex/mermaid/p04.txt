@@ -1,0 +1,18 @@
+```mermaid
+flowchart TD
+  A["Chemical bonds"] --> B["Ionic bonding"]
+  A --> C["Covalent bonding"]
+  A --> D["Metallic bonding"]
+
+  B -->|"forms by"| B1["Electron transfer from metal to nonmetal"]
+  B1 --> B2["Oppositely charged ions attract"]
+  B2 -->|"example"| B3["Sodium chloride NaCl"]
+
+  C -->|"forms by"| C1["Sharing pairs of electrons"]
+  C1 --> C2["Between nonmetal atoms"]
+  C2 -->|"example"| C3["Water H2O"]
+
+  D -->|"forms by"| D1["Outer electrons become delocalised"]
+  D1 --> D2["Positive metal ions attract delocalised electrons"]
+  D2 -->|"example"| D3["Copper Cu"]
+```

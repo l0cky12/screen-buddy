@@ -1,0 +1,19 @@
+﻿{
+    "pipeline":  "k",
+    "installed_at":  "2026-12-24T14:41:06.6110176-06:00",
+    "steps":  [
+                  {
+                      "step":  "uv venv (downloads managed Python 3.12)",
+                      "seconds":  12.2
+                  },
+                  {
+                      "step":  "uv pip install manim",
+                      "seconds":  23.8
+                  }
+              ],
+    "sizes_mb":  {
+                     "venv_mb":  287.9,
+                     "uv_managed_python_mb":  60.5,
+                     "uv_cache_mb":  295.8
+                 }
+}

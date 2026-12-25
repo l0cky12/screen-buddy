@@ -1,0 +1,39 @@
+```json
+[
+  {"type":"text","x":60,"y":20,"text":"Balancing a Chemical Equation","fontSize":28},
+  {"type":"text","x":60,"y":62,"text":"Example: propane burning in oxygen","fontSize":18},
+
+  {"type":"rectangle","id":"s1","x":60,"y":120,"width":320,"height":90,"label":{"text":"1. Write the unbalanced equation"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"s2","x":60,"y":290,"width":320,"height":90,"label":{"text":"2. Count atoms of each element"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"s3","x":60,"y":460,"width":320,"height":90,"label":{"text":"3. Balance C, then H"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"s4","x":60,"y":630,"width":320,"height":90,"label":{"text":"4. Balance O last"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"s5","x":60,"y":800,"width":320,"height":90,"label":{"text":"5. Recount atoms on both sides"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+
+  {"type":"diamond","id":"d1","x":500,"y":755,"width":300,"height":180,"label":{"text":"Do all atoms match?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"fix","x":520,"y":460,"width":260,"height":90,"label":{"text":"Adjust the coefficients"},"backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"diamond","id":"d2","x":930,"y":745,"width":340,"height":200,"label":{"text":"Lowest whole numbers?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"simp","x":860,"y":540,"width":220,"height":100,"label":{"text":"Multiply or divide all coefficients"},"backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"ellipse","id":"done","x":1160,"y":540,"width":220,"height":100,"label":{"text":"Balanced!"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+
+  {"type":"text","x":410,"y":152,"text":"C3H8 + O2 -> CO2 + H2O","fontSize":18},
+  {"type":"text","x":410,"y":310,"text":"Left: C 3, H 8, O 2\nRight: C 1, H 2, O 3","fontSize":18},
+  {"type":"text","x":60,"y":570,"text":"C3H8 + O2 ->\n3CO2 + 4H2O","fontSize":16},
+  {"type":"text","x":60,"y":740,"text":"C3H8 + 5O2 ->\n3CO2 + 4H2O","fontSize":16},
+  {"type":"text","x":60,"y":910,"text":"Each side: C 3, H 8, O 10","fontSize":18},
+
+  {"type":"rectangle","id":"rule","x":840,"y":120,"width":480,"height":80,"label":{"text":"Change coefficients only, never subscripts"},"strokeColor":"#e03131","backgroundColor":"#ffe3e3","fillStyle":"solid"},
+  {"type":"rectangle","id":"tip","x":840,"y":260,"width":480,"height":80,"label":{"text":"Why: atoms are never created or destroyed"},"strokeColor":"#2f9e44","backgroundColor":"#ebfbee","fillStyle":"solid"},
+
+  {"type":"arrow","x":220,"y":210,"start":{"id":"s1"},"end":{"id":"s2"}},
+  {"type":"arrow","x":220,"y":380,"start":{"id":"s2"},"end":{"id":"s3"}},
+  {"type":"arrow","x":220,"y":550,"start":{"id":"s3"},"end":{"id":"s4"}},
+  {"type":"arrow","x":220,"y":720,"start":{"id":"s4"},"end":{"id":"s5"}},
+  {"type":"arrow","x":380,"y":845,"start":{"id":"s5"},"end":{"id":"d1"}},
+  {"type":"arrow","x":650,"y":755,"points":[[0,0],[0,-205]],"start":{"id":"d1"},"end":{"id":"fix"},"label":{"text":"no"}},
+  {"type":"arrow","x":520,"y":505,"points":[[0,0],[-140,0]],"start":{"id":"fix"},"end":{"id":"s3"},"label":{"text":"try again"}},
+  {"type":"arrow","x":800,"y":845,"start":{"id":"d1"},"end":{"id":"d2"},"label":{"text":"yes"}},
+  {"type":"arrow","x":1040,"y":760,"points":[[0,0],[-50,-120]],"start":{"id":"d2"},"end":{"id":"simp"},"label":{"text":"no"}},
+  {"type":"arrow","x":1160,"y":760,"points":[[0,0],[80,-120]],"start":{"id":"d2"},"end":{"id":"done"},"label":{"text":"yes"}},
+  {"type":"arrow","x":1080,"y":590,"points":[[0,0],[80,0]],"start":{"id":"simp"},"end":{"id":"done"}}
+]
+```

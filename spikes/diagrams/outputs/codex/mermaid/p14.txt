@@ -1,0 +1,12 @@
+```mermaid
+flowchart TD
+  C["Climax"] --> C1["Romeo kills Tybalt"]
+  C1 -->|"Built up by"| B["Rising Action"]
+  B --> B1["Romeo and Juliet secretly marry"]
+  B1 -->|"Begins with"| A["Exposition"]
+  A --> A1["The Montague and Capulet feud is introduced"]
+  C1 -->|"Leads to"| D["Falling Action"]
+  D --> D1["Romeo is banished and Juliet fakes death"]
+  D1 -->|"Ends with"| E["Resolution"]
+  E --> E1["Both lovers die and their families reconcile"]
+```

@@ -1,0 +1,19 @@
+```mermaid
+flowchart LR
+  R["Exam Study Techniques"]
+  R --> A["Active Recall"]
+  R --> B["Spaced Repetition"]
+  R --> C["Practice Problems"]
+  R --> D["Teaching Others"]
+  R --> E["Planning"]
+  A --> A1["Flashcards and self-quizzing"]
+  A --> A2["Write notes from memory"]
+  B --> B1["Review at growing intervals"]
+  B --> B2["Revisit weak cards more often"]
+  C --> C1["Timed past papers"]
+  C --> C2["Mix topics and review errors"]
+  D --> D1["Explain in simple words"]
+  D --> D2["Find and fix knowledge gaps"]
+  E --> E1["Set goals for each session"]
+  E --> E2["Schedule topics, breaks and sleep"]
+```

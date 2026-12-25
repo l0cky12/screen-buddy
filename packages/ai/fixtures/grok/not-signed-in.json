@@ -1,0 +1,50 @@
+{
+  "provider": "grok",
+  "scenario": "not-signed-in",
+  "cliVersion": "grok 1.0.98 (11c359439e88) [stable]",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI with an empty profile folder",
+  "invocation": {
+    "program": "grok",
+    "args": [
+      "--prompt-json",
+      "[{\"type\":\"text\",\"text\":\"In one sentence, what is photosynthesis?\"}]",
+      "--output-format",
+      "stream-json",
+      "--system-prompt-file",
+      "system.txt",
+      "--tools",
+      "read_file",
+      "--no-memory",
+      "--no-subagents",
+      "--disable-web-search",
+      "--max-turns",
+      "6"
+    ],
+    "stdinChars": null,
+    "envRemove": [
+      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
+      "GROK_CLI_CHAT_PROXY_BASE_URL",
+      "GROK_MODELS_BASE_URL"
+    ],
+    "env": {
+      "GROK_HOME": "{EMPTY_DIR}",
+      "HOME": "{EMPTY_DIR}",
+      "USERPROFILE": "{EMPTY_DIR}"
+    },
+    "files": [
+      {
+        "name": "system.txt",
+        "bytes": 180
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 1,
+  "spawnFailed": null,
+  "durationMs": 21980,
+  "stdout": "",
+  "stderr": "Error: Not signed in. To authenticate without a browser, run:\n  grok login --device-code\n\nAlternatively, set the XAI_API_KEY environment variable or run `grok login` on a machine with a browser.\n"
+}

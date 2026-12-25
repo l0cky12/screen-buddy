@@ -1,0 +1,22 @@
+```mermaid
+flowchart LR
+  H["Households"] -->|"Consumption spending"| P["Product markets"]
+  P -->|"Sales revenue"| F["Firms"]
+  F -->|"Goods and services"| P
+  P -->|"Goods and services"| H
+  H -->|"Land, labor and capital"| M["Factor markets"]
+  M -->|"Factors of production"| F
+  F -->|"Payments for factors"| M
+  M -->|"Wages, rent, interest and profit"| H
+  H -->|"Income taxes"| T["Tax revenue"]
+  F -->|"Business taxes"| T
+  T --> G["Government"]
+  G -->|"Purchases"| P
+  G --> S["Public goods and services"]
+  S --> H
+  S --> F
+  G --> B["Transfer payments"]
+  B --> H
+  G --> U["Subsidies"]
+  U --> F
+```

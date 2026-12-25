@@ -1,0 +1,27 @@
+```mermaid
+flowchart TD
+  A["Eukaryotic Cell"] --> B["Genetic Control"]
+  A --> C["Protein and Lipid Production"]
+  A --> D["Energy Conversion"]
+  A --> E["Storage and Recycling"]
+  A --> F["Structure and Transport"]
+
+  B --> B1["Nucleus: Stores DNA and controls activities"]
+  B --> B2["Nucleolus: Assembles ribosomal subunits"]
+
+  C --> C1["Ribosomes: Build proteins"]
+  C --> C2["Rough ER: Processes newly made proteins"]
+  C --> C3["Smooth ER: Produces lipids and detoxifies"]
+  C --> C4["Golgi apparatus: Modifies and packages proteins"]
+
+  D --> D1["Mitochondria: Produce ATP through cellular respiration"]
+  D --> D2["Chloroplasts: Perform photosynthesis in plants and algae"]
+
+  E --> E1["Lysosomes: Digest waste and damaged organelles"]
+  E --> E2["Vacuoles: Store water and other substances"]
+  E --> E3["Peroxisomes: Break down fatty acids and peroxide"]
+
+  F --> F1["Cytoskeleton: Maintains shape and enables movement"]
+  F --> F2["Vesicles: Transport materials within the cell"]
+  F --> F3["Cell membrane: Regulates entry and exit"]
+```
