@@ -52,7 +52,8 @@ export const fileRefSchema = z.strictObject({
 });
 export type FileRef = z.infer<typeof fileRefSchema>;
 
-const fileOf = (types: readonly [FileMediaType, ...FileMediaType[]]) =>
+/** A FileRef limited to some media types. Generic, so the narrow type survives inference. */
+const fileOf = <const T extends readonly [FileMediaType, ...FileMediaType[]]>(types: T) =>
   fileRefSchema.extend({ mediaType: z.enum(types) });
 
 const sourceBase = { id: sourceIdSchema, title, addedAt: timestamp };
@@ -212,6 +213,14 @@ export const artifactSchema = z.discriminatedUnion("kind", [
     sourceId: sourceIdSchema,
     marks: z.array(markSchema).max(500),
   }),
+  z.strictObject({
+    ...artifactBase,
+    kind: z.literal("art"),
+    /** A picture the AI drew (Codex only, see spikes/art/RESULT.md). */
+    file: fileOf(imageMediaTypes),
+    /** What the student asked for, kept so the picture can be made again. */
+    prompt: z.string().max(8000),
+  }),
 ]);
 export type Artifact = z.infer<typeof artifactSchema>;
 export type ArtifactKind = Artifact["kind"];
@@ -306,6 +315,26 @@ export function summarize(topic: Topic): TopicSummary {
     artifactCount: topic.artifacts.length,
   };
 }
+
+/** Workspace-wide preferences, stored next to the topics folder in workspace.json. */
+export const workspaceSettingsSchema = z.strictObject({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  /**
+   * The student's own topic order, set by dragging. listTopics puts topics missing from it
+   * (new ones) first, newest first, then these in this order. Unknown ids are ignored.
+   */
+  topicOrder: z.array(topicIdSchema).max(10_000),
+  /** The AI that answers questions. Unset until the student or the setup wizard picks one. */
+  provider: providerIdSchema.optional(),
+  /** The topic that was open last, reopened at startup. */
+  openTopic: topicIdSchema.optional(),
+});
+export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>;
+
+export const defaultSettings = (): WorkspaceSettings => ({
+  schemaVersion: SCHEMA_VERSION,
+  topicOrder: [],
+});
 
 export function newTopic(title: string, now: Date = new Date()): Topic {
   const at = now.toISOString();

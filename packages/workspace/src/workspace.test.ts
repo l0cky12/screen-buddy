@@ -132,6 +132,23 @@ describe("topic schema", () => {
     expect(topicSchema.safeParse(withDeck(4)).success).toBe(true);
     expect(topicSchema.safeParse(withDeck(5)).success).toBe(false);
   });
+
+  it("accepts a picture the AI drew, stored as an image file", () => {
+    const topic = studyTopic();
+    const art = (mediaType: string) => ({
+      id: id(),
+      kind: "art",
+      title: "Plant cell",
+      createdAt: at,
+      updatedAt: at,
+      sourceIds: [],
+      prompt: "Draw a plant cell",
+      file: { path: `files/${"a".repeat(64)}.png`, mediaType, bytes: 10, sha256: "a".repeat(64) },
+    });
+    const withArt = (mediaType: string) => ({ ...topic, artifacts: [art(mediaType)] });
+    expect(topicSchema.safeParse(withArt("image/png")).success).toBe(true);
+    expect(topicSchema.safeParse(withArt("application/pdf")).success).toBe(false);
+  });
 });
 
 describe.each([
@@ -240,6 +257,48 @@ describe.each([
     await store.writeTopic(newer);
     await store.updateTopic(older.id, (t) => ({ ...t, title: "Older, edited" }));
     expect((await store.listTopics()).topics.map((t) => t.id)).toEqual([newer.id, older.id]);
+  });
+
+  it("lists topics in the student's saved order, with new topics first", async () => {
+    const store = createWorkspaceStore(await make());
+    const [a, b, c] = ["A", "B", "C"].map((title, day) =>
+      newTopic(title, new Date(`2026-12-0${day + 1}T00:00:00.000Z`)),
+    );
+    for (const t of [a!, b!, c!]) await store.writeTopic(t);
+    const titles = async () => (await store.listTopics()).topics.map((t) => t.title);
+    expect(await titles()).toEqual(["C", "B", "A"]);
+    await store.updateSettings((s) => ({
+      ...s,
+      topicOrder: [a!.id, c!.id, b!.id, newTopic("Gone").id],
+    }));
+    expect(await titles()).toEqual(["A", "C", "B"]);
+    const d = newTopic("D", new Date("2026-12-09T00:00:00.000Z"));
+    await store.writeTopic(d);
+    await store.updateTopic(b!.id, (t) => ({ ...t, title: "B, edited" }));
+    expect(await titles()).toEqual(["D", "A", "C", "B, edited"]);
+  });
+
+  it("keeps settings, serializes their updates and survives a corrupt file", async () => {
+    const fs = await make();
+    const store = createWorkspaceStore(fs);
+    expect(await store.readSettings()).toEqual({ schemaVersion: 1, topicOrder: [] });
+    const topic = studyTopic();
+    await Promise.all([
+      store.updateSettings((s) => ({ ...s, provider: "grok" })),
+      store.updateSettings((s) => ({ ...s, openTopic: topic.id })),
+    ]);
+    expect(await store.readSettings()).toEqual({
+      schemaVersion: 1,
+      topicOrder: [],
+      provider: "grok",
+      openTopic: topic.id,
+    });
+    await expect(
+      store.updateSettings((s) => ({ ...s, provider: "gemini" as "grok" })),
+    ).rejects.toThrow();
+    await fs.writeTextAtomic("workspace.json", "{oops");
+    expect(await store.readSettings()).toEqual({ schemaVersion: 1, topicOrder: [] });
+    expect((await store.listTopics()).unreadable).toEqual([]);
   });
 
   it("refuses to write an invalid topic and deletes idempotently", async () => {
