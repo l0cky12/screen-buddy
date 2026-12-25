@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { providerIds, type Invocation, type ProcessEvent, type ProviderId } from "@screen-buddy/ai";
 import { providers } from "@screen-buddy/ai/providers";
 import { streamOf, toNative } from "../ai/native";
+import type { Os, Shell } from "./messages";
 
 /** The Rust side of the first-run wizard. See `src-tauri/src/setup.rs`. */
 
@@ -18,11 +19,33 @@ export type Detection = {
   elapsedMs: number;
 };
 
-export type SetupMode = { dryRunInstall: boolean; searchPathOverridden: boolean; dataDir: string };
+export type SetupMode = { dryRunInstall: boolean; searchPathOverridden: boolean; dataDir: string; os: Os };
+
+/** A vendor installer and the routes the manual fallback offers. See `setup::installer`. */
+export type InstallOptions = {
+  command: string;
+  shell: Shell;
+  alternatives: { shell: Shell; command: string }[];
+  page: string;
+};
 
 export const setupMode = () => invoke<SetupMode>("setup_mode");
 export const logStep = (step: string) => invoke<void>("log_step", { step }).catch(() => {});
 export const finishSetup = () => invoke<void>("finish_setup");
+
+/**
+ * Where each CLI is (`null`: not found), by file checks only. Fast enough to show the cards at
+ * once; `detectCli` runs the version command afterwards.
+ */
+export async function findClis(): Promise<Record<ProviderId, string | null>> {
+  const found = await invoke<{ provider: ProviderId; path: string | null }[]>("find_clis");
+  return Object.fromEntries(found.map((f) => [f.provider, f.path])) as Record<ProviderId, string | null>;
+}
+
+export const installOptions = (provider: ProviderId) => invoke<InstallOptions>("install_options", { provider });
+
+/** Opens the vendor's terms or install page in the browser. Rust holds the URLs. */
+export const openLink = (provider: ProviderId, page: "terms" | "install") => invoke<void>("open_link", { provider, page });
 
 /** Looks for one CLI and runs its version command. Calls for different providers run in parallel. */
 export async function detectCli(provider: ProviderId): Promise<Detection> {

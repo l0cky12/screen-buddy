@@ -76,7 +76,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "msi"],
+    "targets": "all",
     "category": "Education",
     "resources": {
       "../../web/public/notices.txt": "notices.txt"
@@ -93,10 +93,18 @@
     "copyright": "Copyright © 2026 Dustin Vernon",
     "homepage": "https://github.com/l0cky12/screen-buddy",
     "license": "MIT",
+    "macOS": {
+      "signingIdentity": "-",
+      "dmg": {
+        "appPosition": { "x": 180, "y": 170 },
+        "applicationFolderPosition": { "x": 480, "y": 170 }
+      }
+    },
     "longDescription": "Capture your screen, ask a question and see the answer drawn over it. Includes interactive lessons and 3D models that work offline.",
     "windows": {
       "webviewInstallMode": {
-        "type": "embedBootstrapper"
+        "type": "embedBootstrapper",
+        "silent": true
       },
       "nsis": {
         "installMode": "currentUser",

@@ -14,13 +14,13 @@ html[data-view="setup"] #root {
 .wizard {
   max-width: 680px;
   margin: 0 auto;
-  padding: 28px 32px 40px;
+  padding: 20px 32px 32px;
   color: #1c1733;
   font-size: 1.02rem;
   line-height: 1.5;
 }
 .wizard h1 {
-  margin: 24px 0 8px;
+  margin: 18px 0 8px;
   font-size: 1.7rem;
   letter-spacing: -0.03em;
   outline: none;
@@ -58,7 +58,7 @@ html[data-view="setup"] #root {
   padding: 0;
   list-style: none;
   font-size: 0.9rem;
-  color: #7a7596;
+  color: #5f5a78;
 }
 .steps li {
   display: flex;
@@ -128,7 +128,7 @@ html[data-view="setup"] #root {
   border-radius: 12px;
   background: var(--accent-bg, #f0edff);
   color: var(--accent, #6146df);
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 .maker {
@@ -267,4 +267,106 @@ html[data-view="setup"] #root {
   background: #f1eff9;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.wizard h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.terms {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border: 1.5px solid #dcd7f5;
+  border-radius: 14px;
+  background: white;
+}
+.terms ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.terms li {
+  margin-bottom: 6px;
+}
+.wizard button.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4a2fc4;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ece9f8;
+  font-weight: 700;
+  cursor: pointer;
+}
+.confirm input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent, #6146df);
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 10px;
+  background: #1c1733;
+}
+.command code {
+  flex: 1;
+  color: #f4f2ff;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.wizard button.small-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+}
+.alternatives {
+  margin: 8px 0 14px;
+}
+.alternatives p {
+  margin: 8px 0 0;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.wizard .actions button.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.terms {
+  padding: 14px 18px;
+}
+.terms p {
+  margin-bottom: 8px;
+}
+.terms li {
+  margin-bottom: 4px;
+}
+.confirm {
+  margin-top: 10px;
+  padding-top: 10px;
 }

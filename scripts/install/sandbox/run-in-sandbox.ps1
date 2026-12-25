@@ -15,6 +15,7 @@
     -Launch      start the app after a silent install (the interactive installer offers a
                  "Run Screen Buddy" box instead)
     -AppData     where the app keeps its files (default: %LOCALAPPDATA%\com.screenbuddy.app)
+    -NoMarkOfTheWeb  skip marking the installer as downloaded (no SmartScreen check)
 #>
 param(
   [string]$Installer = 'C:\SBIn\ScreenBuddy-setup.exe',
@@ -22,7 +23,8 @@ param(
   [switch]$Silent,
   [switch]$Launch,
   [string]$AppData = (Join-Path $env:LOCALAPPDATA 'com.screenbuddy.app'),
-  [int]$GiveUpMinutes = 90
+  [int]$GiveUpMinutes = 90,
+  [switch]$NoMarkOfTheWeb
 )
 
 $ErrorActionPreference = 'Continue'
@@ -37,6 +39,12 @@ function Machine-Path { [Environment]::GetEnvironmentVariable('Path', 'Machine')
 function User-Path { [Environment]::GetEnvironmentVariable('Path', 'User') }
 
 Log 'sandbox.started' "user=$env:USERNAME"
+$counter = Join-Path $PSScriptRoot 'count-clicks.ps1'
+$clicks = if (Test-Path $counter) {
+  Start-Process powershell.exe -WindowStyle Hidden -PassThru -ArgumentList @(
+    '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $counter, '-Log', (Join-Path $Out 'clicks.log'))
+}
+Log 'clicks.counting' $(if ($clicks) { "pid $($clicks.Id), in clicks.log" } else { 'no (count-clicks.ps1 missing)' })
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 Log 'baseline.elevated' "$admin (the Sandbox user is an administrator account; the installer itself must not need it)"
 Log 'baseline.os' ((Get-CimInstance Win32_OperatingSystem).Caption + ' ' + (Get-CimInstance Win32_OperatingSystem).Version)
@@ -54,6 +62,12 @@ New-Item -ItemType Directory -Force $downloads | Out-Null
 $local = Join-Path $downloads 'ScreenBuddy-setup.exe'
 Copy-Item $Installer $local -Force
 Log 'installer.copied' $local
+if (-not $NoMarkOfTheWeb) {
+  # The mark a browser puts on a download. It is what makes SmartScreen check the installer, so
+  # the run counts the clicks a student really makes ("More info", then "Run anyway" while unsigned).
+  Set-Content -Path $local -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
+  Log 'installer.motw' 'ZoneId=3 (from the internet), as a browser download'
+}
 
 if ($Silent) {
   Log 'installer.started' 'silent (/S)'
@@ -111,4 +125,5 @@ while ((Get-Date) -lt $deadline) {
 }
 Log 'after-wizard.userpath' (User-Path)
 Log 'after-wizard.tools' ((Where-Tools) -join ' ')
+if ($clicks) { Stop-Process -Id $clicks.Id -ErrorAction SilentlyContinue }
 Log 'done'

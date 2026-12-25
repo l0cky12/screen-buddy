@@ -9,7 +9,7 @@
 //! tested by pointing it at a folder without the CLIs, so nothing real has to be uninstalled.
 
 use std::ffi::{OsStr, OsString};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 pub const OVERRIDE_VAR: &str = "SCREEN_BUDDY_SEARCH_PATH";
 
@@ -18,7 +18,49 @@ pub fn search_path() -> OsString {
         return path;
     }
     let process = std::env::var_os("PATH").unwrap_or_default();
-    merge(&process, &registry_entries())
+    let home =
+        std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from);
+    let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
+    let mut extra = registry_entries();
+    extra.extend(install_dirs(
+        cfg!(windows),
+        home.as_deref(),
+        local.as_deref(),
+    ));
+    merge(&process, &extra)
+}
+
+/// The folders the vendor installers put their CLIs in (see `setup::installer`), searched last.
+/// They catch a CLI the student installed by hand, or one whose installer could not update PATH.
+/// They matter most on macOS: an app opened from Finder or the Dock gets
+/// `/usr/bin:/bin:/usr/sbin:/sbin`, not the PATH the student's Terminal has. `cli::spawn_path`
+/// adds that one too, when the login shell answers.
+pub fn install_dirs(
+    windows: bool,
+    home: Option<&Path>,
+    local_app_data: Option<&Path>,
+) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Some(home) = home {
+        dirs.push(home.join(".local").join("bin")); // Claude Code; Codex on macOS
+        dirs.push(home.join(".grok").join("bin")); // Grok Build
+    }
+    if windows {
+        if let Some(local) = local_app_data {
+            dirs.push(
+                local
+                    .join("Programs")
+                    .join("OpenAI")
+                    .join("Codex")
+                    .join("bin"),
+            );
+            dirs.push(local.join("Microsoft").join("WinGet").join("Links")); // winget install
+        }
+    } else {
+        dirs.push(PathBuf::from("/opt/homebrew/bin"));
+        dirs.push(PathBuf::from("/usr/local/bin"));
+    }
+    dirs
 }
 
 pub fn overridden() -> bool {
@@ -170,6 +212,43 @@ mod tests {
                 PathBuf::from("/c")
             ]
         );
+    }
+
+    #[test]
+    fn knows_where_each_vendor_installs_on_each_os() {
+        let home = Path::new("/home/sam");
+        let local = Path::new("/local");
+        let windows = install_dirs(true, Some(home), Some(local));
+        assert!(windows.contains(&home.join(".local").join("bin")));
+        assert!(windows.contains(&home.join(".grok").join("bin")));
+        assert!(windows.contains(
+            &local
+                .join("Programs")
+                .join("OpenAI")
+                .join("Codex")
+                .join("bin")
+        ));
+        assert!(!windows.iter().any(|d| d.starts_with("/opt")));
+        let mac = install_dirs(false, Some(home), None);
+        assert_eq!(
+            mac[..2],
+            [
+                home.join(".local").join("bin"),
+                home.join(".grok").join("bin")
+            ]
+        );
+        assert!(mac.contains(&PathBuf::from("/opt/homebrew/bin")));
+        assert_eq!(install_dirs(true, None, None), Vec::<PathBuf>::new());
+    }
+
+    #[test]
+    fn the_search_path_includes_the_install_folders() {
+        if overridden() {
+            return;
+        }
+        let home = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap();
+        let expected = Path::new(&home).join(".grok").join("bin");
+        assert!(std::env::split_paths(&search_path()).any(|d| same_path(&d, &expected)));
     }
 
     #[cfg(windows)]
