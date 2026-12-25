@@ -53,7 +53,7 @@ contract fixture for the new event.
 
 **Today:** the Rust command `take_generated_image` reads
 `<app local data>/profiles/codex/generated_images/<thread id>/`. This path depends on two
-things that other workstreams own: the profile folder that `setup::prepare_dirs` makes, and the
+things that other workstreams own: the profile folder that `ai::prepare_dirs` makes, and the
 Codex CLI's own `generated_images` layout (observed in Codex 0.180.0, and not documented).
 
 **Proposal:** expose the Codex home folder in `Dirs`, or give the adapter a

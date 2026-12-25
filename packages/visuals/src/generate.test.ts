@@ -9,6 +9,7 @@ import {
   makeVideo,
   prompts,
   redrawDiagram,
+  type AiSession,
   type Picture,
 } from "./generate.ts";
 import { codexAnswer, codexSession, finalAnswer, fixture, read } from "./testing.ts";
@@ -27,6 +28,17 @@ const skeletonReply = read("spikes/diagrams/outputs/codex/skeleton/p01.txt");
 const mermaidReply = read("spikes/diagrams/outputs/codex/mermaid/p01.txt");
 
 describe("makeDiagram", () => {
+  it("says so when the AI ran past the time limit and was stopped", async () => {
+    const ai: AiSession = {
+      ...codexSession(),
+      spawn: async function* () {
+        yield { type: "exit", code: null, reason: "timeout" };
+      },
+    };
+    const made = await makeDiagram(ai, "Draw the stages of mitosis", fakeScene);
+    expect(made).toMatchObject({ ok: false, message: expect.stringContaining("took too long") });
+  });
+
   it("draws a recorded skeleton reply and keeps it as the origin", async () => {
     const ai = codexSession(codexAnswer(skeletonReply));
     const made = await makeDiagram(ai, "Draw the stages of mitosis", fakeScene);

@@ -1,0 +1,24 @@
+{
+  "provider": "codex",
+  "scenario": "status-signed-in",
+  "cliVersion": "codex-cli 0.180.0",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "codex",
+    "args": ["login", "status"],
+    "stdinChars": null,
+    "envRemove": ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"],
+    "env": {
+      "CODEX_HOME": "C:/sb-ws-b/fx-work/profiles/codex"
+    },
+    "files": []
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 918,
+  "stdout": "",
+  "stderr": "Logged in using ChatGPT\n"
+}

@@ -54,6 +54,10 @@ export function messageFor(error: AiError, providerName: string): string {
       return `You've reached your ${providerName} limit for now. Try again later.`;
     case "unsupported_input":
       return `${providerName} can't read one of the attached files.`;
+    case "timed_out":
+      return `${providerName} took too long, so it was stopped. Please try again.`;
+    case "cancelled":
+      return "This was stopped before it finished.";
     case "failed":
       return "Something went wrong while making this. Please try again.";
   }

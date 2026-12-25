@@ -48,8 +48,8 @@ export function readArtTranscript(stdout: string): ArtRun {
  * picture's location is in the tool events.
  */
 export function teeStdout(spawn: Spawn, sink: (chunk: string) => void): Spawn {
-  return async function* (invocation, workDir) {
-    for await (const event of spawn(invocation, workDir)) {
+  return async function* (invocation, workDir, signal) {
+    for await (const event of spawn(invocation, workDir, signal)) {
       if (event.type === "stdout") sink(event.chunk);
       yield event;
     }

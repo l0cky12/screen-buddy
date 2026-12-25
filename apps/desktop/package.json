@@ -18,6 +18,7 @@
     "@screen-buddy/workspace": "0.1.0",
     "@tauri-apps/api": "2.13.0",
     "lucide-react": "1.96.0",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

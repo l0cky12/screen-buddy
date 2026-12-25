@@ -1,16 +1,12 @@
-//! First-run wizard host: finds the AI CLIs, installs missing ones, opens each CLI's own
-//! sign-in in a visible console and runs requests for the wizard.
+//! First-run wizard host: finds the AI CLIs, installs missing ones and opens each CLI's own
+//! sign-in in a visible console. Requests themselves run through `crate::ai`.
 //!
 //! The app never sees a credential. Each CLI keeps its sign-in in an app-owned profile folder
 //! (`<local app data>/profiles/<provider>`, see `AiProvider.profile` in `@screen-buddy/ai`), and
 //! the webview only ever receives process output.
-//!
-//! The webview describes *what* to run (`Invocation`, built by the TypeScript adapters). This
-//! module decides *whether* it may: only the three known CLIs, only inside app-owned folders.
 
 use std::collections::HashMap;
-use std::path::{Component, Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use serde::Serialize;
@@ -41,7 +37,7 @@ fn setup_error(message: impl Into<String>) -> AppError {
     AppError::Setup(message.into())
 }
 
-fn known_provider(id: &str) -> Result<&'static str, AppError> {
+pub(crate) fn known_provider(id: &str) -> Result<&'static str, AppError> {
     PROVIDERS
         .iter()
         .find(|known| **known == id)
@@ -49,20 +45,12 @@ fn known_provider(id: &str) -> Result<&'static str, AppError> {
         .ok_or_else(|| setup_error(format!("unknown AI provider {id:?}")))
 }
 
-fn local_dir(app: &AppHandle) -> Result<PathBuf, AppError> {
+pub(crate) fn local_dir(app: &AppHandle) -> Result<PathBuf, AppError> {
     // Local, not roaming: the profile folders hold each CLI's sign-in.
     Ok(app.path().app_local_data_dir()?)
 }
 
-/// True when `candidate` is `root` or below it and never steps out with `..`.
-fn inside(root: &Path, candidate: &Path) -> bool {
-    candidate.starts_with(root)
-        && !candidate
-            .components()
-            .any(|part| matches!(part, Component::ParentDir))
-}
-
-fn now_ms() -> u128 {
+pub(crate) fn now_ms() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_millis())
@@ -236,7 +224,7 @@ pub fn detect(program: &str, args: &[String]) -> Detection {
         |event| match event {
             ProcessEvent::Stdout { chunk } => stdout.push_str(&chunk),
             ProcessEvent::Stderr { chunk } => stderr.push_str(&chunk),
-            ProcessEvent::Exit { code: exit } => code = exit,
+            ProcessEvent::Exit { code: exit, .. } => code = exit,
             ProcessEvent::SpawnFailed { detail } => failed = Some(detail),
         },
     );
@@ -290,73 +278,6 @@ pub async fn detect_clis(checks: Vec<VersionCheck>) -> Result<Vec<ProviderDetect
                 })
                 .collect()
         })
-    })
-    .await
-    .map_err(|e| setup_error(e.to_string()))
-}
-
-// ---------------------------------------------------------------- folders and requests
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Dirs {
-    profile_dir: String,
-    work_dir: String,
-}
-
-static WORK_COUNTER: AtomicU64 = AtomicU64::new(0);
-
-/// The provider's profile folder (created) and a fresh working folder (not yet created).
-#[tauri::command]
-pub fn prepare_dirs(app: AppHandle, provider: String) -> Result<Dirs, AppError> {
-    let provider = known_provider(&provider)?;
-    let root = local_dir(&app)?;
-    let profile = root.join("profiles").join(provider);
-    std::fs::create_dir_all(&profile)
-        .map_err(|e| setup_error(format!("could not create the profile folder: {e}")))?;
-    let work = root.join("work").join(format!(
-        "{}-{}",
-        now_ms(),
-        WORK_COUNTER.fetch_add(1, Ordering::Relaxed)
-    ));
-    Ok(Dirs {
-        profile_dir: profile.to_string_lossy().into_owned(),
-        work_dir: work.to_string_lossy().into_owned(),
-    })
-}
-
-fn check_invocation(
-    app: &AppHandle,
-    invocation: &Invocation,
-    work_dir: &str,
-) -> Result<PathBuf, AppError> {
-    known_provider(&invocation.program)?;
-    let work = PathBuf::from(work_dir);
-    if !inside(&local_dir(app)?.join("work"), &work) {
-        return Err(setup_error(
-            "the working folder must be inside the app's work folder",
-        ));
-    }
-    Ok(work)
-}
-
-/// Runs a request built by an adapter's `invocation(...)` and streams its output to `on_event`.
-/// The working folder is deleted afterwards: it holds the student's attachments.
-#[tauri::command]
-pub async fn run_cli(
-    app: AppHandle,
-    invocation: Invocation,
-    work_dir: String,
-    timeout_secs: u64,
-    on_event: Channel<ProcessEvent>,
-) -> Result<(), AppError> {
-    let work = check_invocation(&app, &invocation, &work_dir)?;
-    tauri::async_runtime::spawn_blocking(move || {
-        let timeout = Duration::from_secs(timeout_secs.clamp(1, 900));
-        cli::run(&invocation, &work, timeout, |event| {
-            let _ = on_event.send(event);
-        });
-        let _ = std::fs::remove_dir_all(&work);
     })
     .await
     .map_err(|e| setup_error(e.to_string()))
@@ -526,7 +447,10 @@ pub async fn install_cli(
                 chunk: format!("[dry run] would run: {}\n", installer.script),
             });
             std::thread::sleep(Duration::from_millis(1500));
-            let _ = on_event.send(ProcessEvent::Exit { code: Some(0) });
+            let _ = on_event.send(ProcessEvent::Exit {
+                code: Some(0),
+                reason: None,
+            });
             return;
         }
         let invocation = Invocation {
@@ -578,15 +502,6 @@ mod tests {
         assert!(known_provider("cmd").is_err());
         assert!(known_provider("../claude").is_err());
         assert!(known_provider("").is_err());
-    }
-
-    #[test]
-    fn work_folders_must_stay_inside_the_app_work_folder() {
-        let root = Path::new("/data/work");
-        assert!(inside(root, Path::new("/data/work/123-0")));
-        assert!(!inside(root, Path::new("/data/work/../profiles/claude")));
-        assert!(!inside(root, Path::new("/data/work-evil/1")));
-        assert!(!inside(root, Path::new("/elsewhere")));
     }
 
     #[test]
