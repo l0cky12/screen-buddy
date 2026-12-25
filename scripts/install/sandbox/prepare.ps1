@@ -30,9 +30,10 @@ Copy-Item $Installer (Join-Path $in 'ScreenBuddy-setup.exe')
 Copy-Item (Join-Path $PSScriptRoot 'run-in-sandbox.ps1'), (Join-Path $PSScriptRoot 'count-clicks.ps1') $in
 (Get-FileHash (Join-Path $in 'ScreenBuddy-setup.exe') -Algorithm SHA256).Hash | Set-Content (Join-Path $in 'installer.sha256')
 
-$feature = Get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -ErrorAction SilentlyContinue
+# Get-WindowsOptionalFeature needs an administrator; the Sandbox program exists only once it is on.
+$enabled = Test-Path (Join-Path $env:SystemRoot 'System32\WindowsSandbox.exe')
 Write-Host "Staged $Installer ($([math]::Round((Get-Item $Installer).Length / 1MB, 1)) MB) in $in"
-if (-not $feature -or $feature.State -ne 'Enabled') {
+if (-not $enabled) {
   Write-Warning 'Windows Sandbox is not enabled on this machine. Enabling it needs an administrator and a reboot:'
   Write-Warning '  Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All'
   return
