@@ -5,6 +5,7 @@
 //! Each window loads its own page of the bundled frontend; see [`app_windows`]
 //! for the labels and the commands module for the IPC surface.
 
+pub mod ai;
 pub mod app_windows;
 pub mod ask;
 pub mod capture;
@@ -93,8 +94,9 @@ pub fn run() {
             setup::log_step,
             setup::finish_setup,
             setup::detect_clis,
-            setup::prepare_dirs,
-            setup::run_cli,
+            ai::prepare_dirs,
+            ai::run_cli,
+            ai::cancel_cli,
             setup::start_sign_in,
             setup::install_cli,
         ])
