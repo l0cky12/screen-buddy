@@ -1,0 +1,12 @@
+```mermaid
+flowchart TD
+  A["Acetyl-CoA (2C)"] --> B["Citrate (6C)"]
+  I["Oxaloacetate (4C)"] --> B
+  B --> C["Isocitrate (6C)"]
+  C -->|"Releases CO2 and produces NADH"| D["Alpha-ketoglutarate (5C)"]
+  D -->|"Releases CO2 and produces NADH"| E["Succinyl-CoA (4C)"]
+  E -->|"Produces ATP or GTP"| F["Succinate (4C)"]
+  F -->|"Produces FADH2"| G["Fumarate (4C)"]
+  G -->|"Adds water"| H["Malate (4C)"]
+  H -->|"Produces NADH"| I
+```

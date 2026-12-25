@@ -1,0 +1,30 @@
+{
+  "measured_at": "2026-12-24T19:03:07.8455305-06:00",
+  "unit": "MiB unless specified",
+  "voices": [
+    "Microsoft David Desktop",
+    "Microsoft Zira Desktop"
+  ],
+  "node_exe": 95.31,
+  "ffmpeg_with_all_sibling_dlls": 27.08,
+  "h": {
+    "player_bytes": 10735,
+    "harness_only_playwright": 13.5,
+    "export_with_host_webview": 27.09,
+    "export_with_node_playwright": 135.9
+  },
+  "r": {
+    "modules_including_browser_and_compositor": 490.38,
+    "chrome": 302.95,
+    "compositor": 28.44,
+    "excluded_build_cache": 1282.85,
+    "total": 585.7
+  },
+  "k": {
+    "venv_after_render": 304.7,
+    "managed_python": 61.37,
+    "latex_on_path": false,
+    "total_with_node_mixer": 488.46,
+    "total_with_native_host": 393.15
+  }
+}

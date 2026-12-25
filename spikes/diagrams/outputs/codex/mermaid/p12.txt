@@ -1,0 +1,17 @@
+```mermaid
+flowchart TD
+  A["Start"] --> B["Input sorted array and target"]
+  B --> C["Set low = 0, high = length - 1"]
+  C --> D{"Is low <= high?"}
+  D -->|"No"| E["Target missing: return -1"]
+  D -->|"Yes"| F["Set mid = floor((low + high) / 2)"]
+  F --> G{"Target equals array[mid]?"}
+  G -->|"Yes"| H["Target found: return mid"]
+  G -->|"No"| I{"Target < array[mid]?"}
+  I -->|"Target too small"| J["Set high = mid - 1"]
+  I -->|"Target too large"| K["Set low = mid + 1"]
+  J --> D
+  K --> D
+  H --> L["End"]
+  E --> L
+```

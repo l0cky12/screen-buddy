@@ -64,9 +64,12 @@ async function useApp() {
   if (byPolicy) run("reg", ["add", ...policyValue, "/d", debugFlag]);
   const app = spawn(exe, {
     stdio: "inherit",
-    env: byPolicy
-      ? process.env
-      : { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: debugFlag },
+    env: {
+      ...process.env,
+      // The first-run wizard hides the windows this test drives.
+      SCREEN_BUDDY_SKIP_SETUP: "1",
+      ...(byPolicy ? {} : { WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: debugFlag }),
+    },
   });
   const exited = once(app, "exit");
   try {

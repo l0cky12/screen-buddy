@@ -1,0 +1,25 @@
+```mermaid
+flowchart TD
+  A["Exam Preparation"] --> B["Active Recall"]
+  A --> C["Spaced Repetition"]
+  A --> D["Practice Problems"]
+  A --> E["Teaching Others"]
+  A --> F["Planning"]
+
+  B --> B1["Use flashcards"]
+  B --> B2["Test yourself without notes"]
+
+  C --> C1["Review at increasing intervals"]
+  C --> C2["Revisit difficult topics more often"]
+
+  D --> D1["Solve past exam questions"]
+  D --> D2["Analyze mistakes"]
+  D --> D3["Practice under timed conditions"]
+
+  E --> E1["Explain concepts in simple terms"]
+  E --> E2["Identify gaps in understanding"]
+
+  F --> F1["Create a study timetable"]
+  F --> F2["Prioritize weak topics"]
+  F --> F3["Schedule breaks and revision"]
+```

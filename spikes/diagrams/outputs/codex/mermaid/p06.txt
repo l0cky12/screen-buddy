@@ -1,0 +1,18 @@
+```mermaid
+flowchart TD
+  A["Identify initial speed v and angle θ"] --> B["Assume no air resistance"]
+  B --> C["Split velocity into components"]
+  C --> D["Horizontal velocity vx = v cos θ"]
+  C --> E["Vertical velocity vy = v sin θ"]
+  D --> F["Horizontal displacement x = vx t"]
+  E --> G["Gravity g = 9.81 m/s² downward"]
+  G --> H["Vertical displacement y = vy t - gt²/2"]
+  H --> I["Assume equal launch and landing heights"]
+  I --> J["Set y = 0"]
+  J --> K["Factor t times (vy - gt/2) = 0"]
+  K --> L["Discard launch time t = 0"]
+  L --> M["Time of flight T = 2vy/g"]
+  F --> N["Calculate range R = vx T"]
+  M --> N
+  N --> O["Range R = v² sin(2θ)/g"]
+```

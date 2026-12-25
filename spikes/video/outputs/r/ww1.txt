@@ -1,0 +1,645 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Sequence,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+export const DURATION_SEC = 45;
+
+export const NARRATION: { at: number; text: string }[] = [
+  { at: 0.3, text: "What caused World War One? Let's break it down." },
+  {
+    at: 4.6,
+    text: "First, militarism. Europe's great powers raced to build bigger armies and navies.",
+  },
+  {
+    at: 10.2,
+    text: "Second, alliances. Europe split into two rival blocs of partners.",
+  },
+  {
+    at: 15,
+    text: "Third, imperialism. Empires competed for colonies, resources, and markets.",
+  },
+  {
+    at: 19.8,
+    text: "Fourth, nationalism. National pride grew, and Slavic peoples in the Balkans wanted independence from empires.",
+  },
+  {
+    at: 26.6,
+    text: "Then came the spark. In June nineteen fourteen, Archduke Franz Ferdinand was assassinated in Sarajevo.",
+  },
+  {
+    at: 33.4,
+    text: "Austria-Hungary declared war on Serbia, and alliances pulled in Russia, Germany, France, and Britain.",
+  },
+  {
+    at: 40,
+    text: "Four long-term pressures, one spark, and a world at war.",
+  },
+];
+
+const BG = "#0f172a";
+const WHITE = "#f8fafc";
+const AMBER = "#fbbf24";
+const RED = "#f87171";
+const BLUE = "#60a5fa";
+const FONT = "Arial, Helvetica, sans-serif";
+
+const clamp = {
+  extrapolateLeft: "clamp" as const,
+  extrapolateRight: "clamp" as const,
+};
+
+// Local time in seconds within the current Sequence
+const useT = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return frame / fps;
+};
+
+const ramp = (t: number, from: number, dur: number) =>
+  interpolate(t, [from, from + dur], [0, 1], clamp);
+
+const Label: React.FC<{
+  x: number;
+  y: number;
+  size?: number;
+  color?: string;
+  anchor?: "start" | "middle" | "end";
+  opacity?: number;
+  children: React.ReactNode;
+}> = ({
+  x,
+  y,
+  size = 32,
+  color = WHITE,
+  anchor = "middle",
+  opacity = 1,
+  children,
+}) => (
+  <text
+    x={x}
+    y={y + size * 0.35}
+    fontSize={size}
+    fontFamily={FONT}
+    fontWeight={700}
+    fill={color}
+    textAnchor={anchor}
+    opacity={opacity}
+  >
+    {children}
+  </text>
+);
+
+const Pop: React.FC<{
+  x: number;
+  y: number;
+  delay: number;
+  children: React.ReactNode;
+}> = ({ x, y, delay, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({
+    frame: frame - delay * fps,
+    fps,
+    config: { damping: 15, stiffness: 140 },
+  });
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={Math.min(1, s)}>
+      {children}
+    </g>
+  );
+};
+
+const Box: React.FC<{
+  x: number;
+  y: number;
+  w?: number;
+  color: string;
+  delay: number;
+  text: string;
+}> = ({ x, y, w = 200, color, delay, text }) => (
+  <Pop x={x} y={y} delay={delay}>
+    <rect
+      x={-w / 2}
+      y={-36}
+      width={w}
+      height={72}
+      rx={14}
+      fill={BG}
+      stroke={color}
+      strokeWidth={5}
+    />
+    <Label x={0} y={0} size={30}>
+      {text}
+    </Label>
+  </Pop>
+);
+
+const Arrow: React.FC<{
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  color: string;
+  p: number;
+}> = ({ x1, y1, x2, y2, color, p }) => {
+  if (p <= 0) return null;
+  const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const len = Math.hypot(x2 - x1, y2 - y1) * p;
+  return (
+    <g transform={`translate(${x1} ${y1}) rotate(${angle})`}>
+      <line
+        x1={0}
+        y1={0}
+        x2={Math.max(0, len - 16)}
+        y2={0}
+        stroke={color}
+        strokeWidth={7}
+      />
+      <polygon
+        points={`${len},0 ${len - 22},-14 ${len - 22},14`}
+        fill={color}
+      />
+    </g>
+  );
+};
+
+const Scene: React.FC<{ dur: number; children: React.ReactNode }> = ({
+  dur,
+  children,
+}) => {
+  const t = useT();
+  const opacity = Math.min(ramp(t, 0, 0.25), 1 - ramp(t, dur - 0.25, 0.25));
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      <svg width={1280} height={720} viewBox="0 0 1280 720">
+        {children}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+const Tracker: React.FC<{ active: number }> = ({ active }) => (
+  <g>
+    {["M", "A", "I", "N"].map((letter, i) => {
+      const on = i === active;
+      const done = i <= active;
+      return (
+        <g key={letter} transform={`translate(${532 + i * 72} 640)`}>
+          <rect
+            x={-28}
+            y={-28}
+            width={56}
+            height={56}
+            rx={10}
+            fill={on ? AMBER : BG}
+            stroke={done ? AMBER : WHITE}
+            strokeWidth={3}
+            opacity={done ? 1 : 0.35}
+          />
+          {done ? (
+            <Label x={0} y={0} size={34} color={on ? BG : AMBER}>
+              {letter}
+            </Label>
+          ) : null}
+        </g>
+      );
+    })}
+  </g>
+);
+
+const Heading: React.FC<{ text: string }> = ({ text }) => (
+  <Label x={80} y={95} size={58} color={AMBER} anchor="start">
+    {text}
+  </Label>
+);
+
+const TitleScene: React.FC = () => {
+  const t = useT();
+  const w = 640 * ramp(t, 0.5, 0.8);
+  return (
+    <g>
+      <Label x={640} y={290} size={84}>
+        The Causes of
+      </Label>
+      <Label x={640} y={395} size={100} color={AMBER}>
+        World War I
+      </Label>
+      <rect x={640 - w / 2} y={475} width={w} height={8} fill={RED} />
+    </g>
+  );
+};
+
+const Ship: React.FC<{ color: string }> = ({ color }) => (
+  <g fill={color}>
+    <polygon points="-52,8 52,8 36,34 -38,34" />
+    <rect x={-24} y={-12} width={44} height={17} />
+    <rect x={-10} y={-34} width={12} height={20} />
+    <rect x={20} y={-6} width={26} height={6} />
+  </g>
+);
+
+const Soldier: React.FC = () => (
+  <g fill={AMBER}>
+    <circle cx={0} cy={-26} r={12} />
+    <rect x={-15} y={-10} width={30} height={46} rx={8} />
+  </g>
+);
+
+const Militarism: React.FC = () => (
+  <g>
+    <Heading text="1. Militarism" />
+    <Label x={80} y={220} size={34} color={BLUE} anchor="start">
+      British navy
+    </Label>
+    <Label x={80} y={360} size={34} color={RED} anchor="start">
+      German navy
+    </Label>
+    <Label x={80} y={500} size={34} color={AMBER} anchor="start">
+      Armies
+    </Label>
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <Pop key={i} x={430 + i * 140} y={220} delay={0.9 + i * 0.55}>
+        <Ship color={BLUE} />
+      </Pop>
+    ))}
+    {[0, 1, 2, 3].map((i) => (
+      <Pop key={i} x={430 + i * 140} y={360} delay={1.2 + i * 0.7}>
+        <Ship color={RED} />
+      </Pop>
+    ))}
+    {Array.from({ length: 11 }, (_, i) => (
+      <Pop key={i} x={400 + i * 74} y={500} delay={1.1 + i * 0.28}>
+        <Soldier />
+      </Pop>
+    ))}
+    <Tracker active={0} />
+  </g>
+);
+
+const Alliances: React.FC = () => {
+  const t = useT();
+  const links = ramp(t, 2.2, 0.6);
+  return (
+    <g>
+      <Heading text="2. Alliances" />
+      <polygon
+        points="320,270 190,460 450,460"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth={6}
+        opacity={links}
+      />
+      <polygon
+        points="960,270 830,460 1100,460"
+        fill="none"
+        stroke={RED}
+        strokeWidth={6}
+        opacity={links}
+      />
+      <Label x={320} y={195} size={36} color={BLUE} opacity={ramp(t, 0.8, 0.4)}>
+        Triple Entente
+      </Label>
+      <Label x={960} y={195} size={36} color={RED} opacity={ramp(t, 0.8, 0.4)}>
+        Triple Alliance
+      </Label>
+      <Box x={320} y={270} color={BLUE} delay={1} text="Britain" />
+      <Box x={190} y={460} color={BLUE} delay={1.2} text="France" />
+      <Box x={450} y={460} color={BLUE} delay={1.4} text="Russia" />
+      <Box x={960} y={270} color={RED} delay={1} text="Germany" />
+      <Box
+        x={830}
+        y={460}
+        w={260}
+        color={RED}
+        delay={1.2}
+        text="Austria-Hungary"
+      />
+      <Box x={1100} y={460} color={RED} delay={1.4} text="Italy" />
+      <Pop x={640} y={330} delay={2.4}>
+        <Label x={0} y={0} size={60} color={AMBER}>
+          vs
+        </Label>
+      </Pop>
+      <Tracker active={1} />
+    </g>
+  );
+};
+
+const Imperialism: React.FC = () => {
+  const t = useT();
+  const p = ramp(t, 1.5, 0.8);
+  return (
+    <g>
+      <Heading text="3. Imperialism" />
+      <Pop x={640} y={335} delay={0.6}>
+        <g fill="none" stroke={AMBER} strokeWidth={5}>
+          <circle r={125} />
+          <ellipse rx={55} ry={125} />
+          <line x1={-125} y1={0} x2={125} y2={0} />
+          <line x1={-108} y1={-62} x2={108} y2={-62} />
+          <line x1={-108} y1={62} x2={108} y2={62} />
+        </g>
+      </Pop>
+      <Box x={200} y={240} color={BLUE} delay={0.9} text="Britain" />
+      <Box x={200} y={430} color={BLUE} delay={1.05} text="France" />
+      <Box x={1080} y={240} color={RED} delay={1.2} text="Germany" />
+      <Box x={1080} y={430} color={RED} delay={1.35} text="Italy" />
+      <Arrow x1={315} y1={250} x2={505} y2={300} color={BLUE} p={p} />
+      <Arrow x1={315} y1={420} x2={505} y2={370} color={BLUE} p={p} />
+      <Arrow x1={965} y1={250} x2={775} y2={300} color={RED} p={p} />
+      <Arrow x1={965} y1={420} x2={775} y2={370} color={RED} p={p} />
+      <Label x={640} y={500} size={38} color={AMBER} opacity={ramp(t, 1.8, 0.3)}>
+        Colonies
+      </Label>
+      <Label x={640} y={555} size={32} opacity={ramp(t, 2.4, 0.3)}>
+        resources and markets
+      </Label>
+      <Tracker active={2} />
+    </g>
+  );
+};
+
+const Nationalism: React.FC = () => {
+  const t = useT();
+  return (
+    <g>
+      <Heading text="4. Nationalism" />
+      <Pop x={330} y={370} delay={0.6}>
+        <rect
+          x={-210}
+          y={-180}
+          width={420}
+          height={360}
+          rx={24}
+          fill="none"
+          stroke={RED}
+          strokeWidth={6}
+        />
+        <Label x={0} y={-135} size={38} color={RED}>
+          Empire
+        </Label>
+      </Pop>
+      <Label x={330} y={510} size={32} color={BLUE} opacity={ramp(t, 2.4, 0.4)}>
+        Slavic peoples
+      </Label>
+      <Label x={950} y={190} size={38} color={AMBER} opacity={ramp(t, 1, 0.4)}>
+        Own nation
+      </Label>
+      <Pop x={950} y={385} delay={1}>
+        <circle
+          r={155}
+          fill="none"
+          stroke={AMBER}
+          strokeWidth={6}
+          strokeDasharray="18 12"
+        />
+        <line x1={-35} y1={-115} x2={-35} y2={-5} stroke={WHITE} strokeWidth={7} />
+        <polygon
+          points={`-32,-115 55,${-90 + 5 * Math.sin(t * 5)} -32,-62`}
+          fill={AMBER}
+        />
+      </Pop>
+      <Label x={667} y={240} size={32} opacity={ramp(t, 3.6, 0.4)}>
+        Independence
+      </Label>
+      <Arrow
+        x1={560}
+        y1={290}
+        x2={775}
+        y2={290}
+        color={WHITE}
+        p={ramp(t, 3.6, 0.6)}
+      />
+      {Array.from({ length: 8 }, (_, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const p = interpolate(
+          t,
+          [3.7 + (3 - col) * 0.2 + row * 0.1, 5 + (3 - col) * 0.2 + row * 0.1],
+          [0, 1],
+          clamp
+        );
+        const e = p * p * (3 - 2 * p);
+        const x = 210 + col * 80 + e * (875 + col * 50 - (210 + col * 80));
+        const y = 350 + row * 75 + e * (415 + row * 50 - (350 + row * 75));
+        return (
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r={18}
+            fill={BLUE}
+            opacity={ramp(t, 2 + i * 0.05, 0.3)}
+          />
+        );
+      })}
+      <Tracker active={3} />
+    </g>
+  );
+};
+
+const Spark: React.FC = () => {
+  const t = useT();
+  const x = interpolate(t, [0.5, 5.8], [100, 865], clamp);
+  const flick = 1 + 0.2 * Math.sin(t * 25);
+  return (
+    <g>
+      <Heading text="The Spark" />
+      <Label
+        x={80}
+        y={220}
+        size={44}
+        anchor="start"
+        opacity={ramp(t, 1.5, 0.4)}
+      >
+        June 1914
+      </Label>
+      <Label
+        x={80}
+        y={300}
+        size={44}
+        color={RED}
+        anchor="start"
+        opacity={ramp(t, 2.9, 0.4)}
+      >
+        Archduke Franz Ferdinand
+      </Label>
+      <Label
+        x={80}
+        y={375}
+        size={40}
+        anchor="start"
+        opacity={ramp(t, 4.5, 0.4)}
+      >
+        assassinated in Sarajevo
+      </Label>
+      <line x1={x} y1={530} x2={890} y2={530} stroke={WHITE} strokeWidth={8} />
+      <path
+        d="M 900 290 Q 860 440 900 590 L 1140 590 Q 1180 440 1140 290 Z"
+        fill={BG}
+        stroke={RED}
+        strokeWidth={7}
+      />
+      <line x1={888} y1={350} x2={1152} y2={350} stroke={RED} strokeWidth={6} />
+      <line x1={888} y1={530} x2={1152} y2={530} stroke={RED} strokeWidth={6} />
+      <Label x={1020} y={440} size={48}>
+        Europe
+      </Label>
+      <g transform={`translate(${x} 530) rotate(${t * 120}) scale(${flick})`}>
+        {[0, 45, 90, 135].map((a) => (
+          <line
+            key={a}
+            x1={-28}
+            y1={0}
+            x2={28}
+            y2={0}
+            stroke={AMBER}
+            strokeWidth={6}
+            transform={`rotate(${a})`}
+          />
+        ))}
+        <circle r={12} fill={AMBER} />
+      </g>
+    </g>
+  );
+};
+
+const Chain: React.FC = () => {
+  const t = useT();
+  const row = [
+    { name: "Russia", color: BLUE, at: 3.5 },
+    { name: "Germany", color: RED, at: 4.0 },
+    { name: "France", color: BLUE, at: 4.5 },
+    { name: "Britain", color: BLUE, at: 5.0 },
+  ];
+  return (
+    <g>
+      <Heading text="Chain Reaction" />
+      <Box
+        x={350}
+        y={255}
+        w={280}
+        color={RED}
+        delay={0.1}
+        text="Austria-Hungary"
+      />
+      <Box x={930} y={255} color={BLUE} delay={1.4} text="Serbia" />
+      <Label x={660} y={215} size={32} color={RED} opacity={ramp(t, 0.8, 0.3)}>
+        declares war
+      </Label>
+      <Arrow
+        x1={505}
+        y1={260}
+        x2={815}
+        y2={260}
+        color={RED}
+        p={ramp(t, 0.8, 0.7)}
+      />
+      <Label
+        x={640}
+        y={390}
+        size={38}
+        color={AMBER}
+        opacity={ramp(t, 2.4, 0.4)}
+      >
+        Alliances pull in more powers
+      </Label>
+      {row.map((c, i) => (
+        <g key={c.name}>
+          {i > 0 ? (
+            <Arrow
+              x1={200 + (i - 1) * 293 + 108}
+              y1={520}
+              x2={200 + i * 293 - 108}
+              y2={520}
+              color={AMBER}
+              p={ramp(t, c.at - 0.2, 0.3)}
+            />
+          ) : null}
+          <Box
+            x={200 + i * 293}
+            y={520}
+            color={c.color}
+            delay={c.at}
+            text={c.name}
+          />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+const Recap: React.FC = () => {
+  const t = useT();
+  const causes = ["Militarism", "Alliances", "Imperialism", "Nationalism"];
+  return (
+    <g>
+      {causes.map((c, i) => (
+        <Box
+          key={c}
+          x={200 + i * 293}
+          y={190}
+          w={240}
+          color={BLUE}
+          delay={0.1 + i * 0.2}
+          text={c}
+        />
+      ))}
+      <Label x={640} y={325} size={48} color={AMBER} opacity={ramp(t, 1.6, 0.3)}>
+        + one spark
+      </Label>
+      <Arrow
+        x1={640}
+        y1={375}
+        x2={640}
+        y2={450}
+        color={AMBER}
+        p={ramp(t, 2.2, 0.4)}
+      />
+      <Pop x={640} y={535} delay={2.5}>
+        <Label x={0} y={0} size={92} color={RED}>
+          World War I
+        </Label>
+      </Pop>
+    </g>
+  );
+};
+
+const SCENES: React.FC[] = [
+  TitleScene,
+  Militarism,
+  Alliances,
+  Imperialism,
+  Nationalism,
+  Spark,
+  Chain,
+  Recap,
+];
+
+export const Video: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ backgroundColor: BG }}>
+      {SCENES.map((Content, i) => {
+        const start = i === 0 ? 0 : NARRATION[i].at;
+        const end =
+          i === SCENES.length - 1 ? DURATION_SEC : NARRATION[i + 1].at;
+        const from = Math.round(start * fps);
+        const frames = Math.round(end * fps) - from;
+        return (
+          <Sequence key={i} from={from} durationInFrames={frames}>
+            <Scene dur={frames / fps}>
+              <Content />
+            </Scene>
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

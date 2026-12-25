@@ -1,0 +1,27 @@
+```json
+[
+  {"type":"text","x":440,"y":20,"text":"Stages of Mitosis","fontSize":36},
+  {"type":"text","x":195,"y":90,"text":"Stage","fontSize":24},
+  {"type":"text","x":730,"y":90,"text":"What happens","fontSize":24},
+  {"type":"rectangle","id":"prophase","x":80,"y":140,"width":300,"height":90,"label":{"text":"1. Prophase"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"prophase_info","x":480,"y":140,"width":800,"height":90,"label":{"text":"Chromosomes condense and the spindle begins forming."},"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"metaphase","x":80,"y":310,"width":300,"height":90,"label":{"text":"2. Metaphase"},"strokeColor":"#6741d9","backgroundColor":"#d0bfff","fillStyle":"solid"},
+  {"type":"rectangle","id":"metaphase_info","x":480,"y":310,"width":800,"height":90,"label":{"text":"Chromosomes align at the cell's equator."},"strokeColor":"#6741d9","backgroundColor":"#f3f0ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"anaphase","x":80,"y":480,"width":300,"height":90,"label":{"text":"3. Anaphase"},"strokeColor":"#e8590c","backgroundColor":"#ffc078","fillStyle":"solid"},
+  {"type":"rectangle","id":"anaphase_info","x":480,"y":480,"width":800,"height":90,"label":{"text":"Sister chromatids separate and move toward opposite poles."},"strokeColor":"#e8590c","backgroundColor":"#fff4e6","fillStyle":"solid"},
+  {"type":"rectangle","id":"telophase","x":80,"y":650,"width":300,"height":90,"label":{"text":"4. Telophase"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"telophase_info","x":480,"y":650,"width":800,"height":90,"label":{"text":"Nuclear envelopes reform and chromosomes decondense."},"strokeColor":"#2b8a3e","backgroundColor":"#ebfbee","fillStyle":"solid"},
+  {"type":"rectangle","id":"cytokinesis","x":80,"y":820,"width":300,"height":90,"label":{"text":"5. Cytokinesis"},"strokeColor":"#c2255c","backgroundColor":"#fcc2d7","fillStyle":"solid"},
+  {"type":"rectangle","id":"cytokinesis_info","x":480,"y":820,"width":800,"height":90,"label":{"text":"The cytoplasm divides, producing two daughter cells."},"strokeColor":"#c2255c","backgroundColor":"#fff0f6","fillStyle":"solid"},
+  {"type":"arrow","x":230,"y":230,"start":{"id":"prophase"},"end":{"id":"metaphase"}},
+  {"type":"arrow","x":230,"y":400,"start":{"id":"metaphase"},"end":{"id":"anaphase"}},
+  {"type":"arrow","x":230,"y":570,"start":{"id":"anaphase"},"end":{"id":"telophase"}},
+  {"type":"arrow","x":230,"y":740,"start":{"id":"telophase"},"end":{"id":"cytokinesis"}},
+  {"type":"arrow","x":380,"y":185,"start":{"id":"prophase"},"end":{"id":"prophase_info"}},
+  {"type":"arrow","x":380,"y":355,"start":{"id":"metaphase"},"end":{"id":"metaphase_info"}},
+  {"type":"arrow","x":380,"y":525,"start":{"id":"anaphase"},"end":{"id":"anaphase_info"}},
+  {"type":"arrow","x":380,"y":695,"start":{"id":"telophase"},"end":{"id":"telophase_info"}},
+  {"type":"arrow","x":380,"y":865,"start":{"id":"cytokinesis"},"end":{"id":"cytokinesis_info"}},
+  {"type":"text","x":170,"y":950,"text":"Cytokinesis is separate from mitosis and often begins during late mitosis.","fontSize":20}
+]
+```

@@ -1,0 +1,52 @@
+```json
+[
+  {"type":"text","x":420,"y":10,"text":"Three Branches of the US Government","fontSize":30},
+
+  {"type":"rectangle","id":"con","x":580,"y":65,"width":240,"height":60,"label":{"text":"US Constitution"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"leg","x":60,"y":185,"width":360,"height":75,"label":{"text":"Legislative: Congress\nMakes laws"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"exe","x":520,"y":185,"width":360,"height":75,"label":{"text":"Executive\nCarries out laws"},"strokeColor":"#c92a2a","backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"rectangle","id":"jud","x":980,"y":185,"width":360,"height":75,"label":{"text":"Judicial\nInterprets laws"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"house","x":30,"y":320,"width":180,"height":75,"label":{"text":"House\n435 members"},"strokeColor":"#1971c2"},
+  {"type":"rectangle","id":"senate","x":270,"y":320,"width":180,"height":75,"label":{"text":"Senate\n100 members"},"strokeColor":"#1971c2"},
+  {"type":"rectangle","id":"pres","x":490,"y":320,"width":180,"height":75,"label":{"text":"President and\nVice President"},"strokeColor":"#c92a2a"},
+  {"type":"rectangle","id":"cab","x":730,"y":320,"width":180,"height":75,"label":{"text":"Cabinet and\nagencies"},"strokeColor":"#c92a2a"},
+  {"type":"rectangle","id":"sup","x":950,"y":320,"width":180,"height":75,"label":{"text":"Supreme Court\n9 justices"},"strokeColor":"#2b8a3e"},
+  {"type":"rectangle","id":"low","x":1190,"y":320,"width":180,"height":75,"label":{"text":"Lower federal\ncourts"},"strokeColor":"#2b8a3e"},
+
+  {"type":"arrow","x":580,"y":110,"start":{"id":"con"},"end":{"id":"leg"}},
+  {"type":"arrow","x":700,"y":125,"start":{"id":"con"},"end":{"id":"exe"}},
+  {"type":"arrow","x":820,"y":110,"start":{"id":"con"},"end":{"id":"jud"}},
+  {"type":"arrow","x":200,"y":260,"start":{"id":"leg"},"end":{"id":"house"}},
+  {"type":"arrow","x":280,"y":260,"start":{"id":"leg"},"end":{"id":"senate"}},
+  {"type":"arrow","x":660,"y":260,"start":{"id":"exe"},"end":{"id":"pres"}},
+  {"type":"arrow","x":740,"y":260,"start":{"id":"exe"},"end":{"id":"cab"}},
+  {"type":"arrow","x":1120,"y":260,"start":{"id":"jud"},"end":{"id":"sup"}},
+  {"type":"arrow","x":1200,"y":260,"start":{"id":"jud"},"end":{"id":"low"}},
+
+  {"type":"line","x":30,"y":425,"points":[[0,0],[1340,0]],"strokeColor":"#868e96"},
+  {"type":"text","x":40,"y":440,"text":"Checks and Balances (each arrow points to the branch being checked)","fontSize":22},
+
+  {"type":"rectangle","id":"l1","x":40,"y":490,"width":180,"height":110,"label":{"text":"Legislative"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"e1","x":1180,"y":490,"width":180,"height":110,"label":{"text":"Executive"},"strokeColor":"#c92a2a","backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"text","x":250,"y":496,"text":"Overrides vetoes (2/3 vote), impeaches and removes, controls funding, Senate confirms appointees","fontSize":16},
+  {"type":"arrow","x":230,"y":525,"points":[[0,0],[940,0]],"strokeColor":"#1971c2"},
+  {"type":"text","x":250,"y":551,"text":"President can veto bills and call special sessions; Vice President breaks Senate ties","fontSize":16},
+  {"type":"arrow","x":1170,"y":580,"points":[[0,0],[-940,0]],"strokeColor":"#c92a2a"},
+
+  {"type":"rectangle","id":"e2","x":40,"y":650,"width":180,"height":110,"label":{"text":"Executive"},"strokeColor":"#c92a2a","backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"rectangle","id":"j2","x":1180,"y":650,"width":180,"height":110,"label":{"text":"Judicial"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"text","x":250,"y":656,"text":"President nominates federal judges and can grant pardons for federal crimes","fontSize":16},
+  {"type":"arrow","x":230,"y":685,"points":[[0,0],[940,0]],"strokeColor":"#c92a2a"},
+  {"type":"text","x":250,"y":711,"text":"Can declare executive actions unconstitutional (judicial review)","fontSize":16},
+  {"type":"arrow","x":1170,"y":740,"points":[[0,0],[-940,0]],"strokeColor":"#2b8a3e"},
+
+  {"type":"rectangle","id":"l3","x":40,"y":810,"width":180,"height":110,"label":{"text":"Legislative"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"j3","x":1180,"y":810,"width":180,"height":110,"label":{"text":"Judicial"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"text","x":250,"y":816,"text":"Senate confirms judges; Congress can impeach judges, create lower courts, propose amendments","fontSize":16},
+  {"type":"arrow","x":230,"y":845,"points":[[0,0],[940,0]],"strokeColor":"#1971c2"},
+  {"type":"text","x":250,"y":871,"text":"Can declare laws unconstitutional (judicial review)","fontSize":16},
+  {"type":"arrow","x":1170,"y":900,"points":[[0,0],[-940,0]],"strokeColor":"#2b8a3e"}
+]
+```

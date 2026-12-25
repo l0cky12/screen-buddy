@@ -1,0 +1,33 @@
+```json
+[
+  {"type":"text","x":300,"y":20,"text":"Proof by Induction: 1 + 2 + ... + n = n(n+1)/2","fontSize":30},
+  {"type":"text","x":130,"y":85,"text":"General steps","fontSize":24},
+  {"type":"text","x":720,"y":85,"text":"Applied to the sum formula","fontSize":24},
+
+  {"type":"rectangle","id":"g1","x":60,"y":130,"width":320,"height":80,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"1. State the claim P(n)"}},
+  {"type":"rectangle","id":"g2","x":60,"y":280,"width":320,"height":80,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"2. Base case: show P(1)"}},
+  {"type":"rectangle","id":"g3","x":60,"y":430,"width":320,"height":80,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"3. Hypothesis: assume P(k)"}},
+  {"type":"rectangle","id":"g4","x":60,"y":630,"width":320,"height":80,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"4. Step: show P(k+1)"}},
+  {"type":"rectangle","id":"g5","x":60,"y":880,"width":320,"height":80,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"5. Conclude for all n >= 1"}},
+
+  {"type":"rectangle","id":"a1","x":520,"y":130,"width":780,"height":80,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"P(n): 1 + 2 + ... + n = n(n+1)/2"}},
+  {"type":"rectangle","id":"a2","x":520,"y":280,"width":780,"height":80,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Left side = 1, right side = 1(1+1)/2 = 1, so P(1) is true"}},
+  {"type":"rectangle","id":"a3","x":520,"y":430,"width":780,"height":80,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"For some k >= 1, assume 1 + 2 + ... + k = k(k+1)/2"}},
+  {"type":"rectangle","id":"a4","x":520,"y":580,"width":780,"height":180,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"1 + 2 + ... + k + (k+1)\n= k(k+1)/2 + (k+1)   [by hypothesis]\n= [k(k+1) + 2(k+1)]/2\n= (k+1)(k+2)/2\nThis is the formula with n = k+1, so P(k+1) is true"}},
+  {"type":"rectangle","id":"a5","x":520,"y":880,"width":780,"height":80,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"By induction, 1 + 2 + ... + n = n(n+1)/2 for all n >= 1"}},
+
+  {"type":"arrow","x":220,"y":210,"start":{"id":"g1"},"end":{"id":"g2"}},
+  {"type":"arrow","x":220,"y":360,"start":{"id":"g2"},"end":{"id":"g3"}},
+  {"type":"arrow","x":220,"y":510,"start":{"id":"g3"},"end":{"id":"g4"}},
+  {"type":"arrow","x":220,"y":710,"start":{"id":"g4"},"end":{"id":"g5"}},
+
+  {"type":"arrow","x":380,"y":170,"start":{"id":"g1"},"end":{"id":"a1"}},
+  {"type":"arrow","x":380,"y":320,"start":{"id":"g2"},"end":{"id":"a2"}},
+  {"type":"arrow","x":380,"y":470,"start":{"id":"g3"},"end":{"id":"a3"}},
+  {"type":"arrow","x":380,"y":670,"start":{"id":"g4"},"end":{"id":"a4"}},
+  {"type":"arrow","x":380,"y":920,"start":{"id":"g5"},"end":{"id":"a5"}},
+
+  {"type":"arrow","x":910,"y":510,"start":{"id":"a3"},"end":{"id":"a4"}},
+  {"type":"arrow","x":910,"y":760,"start":{"id":"a4"},"end":{"id":"a5"}}
+]
+```

@@ -1,0 +1,390 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  Easing,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+export const DURATION_SEC = 42;
+
+export const NARRATION: { at: number; text: string }[] = [
+  { at: 0.5, text: "Mitosis is how one cell nucleus divides into two identical ones." },
+  { at: 5.5, text: "First, the cell copies its DNA, so each chromosome has two matching halves." },
+  { at: 11.5, text: "In prophase, chromosomes condense, and the nuclear envelope starts to break down." },
+  { at: 17, text: "In metaphase, spindle fibers line the chromosomes up along the middle." },
+  { at: 22.3, text: "In anaphase, the sister chromatids separate and move to opposite ends." },
+  { at: 27.6, text: "In telophase, a new nucleus forms around each set." },
+  { at: 32, text: "Then cytokinesis splits the cytoplasm, making two identical cells." },
+  { at: 36.6, text: "Remember the order: prophase, metaphase, anaphase, telophase." },
+];
+
+const BG = "#0D1526";
+const WHITE = "#F4F6FB";
+const BLUE = "#5CC8FF";
+const ORANGE = "#FFB454";
+const GREEN = "#7EE0A8";
+const FONT = "Arial, Helvetica, sans-serif";
+
+const ease = (t: number, from: number, to: number): number =>
+  interpolate(t, [from, to], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.cubic),
+  });
+
+const mix = (a: number, b: number, p: number): number => a + (b - a) * p;
+
+const fadeWindow = (t: number, from: number, to: number): number =>
+  ease(t, from, from + 0.35) * (1 - ease(t, to - 0.3, to));
+
+type Chromosome = {
+  x: number;
+  y: number;
+  rot: number;
+  plateY: number;
+  h: number;
+  color: string;
+};
+
+const CHROMOSOMES: Chromosome[] = [
+  { x: -55, y: -45, rot: 35, plateY: -105, h: 28, color: BLUE },
+  { x: 45, y: -55, rot: -50, plateY: -35, h: 20, color: ORANGE },
+  { x: -45, y: 50, rot: -30, plateY: 35, h: 28, color: ORANGE },
+  { x: 55, y: 45, rot: 60, plateY: 105, h: 20, color: BLUE },
+];
+
+const SIDES = [-1, 1];
+
+// Shared motion values, so labels can follow the parts they point to.
+const motion = (t: number) => {
+  const align = ease(t, 17.2, 19.2);
+  const apart = ease(t, 22.8, 25.5);
+  const telo = ease(t, 27.6, 29.5);
+  const cyto = ease(t, 32.2, 34.8);
+  const offset = 4 + 146 * apart + 15 * telo + 25 * cyto;
+  return { align, apart, telo, cyto, offset };
+};
+
+// The whole cell, centered on (0, 0), at narration time t.
+const Cell: React.FC<{ t: number }> = ({ t }) => {
+  const { align, apart, telo, cyto, offset } = motion(t);
+  const copied = ease(t, 6.8, 8.8);
+  const condensed = ease(t, 11.7, 13.7);
+  const envelope = 1 - ease(t, 13.2, 15.8);
+  const breaking = ease(t, 13, 15);
+  const spindle = ease(t, 17, 18.2) * (1 - ease(t, 27.6, 28.6));
+  const newEnvelope = ease(t, 28, 29.5);
+
+  const d = 110 * telo + 80 * cyto;
+  const rx = 230 + 40 * apart - 70 * telo - 35 * cyto;
+  const ry = 185 - 5 * telo - 8 * cyto;
+  const pole = 200 + 35 * apart;
+  const yScale = 1 - 0.15 * apart;
+
+  return (
+    <g>
+      {SIDES.map((s) => (
+        <ellipse key={`o${s}`} cx={s * d} cy={0} rx={rx} ry={ry} fill={GREEN} />
+      ))}
+      {SIDES.map((s) => (
+        <ellipse key={`i${s}`} cx={s * d} cy={0} rx={rx - 5} ry={ry - 5} fill={BG} />
+      ))}
+
+      <circle
+        r={120}
+        fill={GREEN}
+        fillOpacity={0.12}
+        stroke={GREEN}
+        strokeWidth={4}
+        strokeDasharray={`${mix(30, 14, breaking)} ${mix(0, 16, breaking)}`}
+        opacity={envelope}
+      />
+
+      {SIDES.map((s) => (
+        <ellipse
+          key={`n${s}`}
+          cx={s * (offset - 8)}
+          cy={0}
+          rx={62}
+          ry={130}
+          fill={GREEN}
+          fillOpacity={0.12}
+          stroke={GREEN}
+          strokeWidth={4}
+          opacity={newEnvelope}
+        />
+      ))}
+
+      <g opacity={spindle}>
+        {SIDES.map((s) => (
+          <g key={`p${s}`}>
+            {CHROMOSOMES.map((c, i) => (
+              <line
+                key={i}
+                x1={s * pole}
+                y1={0}
+                x2={mix(c.x, 0, align) + s * offset}
+                y2={mix(c.y, c.plateY, align) * yScale}
+                stroke={WHITE}
+                strokeWidth={2.5}
+                strokeOpacity={0.65}
+              />
+            ))}
+            <circle cx={s * pole} cy={0} r={9} fill={WHITE} />
+          </g>
+        ))}
+      </g>
+
+      <g opacity={1 - condensed}>
+        {CHROMOSOMES.map((c, i) => (
+          <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.rot})`}>
+            {SIDES.map((s) => (
+              <path
+                key={s}
+                d="M 0 -40 C 18 -26 -18 -14 0 0 C 18 14 -18 26 0 40"
+                transform={`translate(${s * 6 * copied} 0)`}
+                fill="none"
+                stroke={c.color}
+                strokeWidth={4}
+                strokeLinecap="round"
+                opacity={s === 1 ? copied : 1}
+              />
+            ))}
+          </g>
+        ))}
+      </g>
+
+      <g opacity={condensed}>
+        {CHROMOSOMES.map((c, i) => {
+          const x = mix(c.x, 0, align);
+          const y = mix(c.y, c.plateY, align) * yScale;
+          const arm = mix(12, -16, apart);
+          return (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${c.rot * (1 - align)})`}>
+              {SIDES.map((s) => (
+                <path
+                  key={s}
+                  d={`M ${s * (offset + arm)} ${-c.h} Q ${s * (offset - arm * 0.3)} 0 ${
+                    s * (offset + arm)
+                  } ${c.h}`}
+                  fill="none"
+                  stroke={c.color}
+                  strokeWidth={10}
+                  strokeLinecap="round"
+                />
+              ))}
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+type Step = {
+  from: number;
+  to: number;
+  title: string;
+  caption: string;
+  label?: string;
+};
+
+const STEPS: Step[] = [
+  { from: 5.5, to: 11.5, title: "Before mitosis", caption: "DNA is copied" },
+  {
+    from: 11.5,
+    to: 17,
+    title: "1. Prophase",
+    caption: "Chromosomes condense",
+    label: "nuclear envelope",
+  },
+  {
+    from: 17,
+    to: 22.3,
+    title: "2. Metaphase",
+    caption: "Chromosomes line up in the middle",
+    label: "spindle fibers",
+  },
+  {
+    from: 22.3,
+    to: 27.6,
+    title: "3. Anaphase",
+    caption: "Chromatids move apart",
+    label: "sister chromatid",
+  },
+  {
+    from: 27.6,
+    to: 32,
+    title: "4. Telophase",
+    caption: "Two nuclei form",
+    label: "new nucleus",
+  },
+  { from: 32, to: 36.5, title: "Cytokinesis", caption: "Two identical cells" },
+];
+
+const labelTarget = (index: number, t: number): { x: number; y: number } => {
+  const { offset } = motion(t);
+  if (index === 1) return { x: 728, y: 272 };
+  if (index === 2) return { x: 742, y: 304 };
+  if (index === 3) return { x: 640 + offset + 10, y: 264 };
+  return { x: 640 + offset + 42, y: 276 };
+};
+
+const centered: React.CSSProperties = {
+  position: "absolute",
+  left: 40,
+  width: 1200,
+  textAlign: "center",
+};
+
+const TitleCard: React.FC<{ t: number; pop: number }> = ({ t, pop }) => {
+  const split = ease(t, 2, 3.8);
+  return (
+    <AbsoluteFill style={{ opacity: 1 - ease(t, 5, 5.4) }}>
+      <div
+        style={{
+          ...centered,
+          top: 150,
+          fontSize: 88,
+          fontWeight: 700,
+          transform: `scale(${mix(0.9, 1, pop)})`,
+          opacity: Math.min(1, pop),
+        }}
+      >
+        The Stages of Mitosis
+      </div>
+      <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
+        <g opacity={ease(t, 0.5, 1.2)}>
+          {SIDES.map((s) => (
+            <g key={s} transform={`translate(${640 + s * 120 * split} 410)`}>
+              <circle r={80} fill={BG} stroke={GREEN} strokeWidth={5} />
+              <path
+                d="M -22 -34 Q -8 0 -22 34"
+                fill="none"
+                stroke={BLUE}
+                strokeWidth={10}
+                strokeLinecap="round"
+              />
+              <path
+                d="M 22 -34 Q 8 0 22 34"
+                fill="none"
+                stroke={ORANGE}
+                strokeWidth={10}
+                strokeLinecap="round"
+              />
+            </g>
+          ))}
+        </g>
+      </svg>
+      <div style={{ ...centered, top: 550, fontSize: 38, opacity: ease(t, 2, 2.6) }}>
+        One nucleus becomes two
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const RECAP = [
+  { name: "Prophase", at: 37.9, snapshot: 14.3 },
+  { name: "Metaphase", at: 38.6, snapshot: 21 },
+  { name: "Anaphase", at: 39.3, snapshot: 26.5 },
+  { name: "Telophase", at: 40, snapshot: 31 },
+];
+
+const Recap: React.FC<{ t: number }> = ({ t }) => (
+  <AbsoluteFill style={{ opacity: ease(t, 36.5, 36.9) }}>
+    <div style={{ ...centered, top: 120, fontSize: 60, fontWeight: 700 }}>
+      Remember the order
+    </div>
+    <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
+      {RECAP.map((r, i) => {
+        const x = 190 + i * 300;
+        return (
+          <g key={r.name} opacity={ease(t, r.at - 0.2, r.at + 0.2)}>
+            <g transform={`translate(${x} 360) scale(0.38)`}>
+              <Cell t={r.snapshot} />
+            </g>
+            {i > 0 ? (
+              <path
+                d={`M ${x - 170} 360 h 36 m -12 -11 l 12 11 l -12 11`}
+                fill="none"
+                stroke={WHITE}
+                strokeWidth={5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ) : null}
+            <text
+              x={x}
+              y={500}
+              textAnchor="middle"
+              fill={WHITE}
+              fontSize={38}
+              fontWeight={700}
+              fontFamily={FONT}
+            >
+              {r.name}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  </AbsoluteFill>
+);
+
+export const Video: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const pop = spring({ frame, fps, config: { damping: 200 } });
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BG, color: WHITE, fontFamily: FONT }}>
+      {t < 5.5 ? <TitleCard t={t} pop={pop} /> : null}
+
+      {t >= 5.4 && t < 36.5 ? (
+        <AbsoluteFill>
+          <svg width={1280} height={720} style={{ position: "absolute", left: 0, top: 0 }}>
+            <g transform="translate(640 360)" opacity={fadeWindow(t, 5.4, 36.5)}>
+              <Cell t={t} />
+            </g>
+            {STEPS.map((step, i) => {
+              if (!step.label || t < step.from || t >= step.to) return null;
+              const target = labelTarget(i, t);
+              return (
+                <g key={step.title} opacity={fadeWindow(t, step.from + 0.3, step.to)}>
+                  <line
+                    x1={950}
+                    y1={152}
+                    x2={target.x}
+                    y2={target.y}
+                    stroke={WHITE}
+                    strokeWidth={3}
+                  />
+                  <circle cx={target.x} cy={target.y} r={6} fill={WHITE} />
+                  <text x={962} y={160} fill={WHITE} fontSize={32} fontFamily={FONT}>
+                    {step.label}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+          {STEPS.map((step) =>
+            t >= step.from && t < step.to ? (
+              <div key={step.title} style={{ opacity: fadeWindow(t, step.from, step.to) }}>
+                <div style={{ ...centered, top: 44, fontSize: 60, fontWeight: 700 }}>
+                  {step.title}
+                </div>
+                <div style={{ ...centered, top: 598, fontSize: 40 }}>{step.caption}</div>
+              </div>
+            ) : null
+          )}
+        </AbsoluteFill>
+      ) : null}
+
+      {t >= 36.5 ? <Recap t={t} /> : null}
+    </AbsoluteFill>
+  );
+};

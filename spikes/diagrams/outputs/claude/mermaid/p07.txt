@@ -1,0 +1,25 @@
+```mermaid
+timeline
+  title World War I: Main Events, 1914-1919
+  section 1914
+    28 June 1914 : Archduke Franz Ferdinand assassinated in Sarajevo
+    28 July 1914 : Austria-Hungary declares war on Serbia
+    4 August 1914 : Germany invades Belgium, Britain enters war
+    September 1914 : First Battle of the Marne
+  section 1915
+    April 1915 : Gallipoli landings begin
+    May 1915 : Lusitania sunk : Italy joins the Allies
+  section 1916
+    February 1916 : Battle of Verdun begins
+    July 1916 : Battle of the Somme begins
+  section 1917
+    April 1917 : United States enters the war
+    November 1917 : Bolshevik Revolution in Russia
+  section 1918
+    March 1918 : Treaty of Brest-Litovsk, Russia exits war : German Spring Offensive begins
+    August 1918 : Allied Hundred Days Offensive begins
+    11 November 1918 : Armistice ends the fighting
+  section 1919
+    January 1919 : Paris Peace Conference opens
+    28 June 1919 : Treaty of Versailles signed
+```

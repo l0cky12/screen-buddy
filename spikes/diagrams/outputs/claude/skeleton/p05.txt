@@ -1,0 +1,51 @@
+```json
+[
+  {"type":"text","x":60,"y":30,"text":"Forces on a block sliding down an incline","fontSize":28},
+  {"type":"text","x":60,"y":80,"text":"Slope angle θ (drawn at 30°), small friction, block speeding up","fontSize":18},
+  {"type":"text","x":60,"y":110,"text":"Orange arrows are components of the weight, not extra forces","fontSize":18,"strokeColor":"#e8590c"},
+
+  {"type":"line","x":60,"y":860,"points":[[0,0],[866,-500],[866,0],[0,0]],"strokeColor":"#495057"},
+  {"type":"line","x":441,"y":640,"points":[[0,0],[104,-60],[64,-129],[-40,-69],[0,0]],"strokeColor":"#1e1e1e"},
+
+  {"type":"line","x":160,"y":860,"points":[[0,0],[-3,-26],[-13,-50]],"strokeColor":"#495057"},
+  {"type":"text","x":172,"y":826,"text":"θ","fontSize":22},
+
+  {"type":"line","x":360,"y":640,"points":[[0,0],[113,195]],"strokeColor":"#ced4da"},
+  {"type":"line","x":586,"y":770,"points":[[0,0],[-113,65]],"strokeColor":"#ced4da"},
+
+  {"type":"arrow","x":473,"y":575,"points":[[0,0],[0,260]],"strokeColor":"#e03131"},
+  {"type":"text","x":325,"y":800,"text":"Weight mg","fontSize":20,"strokeColor":"#e03131"},
+
+  {"type":"arrow","x":473,"y":575,"points":[[0,0],[-113,65]],"strokeColor":"#e8590c"},
+  {"type":"text","x":130,"y":605,"text":"mg sin θ (down slope)","fontSize":20,"strokeColor":"#e8590c"},
+
+  {"type":"arrow","x":473,"y":575,"points":[[0,0],[113,195]],"strokeColor":"#e8590c"},
+  {"type":"text","x":602,"y":755,"text":"mg cos θ (into slope)","fontSize":20,"strokeColor":"#e8590c"},
+
+  {"type":"arrow","x":473,"y":575,"points":[[0,0],[-113,-195]],"strokeColor":"#1971c2"},
+  {"type":"text","x":170,"y":350,"text":"Normal force N","fontSize":20,"strokeColor":"#1971c2"},
+
+  {"type":"arrow","x":473,"y":575,"points":[[0,0],[78,-45]],"strokeColor":"#2f9e44"},
+  {"type":"text","x":555,"y":478,"text":"Friction f","fontSize":20,"strokeColor":"#2f9e44"},
+
+  {"type":"line","x":473,"y":665,"points":[[0,0],[23,-3],[45,-12]],"strokeColor":"#495057"},
+  {"type":"text","x":490,"y":672,"text":"θ","fontSize":20},
+
+  {"type":"rectangle","id":"k1","x":980,"y":60,"width":400,"height":60,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Weight: mg, straight down"}},
+  {"type":"rectangle","id":"k2","x":980,"y":180,"width":400,"height":60,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Along slope: mg sin θ"}},
+  {"type":"rectangle","id":"k3","x":980,"y":300,"width":400,"height":60,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Perpendicular: mg cos θ"}},
+  {"type":"rectangle","id":"k4","x":980,"y":420,"width":400,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"No motion off slope: N = mg cos θ"}},
+  {"type":"rectangle","id":"k5","x":980,"y":540,"width":400,"height":60,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Kinetic friction: f = μN, up slope"}},
+  {"type":"rectangle","id":"k6","x":980,"y":660,"width":400,"height":60,"backgroundColor":"#fff3bf","fillStyle":"solid","label":{"text":"Net force: mg sin θ - f = ma"}},
+  {"type":"rectangle","id":"k7","x":980,"y":780,"width":400,"height":60,"backgroundColor":"#fff3bf","fillStyle":"solid","label":{"text":"a = g(sin θ - μ cos θ)"}},
+  {"type":"rectangle","id":"k8","x":980,"y":900,"width":400,"height":60,"backgroundColor":"#e9ecef","fillStyle":"solid","label":{"text":"If frictionless: f = 0, a = g sin θ"}},
+
+  {"type":"arrow","x":1180,"y":120,"points":[[0,0],[0,60]],"start":{"id":"k1"},"end":{"id":"k2"}},
+  {"type":"arrow","x":1180,"y":240,"points":[[0,0],[0,60]],"start":{"id":"k2"},"end":{"id":"k3"}},
+  {"type":"arrow","x":1180,"y":360,"points":[[0,0],[0,60]],"start":{"id":"k3"},"end":{"id":"k4"}},
+  {"type":"arrow","x":1180,"y":480,"points":[[0,0],[0,60]],"start":{"id":"k4"},"end":{"id":"k5"}},
+  {"type":"arrow","x":1180,"y":600,"points":[[0,0],[0,60]],"start":{"id":"k5"},"end":{"id":"k6"}},
+  {"type":"arrow","x":1180,"y":720,"points":[[0,0],[0,60]],"start":{"id":"k6"},"end":{"id":"k7"}},
+  {"type":"arrow","x":1180,"y":840,"points":[[0,0],[0,60]],"start":{"id":"k7"},"end":{"id":"k8"}}
+]
+```

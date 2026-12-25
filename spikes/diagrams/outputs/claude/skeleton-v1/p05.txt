@@ -1,0 +1,50 @@
+```json
+[
+  {"type":"text","x":100,"y":30,"text":"Forces on a block sliding down an incline","fontSize":28},
+  {"type":"text","x":100,"y":80,"text":"Solid arrows: real forces. Dashed arrows: components of the weight.","fontSize":18},
+
+  {"type":"line","x":100,"y":700,"points":[[0,0],[700,0],[700,-404],[0,0]],"strokeColor":"#495057","strokeWidth":2},
+  {"type":"line","x":398,"y":528,"points":[[0,0],[104,-60],[64,-129],[-40,-69],[0,0]],"strokeColor":"#1e1e1e","strokeWidth":2},
+  {"type":"line","x":240,"y":700,"points":[[0,0],[-5,-37],[-19,-70]],"strokeColor":"#495057"},
+  {"type":"text","x":200,"y":668,"text":"θ","fontSize":20},
+
+  {"type":"arrow","x":430,"y":463,"points":[[0,0],[0,220]],"strokeColor":"#e03131","strokeWidth":4},
+  {"type":"text","x":395,"y":712,"text":"W = mg","fontSize":20,"strokeColor":"#e03131"},
+
+  {"type":"arrow","x":430,"y":463,"points":[[0,0],[-95,55]],"strokeColor":"#e8590c","strokeWidth":2,"strokeStyle":"dashed"},
+  {"type":"text","x":220,"y":490,"text":"mg sin θ","fontSize":20,"strokeColor":"#e8590c"},
+
+  {"type":"arrow","x":430,"y":463,"points":[[0,0],[95,165]],"strokeColor":"#9c36b5","strokeWidth":2,"strokeStyle":"dashed"},
+  {"type":"text","x":537,"y":612,"text":"mg cos θ","fontSize":20,"strokeColor":"#9c36b5"},
+
+  {"type":"line","x":335,"y":518,"points":[[0,0],[95,165]],"strokeColor":"#adb5bd","strokeStyle":"dotted"},
+  {"type":"line","x":525,"y":628,"points":[[0,0],[-95,55]],"strokeColor":"#adb5bd","strokeStyle":"dotted"},
+  {"type":"text","x":447,"y":565,"text":"θ","fontSize":20},
+
+  {"type":"arrow","x":430,"y":463,"points":[[0,0],[-95,-165]],"strokeColor":"#1971c2","strokeWidth":4},
+  {"type":"text","x":270,"y":265,"text":"Normal N","fontSize":20,"strokeColor":"#1971c2"},
+
+  {"type":"arrow","x":482,"y":433,"points":[[0,0],[61,-35]],"strokeColor":"#2f9e44","strokeWidth":4},
+  {"type":"text","x":480,"y":350,"text":"Friction f (small)","fontSize":20,"strokeColor":"#2f9e44"},
+
+  {"type":"arrow","x":220,"y":570,"points":[[0,0],[-70,40]],"strokeColor":"#868e96","strokeWidth":2},
+  {"type":"text","x":110,"y":558,"text":"motion","fontSize":18,"strokeColor":"#868e96"},
+
+  {"type":"rectangle","id":"weight","x":860,"y":120,"width":240,"height":80,"label":{"text":"Weight W = mg, straight down"},"strokeColor":"#e03131","backgroundColor":"#ffc9c9","fillStyle":"solid"},
+  {"type":"rectangle","id":"normal","x":1160,"y":120,"width":240,"height":80,"label":{"text":"Normal N, perpendicular to slope"},"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"along","x":860,"y":270,"width":240,"height":80,"label":{"text":"Along slope: mg sin θ, downhill"},"strokeColor":"#e8590c","backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"rectangle","id":"perp","x":1160,"y":270,"width":240,"height":80,"label":{"text":"Into slope: mg cos θ"},"strokeColor":"#9c36b5","backgroundColor":"#eebefa","fillStyle":"solid"},
+  {"type":"rectangle","id":"friction","x":860,"y":420,"width":240,"height":80,"label":{"text":"Friction f = μN, uphill, opposes motion"},"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"balance","x":1160,"y":420,"width":240,"height":80,"label":{"text":"Perpendicular balance: N = mg cos θ"},"strokeColor":"#1971c2","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"net","x":860,"y":570,"width":240,"height":80,"label":{"text":"Along slope: ma = mg sin θ - f"},"strokeColor":"#1e1e1e","backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"rectangle","id":"ideal","x":1160,"y":570,"width":240,"height":80,"label":{"text":"If frictionless: f = 0, a = g sin θ"},"strokeColor":"#1e1e1e","backgroundColor":"#fff3bf","fillStyle":"solid"},
+
+  {"type":"arrow","x":980,"y":200,"start":{"id":"weight"},"end":{"id":"along"}},
+  {"type":"arrow","x":1100,"y":200,"start":{"id":"weight"},"end":{"id":"perp"}},
+  {"type":"arrow","x":1280,"y":350,"start":{"id":"perp"},"end":{"id":"balance"}},
+  {"type":"arrow","x":980,"y":500,"start":{"id":"friction"},"end":{"id":"net"}},
+  {"type":"arrow","x":1100,"y":610,"start":{"id":"net"},"end":{"id":"ideal"}},
+
+  {"type":"text","x":100,"y":780,"text":"Exam tip: mg sin θ and mg cos θ replace W. Do not count them as extra forces.","fontSize":20}
+]
+```

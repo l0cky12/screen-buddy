@@ -1,0 +1,50 @@
+```json
+[
+  {"type":"text","x":480,"y":20,"text":"Study Techniques for Exam Preparation","fontSize":28},
+
+  {"type":"ellipse","id":"center","x":580,"y":420,"width":240,"height":120,"strokeColor":"#1e1e1e","backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Exam Preparation"}},
+
+  {"type":"rectangle","id":"plan","x":600,"y":250,"width":200,"height":70,"strokeColor":"#e03131","backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Planning"}},
+  {"type":"rectangle","id":"plan1","x":260,"y":110,"width":260,"height":60,"strokeColor":"#e03131","label":{"text":"List topics and dates"}},
+  {"type":"rectangle","id":"plan2","x":580,"y":110,"width":240,"height":60,"strokeColor":"#e03131","label":{"text":"Weak topics first"}},
+  {"type":"rectangle","id":"plan3","x":880,"y":110,"width":260,"height":60,"strokeColor":"#e03131","label":{"text":"Schedule breaks, sleep"}},
+
+  {"type":"rectangle","id":"recall","x":320,"y":320,"width":200,"height":70,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Active Recall"}},
+  {"type":"rectangle","id":"recall1","x":20,"y":250,"width":230,"height":60,"strokeColor":"#1971c2","label":{"text":"Use flashcards"}},
+  {"type":"rectangle","id":"recall2","x":20,"y":390,"width":230,"height":60,"strokeColor":"#1971c2","label":{"text":"Write from memory"}},
+
+  {"type":"rectangle","id":"space","x":880,"y":320,"width":220,"height":70,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Spaced Repetition"}},
+  {"type":"rectangle","id":"space1","x":1170,"y":250,"width":230,"height":60,"strokeColor":"#2f9e44","label":{"text":"Days 1, 3, 7, 14"}},
+  {"type":"rectangle","id":"space2","x":1170,"y":390,"width":230,"height":60,"strokeColor":"#2f9e44","label":{"text":"Hard cards sooner"}},
+
+  {"type":"rectangle","id":"prac","x":320,"y":620,"width":220,"height":70,"strokeColor":"#e8590c","backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Practice Problems"}},
+  {"type":"rectangle","id":"prac1","x":20,"y":550,"width":230,"height":60,"strokeColor":"#e8590c","label":{"text":"Timed past papers"}},
+  {"type":"rectangle","id":"prac2","x":20,"y":700,"width":230,"height":60,"strokeColor":"#e8590c","label":{"text":"Review mistakes"}},
+
+  {"type":"rectangle","id":"teach","x":880,"y":620,"width":220,"height":70,"strokeColor":"#9c36b5","backgroundColor":"#eebefa","fillStyle":"solid","label":{"text":"Teaching Others"}},
+  {"type":"rectangle","id":"teach1","x":1170,"y":550,"width":230,"height":60,"strokeColor":"#9c36b5","label":{"text":"Use simple words"}},
+  {"type":"rectangle","id":"teach2","x":1170,"y":700,"width":230,"height":60,"strokeColor":"#9c36b5","label":{"text":"Find and fix gaps"}},
+
+  {"type":"arrow","x":700,"y":420,"strokeColor":"#e03131","start":{"id":"center"},"end":{"id":"plan"}},
+  {"type":"arrow","x":600,"y":440,"strokeColor":"#1971c2","start":{"id":"center"},"end":{"id":"recall"}},
+  {"type":"arrow","x":800,"y":440,"strokeColor":"#2f9e44","start":{"id":"center"},"end":{"id":"space"}},
+  {"type":"arrow","x":610,"y":520,"strokeColor":"#e8590c","start":{"id":"center"},"end":{"id":"prac"}},
+  {"type":"arrow","x":790,"y":520,"strokeColor":"#9c36b5","start":{"id":"center"},"end":{"id":"teach"}},
+
+  {"type":"arrow","x":620,"y":250,"strokeColor":"#e03131","start":{"id":"plan"},"end":{"id":"plan1"}},
+  {"type":"arrow","x":700,"y":250,"strokeColor":"#e03131","start":{"id":"plan"},"end":{"id":"plan2"}},
+  {"type":"arrow","x":780,"y":250,"strokeColor":"#e03131","start":{"id":"plan"},"end":{"id":"plan3"}},
+
+  {"type":"arrow","x":320,"y":340,"strokeColor":"#1971c2","start":{"id":"recall"},"end":{"id":"recall1"}},
+  {"type":"arrow","x":320,"y":370,"strokeColor":"#1971c2","start":{"id":"recall"},"end":{"id":"recall2"}},
+
+  {"type":"arrow","x":1100,"y":340,"strokeColor":"#2f9e44","start":{"id":"space"},"end":{"id":"space1"}},
+  {"type":"arrow","x":1100,"y":370,"strokeColor":"#2f9e44","start":{"id":"space"},"end":{"id":"space2"}},
+
+  {"type":"arrow","x":320,"y":640,"strokeColor":"#e8590c","start":{"id":"prac"},"end":{"id":"prac1"}},
+  {"type":"arrow","x":320,"y":675,"strokeColor":"#e8590c","start":{"id":"prac"},"end":{"id":"prac2"}},
+
+  {"type":"arrow","x":1100,"y":640,"strokeColor":"#9c36b5","start":{"id":"teach"},"end":{"id":"teach1"}},
+  {"type":"arrow","x":1100,"y":675,"strokeColor":"#9c36b5","start":{"id":"teach"},"end":{"id":"teach2"}}
+]
+```

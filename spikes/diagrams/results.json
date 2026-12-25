@@ -1,0 +1,3466 @@
+{
+  "generatedAt": "2026-12-25T00:56:18.897Z",
+  "summaries": [
+    {
+      "model": "claude",
+      "pipeline": "mermaid",
+      "total": 20,
+      "ok": 20,
+      "successRate": 1,
+      "breakdown": {
+        "ok": 20,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 0
+      },
+      "reviewed": 20,
+      "legible": 15,
+      "legibleOfOk": 0.75,
+      "legibleOfAll": 0.75,
+      "medianElements": 52,
+      "outputChars": {
+        "p50": 779,
+        "p90": 969
+      },
+      "outputTokens": {
+        "p50": 425,
+        "p90": 534
+      },
+      "arrows": 288,
+      "boundArrows": 278,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 66,
+        "danglingArrows": 8
+      }
+    },
+    {
+      "model": "claude",
+      "pipeline": "skeleton",
+      "total": 20,
+      "ok": 20,
+      "successRate": 1,
+      "breakdown": {
+        "ok": 20,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 0
+      },
+      "reviewed": 20,
+      "legible": 20,
+      "legibleOfOk": 1,
+      "legibleOfAll": 1,
+      "medianElements": 44,
+      "outputChars": {
+        "p50": 3868,
+        "p90": 4694
+      },
+      "outputTokens": {
+        "p50": 2948,
+        "p90": 3817
+      },
+      "arrows": 237,
+      "boundArrows": 219,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 28,
+        "danglingArrows": 18
+      }
+    },
+    {
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "total": 20,
+      "ok": 20,
+      "successRate": 1,
+      "breakdown": {
+        "ok": 20,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 0
+      },
+      "reviewed": 20,
+      "legible": 8,
+      "legibleOfOk": 0.4,
+      "legibleOfAll": 0.4,
+      "medianElements": 44,
+      "outputChars": {
+        "p50": 3443,
+        "p90": 4514
+      },
+      "outputTokens": {
+        "p50": 2120,
+        "p90": 3792
+      },
+      "arrows": 238,
+      "boundArrows": 193,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 38,
+        "danglingArrows": 191
+      }
+    },
+    {
+      "model": "codex",
+      "pipeline": "mermaid",
+      "total": 20,
+      "ok": 20,
+      "successRate": 1,
+      "breakdown": {
+        "ok": 20,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 0
+      },
+      "reviewed": 20,
+      "legible": 17,
+      "legibleOfOk": 0.85,
+      "legibleOfAll": 0.85,
+      "medianElements": 44,
+      "outputChars": {
+        "p50": 579,
+        "p90": 873
+      },
+      "outputTokens": {
+        "p50": 196,
+        "p90": 299
+      },
+      "arrows": 282,
+      "boundArrows": 273,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 36,
+        "danglingArrows": 7
+      }
+    },
+    {
+      "model": "codex",
+      "pipeline": "skeleton",
+      "total": 20,
+      "ok": 20,
+      "successRate": 1,
+      "breakdown": {
+        "ok": 20,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 0
+      },
+      "reviewed": 20,
+      "legible": 20,
+      "legibleOfOk": 1,
+      "legibleOfAll": 1,
+      "medianElements": 43,
+      "outputChars": {
+        "p50": 4025,
+        "p90": 5155
+      },
+      "outputTokens": {
+        "p50": 1457,
+        "p90": 1856
+      },
+      "arrows": 205,
+      "boundArrows": 178,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 23,
+        "danglingArrows": 26
+      }
+    },
+    {
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "total": 20,
+      "ok": 4,
+      "successRate": 0.2,
+      "breakdown": {
+        "ok": 4,
+        "extract_failed": 0,
+        "parse_failed": 0,
+        "convert_failed": 0,
+        "render_failed": 0,
+        "rendered_empty": 0,
+        "rendered_fallback_image": 0,
+        "generation_failed": 16
+      },
+      "reviewed": 4,
+      "legible": 2,
+      "legibleOfOk": 0.5,
+      "legibleOfAll": 0.1,
+      "medianElements": 38,
+      "outputChars": {
+        "p50": 0,
+        "p90": 3391
+      },
+      "outputTokens": {
+        "p50": 1235,
+        "p90": 1519
+      },
+      "arrows": 29,
+      "boundArrows": 28,
+      "lintTotals": {
+        "overlaps": 0,
+        "textOverflow": 2,
+        "danglingArrows": 24
+      }
+    }
+  ],
+  "rows": [
+    {
+      "key": "claude/mermaid/p01",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 37,
+      "imageCount": 0,
+      "types": {
+        "arrow": 10,
+        "rectangle": 11,
+        "text": 16
+      },
+      "arrows": 10,
+      "boundArrows": 10,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 5,
+        "danglingArrows": 0
+      },
+      "chars": 608,
+      "outputTokens": 302,
+      "durationMs": 10981,
+      "png": "renders/claude/mermaid/p01.png",
+      "legible": true,
+      "reason": "Stair-step flowchart; each stage has a labeled detail box, no overlaps."
+    },
+    {
+      "key": "claude/mermaid/p02",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 62,
+      "imageCount": 0,
+      "types": {
+        "arrow": 15,
+        "rectangle": 16,
+        "text": 31
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 12,
+        "danglingArrows": 0
+      },
+      "chars": 751,
+      "outputTokens": 484,
+      "durationMs": 8646,
+      "png": "renders/claude/mermaid/p02.png",
+      "legible": true,
+      "reason": "Linear chain with side outputs (dashed); tall but all labels readable."
+    },
+    {
+      "key": "claude/mermaid/p03",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 56,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 13,
+        "diamond": 3,
+        "text": 22
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 790,
+      "outputTokens": 367,
+      "durationMs": 5850,
+      "png": "renders/claude/mermaid/p03.png",
+      "legible": true,
+      "reason": "Tall flowchart with decisions; loop and branches are followable."
+    },
+    {
+      "key": "claude/mermaid/p04",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 59,
+      "imageCount": 0,
+      "types": {
+        "arrow": 15,
+        "rectangle": 16,
+        "text": 28
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 12,
+        "danglingArrows": 0
+      },
+      "chars": 832,
+      "outputTokens": 427,
+      "durationMs": 6356,
+      "png": "renders/claude/mermaid/p04.png",
+      "legible": true,
+      "reason": "Three clean columns with labeled edges."
+    },
+    {
+      "key": "claude/mermaid/p05",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p05",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 45,
+      "imageCount": 0,
+      "types": {
+        "arrow": 14,
+        "rectangle": 12,
+        "text": 19
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 0
+      },
+      "chars": 681,
+      "outputTokens": 369,
+      "durationMs": 16525,
+      "png": "renders/claude/mermaid/p05.png",
+      "legible": false,
+      "reason": "Edges cross through boxes and the \"perpendicular to slope\" label sits on top of the friction box and a crossing edge."
+    },
+    {
+      "key": "claude/mermaid/p06",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p06",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 52,
+      "imageCount": 0,
+      "types": {
+        "arrow": 17,
+        "rectangle": 15,
+        "diamond": 1,
+        "text": 19
+      },
+      "arrows": 17,
+      "boundArrows": 17,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 746,
+      "outputTokens": 425,
+      "durationMs": 6758,
+      "png": "renders/claude/mermaid/p06.png",
+      "legible": true,
+      "reason": "Flowchart with two branches and a decision; labels clear."
+    },
+    {
+      "key": "claude/mermaid/p07",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p07",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 110,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 38,
+        "ellipse": 15,
+        "text": 39
+      },
+      "arrows": 18,
+      "boundArrows": 17,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 1
+      },
+      "chars": 969,
+      "outputTokens": 409,
+      "durationMs": 5975,
+      "png": "renders/claude/mermaid/p07.png",
+      "legible": true,
+      "reason": "Native timeline with year bands and event cards; small text at full width but nothing overlaps."
+    },
+    {
+      "key": "claude/mermaid/p08",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p08",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 61,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 18,
+        "text": 25
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 1035,
+      "outputTokens": 534,
+      "durationMs": 7464,
+      "png": "renders/claude/mermaid/p08.png",
+      "legible": true,
+      "reason": "Causes feed one chain; one edge label is clipped by a curved edge (minor)."
+    },
+    {
+      "key": "claude/mermaid/p09",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p09",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 37,
+      "imageCount": 0,
+      "types": {
+        "rectangle": 4,
+        "text": 19,
+        "ellipse": 14
+      },
+      "arrows": 0,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 578,
+      "outputTokens": 969,
+      "durationMs": 13441,
+      "png": "renders/claude/mermaid/p09.png",
+      "legible": false,
+      "reason": "Mermaid has no axes: it became a quadrant chart with scattered dots; labels straddle quadrant borders and the curves are not drawn."
+    },
+    {
+      "key": "claude/mermaid/p10",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p10",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 58,
+      "imageCount": 0,
+      "types": {
+        "arrow": 21,
+        "rectangle": 8,
+        "text": 29
+      },
+      "arrows": 21,
+      "boundArrows": 21,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 5,
+        "danglingArrows": 0
+      },
+      "chars": 851,
+      "outputTokens": 428,
+      "durationMs": 9981,
+      "png": "renders/claude/mermaid/p10.png",
+      "legible": false,
+      "reason": "Spaghetti: about 20 long curved edges across a very wide canvas, edge labels collide (government purchases / goods and services)."
+    },
+    {
+      "key": "claude/mermaid/p11",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 54,
+      "imageCount": 0,
+      "types": {
+        "rectangle": 17,
+        "line": 2,
+        "arrow": 9,
+        "text": 26
+      },
+      "arrows": 9,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 9,
+        "danglingArrows": 7
+      },
+      "chars": 709,
+      "outputTokens": 416,
+      "durationMs": 8378,
+      "png": "renders/claude/mermaid/p11.png",
+      "legible": true,
+      "reason": "Native sequence diagram with lifelines, states and labeled messages."
+    },
+    {
+      "key": "claude/mermaid/p12",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 45,
+      "imageCount": 0,
+      "types": {
+        "arrow": 14,
+        "rectangle": 10,
+        "diamond": 2,
+        "text": 19
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 568,
+      "outputTokens": 305,
+      "durationMs": 7206,
+      "png": "renders/claude/mermaid/p12.png",
+      "legible": true,
+      "reason": "Flowchart with decisions and repeat loops; readable."
+    },
+    {
+      "key": "claude/mermaid/p13",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 75,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 10,
+        "line": 20,
+        "text": 36
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 924,
+      "outputTokens": 455,
+      "durationMs": 6530,
+      "png": "renders/claude/mermaid/p13.png",
+      "legible": true,
+      "reason": "Class diagram with attributes and methods; clean hierarchy."
+    },
+    {
+      "key": "claude/mermaid/p14",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p14",
+      "subject": "literature",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 45,
+      "imageCount": 0,
+      "types": {
+        "arrow": 13,
+        "rectangle": 14,
+        "text": 18
+      },
+      "arrows": 13,
+      "boundArrows": 13,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 779,
+      "outputTokens": 388,
+      "durationMs": 5863,
+      "png": "renders/claude/mermaid/p14.png",
+      "legible": false,
+      "reason": "Stair-step plot is lost: some edges have no arrowheads, detail boxes hang off crossing lines, and an edge label touches a box corner."
+    },
+    {
+      "key": "claude/mermaid/p15",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 50,
+      "imageCount": 0,
+      "types": {
+        "arrow": 16,
+        "rectangle": 13,
+        "text": 21
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 0
+      },
+      "chars": 790,
+      "outputTokens": 518,
+      "durationMs": 8097,
+      "png": "renders/claude/mermaid/p15.png",
+      "legible": true,
+      "reason": "Busy with dashed apply edges crossing, but every box and label is readable."
+    },
+    {
+      "key": "claude/mermaid/p16",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 64,
+      "imageCount": 0,
+      "types": {
+        "arrow": 19,
+        "rectangle": 16,
+        "diamond": 3,
+        "text": 26
+      },
+      "arrows": 19,
+      "boundArrows": 19,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 870,
+      "outputTokens": 449,
+      "durationMs": 17747,
+      "png": "renders/claude/mermaid/p16.png",
+      "legible": true,
+      "reason": "Tall flowchart, three branches, text fits."
+    },
+    {
+      "key": "claude/mermaid/p17",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p17",
+      "subject": "geography",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 38,
+      "imageCount": 0,
+      "types": {
+        "arrow": 11,
+        "rectangle": 8,
+        "text": 19
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 8,
+        "danglingArrows": 0
+      },
+      "chars": 619,
+      "outputTokens": 378,
+      "durationMs": 7301,
+      "png": "renders/claude/mermaid/p17.png",
+      "legible": true,
+      "reason": "Cycle drawn as a tall chain with long return edges; labels readable."
+    },
+    {
+      "key": "claude/mermaid/p18",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p18",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 56,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 19,
+        "text": 19
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 1102,
+      "outputTokens": 586,
+      "durationMs": 6674,
+      "png": "renders/claude/mermaid/p18.png",
+      "legible": true,
+      "reason": "Left-to-right tree, 5 groups and 12 leaves; very tall but clean."
+    },
+    {
+      "key": "claude/mermaid/p19",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p19",
+      "subject": "civics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 50,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 13,
+        "text": 19
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 896,
+      "outputTokens": 469,
+      "durationMs": 6282,
+      "png": "renders/claude/mermaid/p19.png",
+      "legible": false,
+      "reason": "Tangled: dashed checks-and-balances edges cross each other with labels on top of lines; one label runs off the edge."
+    },
+    {
+      "key": "claude/mermaid/p20",
+      "model": "claude",
+      "pipeline": "mermaid",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 47,
+      "imageCount": 0,
+      "types": {
+        "arrow": 15,
+        "rectangle": 16,
+        "text": 16
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 607,
+      "outputTokens": 296,
+      "durationMs": 5284,
+      "png": "renders/claude/mermaid/p20.png",
+      "legible": true,
+      "reason": "Left-to-right mind map, clean."
+    },
+    {
+      "key": "claude/skeleton/p01",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 10,
+        "arrow": 4,
+        "line": 5
+      },
+      "arrows": 4,
+      "boundArrows": 4,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 2643,
+      "outputTokens": 1370,
+      "durationMs": 10193,
+      "png": "renders/claude/skeleton/p01.png",
+      "legible": true,
+      "reason": "Stage boxes, arrows and description boxes all line up; no overlap."
+    },
+    {
+      "key": "claude/skeleton/p02",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 51,
+      "imageCount": 0,
+      "types": {
+        "text": 19,
+        "rectangle": 14,
+        "ellipse": 2,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 7
+      },
+      "chars": 4557,
+      "outputTokens": 3895,
+      "durationMs": 30569,
+      "png": "renders/claude/skeleton/p02.png",
+      "legible": true,
+      "reason": "All molecules labeled in order; CO2/NADH side arrows share one line from the connector, minor clutter only."
+    },
+    {
+      "key": "claude/skeleton/p03",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 11,
+        "diamond": 1,
+        "ellipse": 1,
+        "arrow": 11,
+        "line": 1
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 0
+      },
+      "chars": 3666,
+      "outputTokens": 1996,
+      "durationMs": 16564,
+      "png": "renders/claude/skeleton/p03.png",
+      "legible": true,
+      "reason": "Flowchart with decision diamond, labeled yes/no, loop back; worked example column clear."
+    },
+    {
+      "key": "claude/skeleton/p04",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 52,
+      "imageCount": 0,
+      "types": {
+        "text": 21,
+        "rectangle": 16,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4448,
+      "outputTokens": 2380,
+      "durationMs": 15985,
+      "png": "renders/claude/skeleton/p04.png",
+      "legible": true,
+      "reason": "Three columns, row labels, arrows connect; text fits boxes."
+    },
+    {
+      "key": "claude/skeleton/p05",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p05",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "line": 6,
+        "arrow": 12,
+        "rectangle": 8
+      },
+      "arrows": 12,
+      "boundArrows": 7,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 5
+      },
+      "chars": 4050,
+      "outputTokens": 3769,
+      "durationMs": 31086,
+      "png": "renders/claude/skeleton/p05.png",
+      "legible": true,
+      "reason": "Incline, block and force vectors with labels are readable; side step list fits."
+    },
+    {
+      "key": "claude/skeleton/p06",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p06",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 35,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 11,
+        "arrow": 10
+      },
+      "arrows": 10,
+      "boundArrows": 10,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 3306,
+      "outputTokens": 1782,
+      "durationMs": 14820,
+      "png": "renders/claude/skeleton/p06.png",
+      "legible": true,
+      "reason": "Two branches merge into range step; labels fit; example row clear."
+    },
+    {
+      "key": "claude/skeleton/p07",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p07",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 49,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 16,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4694,
+      "outputTokens": 3329,
+      "durationMs": 23850,
+      "png": "renders/claude/skeleton/p07.png",
+      "legible": true,
+      "reason": "Snake layout of 16 dated boxes, arrows connect, text fits."
+    },
+    {
+      "key": "claude/skeleton/p08",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p08",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 53,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "rectangle": 17,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4690,
+      "outputTokens": 3215,
+      "durationMs": 23280,
+      "png": "renders/claude/skeleton/p08.png",
+      "legible": true,
+      "reason": "Four causes feed one box then a July crisis chain; all arrows attached."
+    },
+    {
+      "key": "claude/skeleton/p09",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p09",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 46,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "arrow": 11,
+        "line": 7,
+        "ellipse": 2,
+        "rectangle": 6
+      },
+      "arrows": 11,
+      "boundArrows": 5,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 6
+      },
+      "chars": 4250,
+      "outputTokens": 3382,
+      "durationMs": 26995,
+      "png": "renders/claude/skeleton/p09.png",
+      "legible": true,
+      "reason": "Axes, two demand curves, supply, equilibria and dashed guides are legible; step list fits."
+    },
+    {
+      "key": "claude/skeleton/p10",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p10",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 49,
+      "imageCount": 0,
+      "types": {
+        "text": 25,
+        "rectangle": 6,
+        "ellipse": 2,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 5335,
+      "outputTokens": 4012,
+      "durationMs": 30571,
+      "png": "renders/claude/skeleton/p10.png",
+      "legible": true,
+      "reason": "Circular flow with colored labeled arrows; busy but no overlapping labels."
+    },
+    {
+      "key": "claude/skeleton/p11",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 61,
+      "imageCount": 0,
+      "types": {
+        "text": 29,
+        "rectangle": 14,
+        "line": 10,
+        "arrow": 8
+      },
+      "arrows": 8,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4905,
+      "outputTokens": 3817,
+      "durationMs": 32663,
+      "png": "renders/claude/skeleton/p11.png",
+      "legible": true,
+      "reason": "Two lifelines with state boxes and labeled message arrows; readable."
+    },
+    {
+      "key": "claude/skeleton/p12",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 41,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "ellipse": 1,
+        "rectangle": 7,
+        "diamond": 3,
+        "arrow": 12
+      },
+      "arrows": 12,
+      "boundArrows": 12,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 3460,
+      "outputTokens": 1823,
+      "durationMs": 13726,
+      "png": "renders/claude/skeleton/p12.png",
+      "legible": true,
+      "reason": "Flowchart with loop back; labels sit on edges; start ellipse text fits."
+    },
+    {
+      "key": "claude/skeleton/p13",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 31,
+      "imageCount": 0,
+      "types": {
+        "text": 12,
+        "rectangle": 10,
+        "arrow": 9
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 2719,
+      "outputTokens": 1448,
+      "durationMs": 14636,
+      "png": "renders/claude/skeleton/p13.png",
+      "legible": true,
+      "reason": "Clean tree; arrows from child to parent connect."
+    },
+    {
+      "key": "claude/skeleton/p14",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p14",
+      "subject": "literature",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 30,
+      "imageCount": 0,
+      "types": {
+        "text": 11,
+        "rectangle": 10,
+        "arrow": 9
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 2939,
+      "outputTokens": 1556,
+      "durationMs": 11329,
+      "png": "renders/claude/skeleton/p14.png",
+      "legible": true,
+      "reason": "Pyramid with five stages and notes below; arrows connect."
+    },
+    {
+      "key": "claude/skeleton/p15",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 42,
+      "imageCount": 0,
+      "types": {
+        "text": 19,
+        "rectangle": 10,
+        "arrow": 13
+      },
+      "arrows": 13,
+      "boundArrows": 13,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 3549,
+      "outputTokens": 1998,
+      "durationMs": 16583,
+      "png": "renders/claude/skeleton/p15.png",
+      "legible": true,
+      "reason": "Two-column proof steps with apply arrows; long box text fits."
+    },
+    {
+      "key": "claude/skeleton/p16",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 46,
+      "imageCount": 0,
+      "types": {
+        "text": 19,
+        "rectangle": 12,
+        "diamond": 2,
+        "arrow": 13
+      },
+      "arrows": 13,
+      "boundArrows": 13,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 4,
+        "danglingArrows": 0
+      },
+      "chars": 3868,
+      "outputTokens": 2105,
+      "durationMs": 14693,
+      "png": "renders/claude/skeleton/p16.png",
+      "legible": true,
+      "reason": "Decision flowchart with three branches; text fits boxes."
+    },
+    {
+      "key": "claude/skeleton/p17",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p17",
+      "subject": "geography",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 41,
+      "imageCount": 0,
+      "types": {
+        "text": 21,
+        "rectangle": 7,
+        "ellipse": 2,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 8,
+        "danglingArrows": 0
+      },
+      "chars": 3257,
+      "outputTokens": 3113,
+      "durationMs": 25936,
+      "png": "renders/claude/skeleton/p17.png",
+      "legible": true,
+      "reason": "Water cycle with 10 nodes and labeled colored arrows; no overlaps."
+    },
+    {
+      "key": "claude/skeleton/p18",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p18",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "ellipse": 1,
+        "rectangle": 12,
+        "arrow": 12
+      },
+      "arrows": 12,
+      "boundArrows": 12,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3770,
+      "outputTokens": 2948,
+      "durationMs": 24911,
+      "png": "renders/claude/skeleton/p18.png",
+      "legible": true,
+      "reason": "Hub-and-spoke with 12 organelles; arrows connect, text fits."
+    },
+    {
+      "key": "claude/skeleton/p19",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p19",
+      "subject": "civics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 16,
+        "arrow": 9,
+        "line": 1
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4328,
+      "outputTokens": 3675,
+      "durationMs": 29755,
+      "png": "renders/claude/skeleton/p19.png",
+      "legible": true,
+      "reason": "Hierarchy plus six checks-and-balances boxes; text fits."
+    },
+    {
+      "key": "claude/skeleton/p20",
+      "model": "claude",
+      "pipeline": "skeleton",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 48,
+      "imageCount": 0,
+      "types": {
+        "text": 17,
+        "ellipse": 1,
+        "rectangle": 15,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4149,
+      "outputTokens": 2985,
+      "durationMs": 28329,
+      "png": "renders/claude/skeleton/p20.png",
+      "legible": true,
+      "reason": "Mind map with 5 branches and 10 leaves; arrows connect."
+    },
+    {
+      "key": "claude/skeleton-v1/p01",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 10,
+        "arrow": 4,
+        "line": 5
+      },
+      "arrows": 4,
+      "boundArrows": 4,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 4
+      },
+      "chars": 2562,
+      "outputTokens": 1321,
+      "durationMs": 10617,
+      "png": "renders/claude/skeleton-v1/p01.png",
+      "legible": true,
+      "reason": "Stage boxes link to description boxes; short stub under each box is clutter only."
+    },
+    {
+      "key": "claude/skeleton-v1/p02",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 47,
+      "imageCount": 0,
+      "types": {
+        "text": 17,
+        "rectangle": 15,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 15
+      },
+      "chars": 3761,
+      "outputTokens": 3316,
+      "durationMs": 30448,
+      "png": "renders/claude/skeleton-v1/p02.png",
+      "legible": false,
+      "reason": "Cycle arrows are stubs that do not reach the next molecule, one arrow strikes through the Succinyl-CoA label; flow direction is lost (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p03",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 47,
+      "imageCount": 0,
+      "types": {
+        "text": 24,
+        "rectangle": 9,
+        "diamond": 2,
+        "ellipse": 1,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 6
+      },
+      "chars": 3777,
+      "outputTokens": 2032,
+      "durationMs": 21705,
+      "png": "renders/claude/skeleton-v1/p03.png",
+      "legible": false,
+      "reason": "Steps 1-5 have no connectors, decision arrows leave the diamonds without clear targets, stub arrows under every box."
+    },
+    {
+      "key": "claude/skeleton-v1/p04",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 52,
+      "imageCount": 0,
+      "types": {
+        "text": 21,
+        "rectangle": 13,
+        "ellipse": 3,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 15
+      },
+      "chars": 4063,
+      "outputTokens": 2134,
+      "durationMs": 17231,
+      "png": "renders/claude/skeleton-v1/p04.png",
+      "legible": true,
+      "reason": "Grid with row labels carries the meaning; no arrows needed (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p05",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p05",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 19,
+        "line": 5,
+        "arrow": 11,
+        "rectangle": 8
+      },
+      "arrows": 11,
+      "boundArrows": 5,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 10
+      },
+      "chars": 4286,
+      "outputTokens": 3792,
+      "durationMs": 32877,
+      "png": "renders/claude/skeleton-v1/p05.png",
+      "legible": true,
+      "reason": "Incline, block and force vectors are drawn and labeled, side boxes fit (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p06",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p06",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 16,
+        "rectangle": 12,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 8
+      },
+      "chars": 3250,
+      "outputTokens": 1771,
+      "durationMs": 19440,
+      "png": "renders/claude/skeleton-v1/p06.png",
+      "legible": false,
+      "reason": "Arrows are stubs; one strikes through the step 3 and worked-example labels; step order depends only on the numbers."
+    },
+    {
+      "key": "claude/skeleton-v1/p07",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p07",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 51,
+      "imageCount": 0,
+      "types": {
+        "text": 22,
+        "rectangle": 15,
+        "arrow": 14
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4514,
+      "outputTokens": 2451,
+      "durationMs": 18354,
+      "png": "renders/claude/skeleton-v1/p07.png",
+      "legible": true,
+      "reason": "Snake timeline; most arrows land on the next box, years column gives order."
+    },
+    {
+      "key": "claude/skeleton-v1/p08",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p08",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 53,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "rectangle": 16,
+        "ellipse": 1,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 8
+      },
+      "chars": 4035,
+      "outputTokens": 2120,
+      "durationMs": 16748,
+      "png": "renders/claude/skeleton-v1/p08.png",
+      "legible": false,
+      "reason": "Bottom chain arrows run through box text, top-row stubs point at nothing, cause-to-box links are broken."
+    },
+    {
+      "key": "claude/skeleton-v1/p09",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p09",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 46,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "arrow": 11,
+        "line": 7,
+        "ellipse": 2,
+        "rectangle": 6
+      },
+      "arrows": 11,
+      "boundArrows": 5,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 10
+      },
+      "chars": 4282,
+      "outputTokens": 3421,
+      "durationMs": 33869,
+      "png": "renders/claude/skeleton-v1/p09.png",
+      "legible": true,
+      "reason": "Axes, curves, equilibria and step list are readable (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p10",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p10",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 62,
+      "imageCount": 0,
+      "types": {
+        "text": 25,
+        "rectangle": 9,
+        "ellipse": 4,
+        "arrow": 24
+      },
+      "arrows": 24,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 8,
+        "danglingArrows": 16
+      },
+      "chars": 5540,
+      "outputTokens": 4577,
+      "durationMs": 37656,
+      "png": "renders/claude/skeleton-v1/p10.png",
+      "legible": false,
+      "reason": "Circular flow collapsed: stub arrows between nodes, a label struck through, flows hard to follow (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p11",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 53,
+      "imageCount": 0,
+      "types": {
+        "text": 29,
+        "rectangle": 15,
+        "line": 2,
+        "arrow": 7
+      },
+      "arrows": 7,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 7
+      },
+      "chars": 3443,
+      "outputTokens": 3038,
+      "durationMs": 26203,
+      "png": "renders/claude/skeleton-v1/p11.png",
+      "legible": true,
+      "reason": "Lifelines and message arrows are free arrows with points, so they are fine (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p12",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "ellipse": 3,
+        "rectangle": 6,
+        "diamond": 2,
+        "arrow": 12
+      },
+      "arrows": 12,
+      "boundArrows": 12,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 7,
+        "danglingArrows": 12
+      },
+      "chars": 3256,
+      "outputTokens": 1691,
+      "durationMs": 33374,
+      "png": "renders/claude/skeleton-v1/p12.png",
+      "legible": false,
+      "reason": "Flowchart arrows are stubs or hang in empty space and labels overlap the diamond; the algorithm cannot be followed."
+    },
+    {
+      "key": "claude/skeleton-v1/p13",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 35,
+      "imageCount": 0,
+      "types": {
+        "text": 16,
+        "rectangle": 10,
+        "arrow": 9
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 9
+      },
+      "chars": 2683,
+      "outputTokens": 1403,
+      "durationMs": 23175,
+      "png": "renders/claude/skeleton-v1/p13.png",
+      "legible": false,
+      "reason": "Inheritance arrows are stubs on box corners labeled extends; no line links child to parent."
+    },
+    {
+      "key": "claude/skeleton-v1/p14",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p14",
+      "subject": "literature",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 31,
+      "imageCount": 0,
+      "types": {
+        "text": 12,
+        "rectangle": 10,
+        "arrow": 4,
+        "line": 5
+      },
+      "arrows": 4,
+      "boundArrows": 4,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 4
+      },
+      "chars": 2593,
+      "outputTokens": 2185,
+      "durationMs": 31148,
+      "png": "renders/claude/skeleton-v1/p14.png",
+      "legible": false,
+      "reason": "Pyramid reduced to long vertical lines and stub arrows with no stage-to-stage connectors (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p15",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 34,
+      "imageCount": 0,
+      "types": {
+        "text": 13,
+        "rectangle": 10,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 11
+      },
+      "chars": 2973,
+      "outputTokens": 1655,
+      "durationMs": 11718,
+      "png": "renders/claude/skeleton-v1/p15.png",
+      "legible": true,
+      "reason": "Rows read left to right; main arrows land, stray stubs under boxes are clutter only."
+    },
+    {
+      "key": "claude/skeleton-v1/p16",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "text": 21,
+        "rectangle": 9,
+        "diamond": 3,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 11
+      },
+      "chars": 3109,
+      "outputTokens": 1660,
+      "durationMs": 11454,
+      "png": "renders/claude/skeleton-v1/p16.png",
+      "legible": false,
+      "reason": "The 'no' branches of all three diamonds go to nothing, so the decision order is lost."
+    },
+    {
+      "key": "claude/skeleton-v1/p17",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p17",
+      "subject": "geography",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "ellipse": 2,
+        "rectangle": 7,
+        "arrow": 10
+      },
+      "arrows": 10,
+      "boundArrows": 10,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 10,
+        "danglingArrows": 10
+      },
+      "chars": 3087,
+      "outputTokens": 1628,
+      "durationMs": 11831,
+      "png": "renders/claude/skeleton-v1/p17.png",
+      "legible": false,
+      "reason": "Nodes scattered with no connectors, labels overlap nodes (judged from the contact sheet)."
+    },
+    {
+      "key": "claude/skeleton-v1/p18",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p18",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 36,
+      "imageCount": 0,
+      "types": {
+        "text": 13,
+        "ellipse": 1,
+        "rectangle": 11,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 11
+      },
+      "chars": 3249,
+      "outputTokens": 1718,
+      "durationMs": 13891,
+      "png": "renders/claude/skeleton-v1/p18.png",
+      "legible": false,
+      "reason": "Eight stub arrows pile up on the central ellipse and strike through its label; none reach an organelle box."
+    },
+    {
+      "key": "claude/skeleton-v1/p19",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p19",
+      "subject": "civics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 56,
+      "imageCount": 0,
+      "types": {
+        "text": 24,
+        "rectangle": 16,
+        "arrow": 15,
+        "line": 1
+      },
+      "arrows": 15,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 9
+      },
+      "chars": 5002,
+      "outputTokens": 4025,
+      "durationMs": 30995,
+      "png": "renders/claude/skeleton-v1/p19.png",
+      "legible": true,
+      "reason": "Branch boxes and the checks-and-balances rows with real arrows read well; only the top stubs are wasted."
+    },
+    {
+      "key": "claude/skeleton-v1/p20",
+      "model": "claude",
+      "pipeline": "skeleton-v1",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 51,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "ellipse": 1,
+        "rectangle": 16,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 15
+      },
+      "chars": 4425,
+      "outputTokens": 2308,
+      "durationMs": 16110,
+      "png": "renders/claude/skeleton-v1/p20.png",
+      "legible": false,
+      "reason": "Mind map without connectors: stub arrows overlap the center and branch labels, children are not tied to parents."
+    },
+    {
+      "key": "codex/mermaid/p01",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 29,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 10,
+        "text": 10
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 423,
+      "outputTokens": 146,
+      "durationMs": 15604,
+      "png": "renders/codex/mermaid/p01.png",
+      "legible": true,
+      "reason": "Single vertical chain, stage then detail; clean."
+    },
+    {
+      "key": "codex/mermaid/p02",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 9,
+        "text": 15
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 431,
+      "outputTokens": 196,
+      "durationMs": 19543,
+      "png": "renders/codex/mermaid/p02.png",
+      "legible": true,
+      "reason": "Cycle as a chain with a return edge; CO2/NADH/ATP only appear as edge labels."
+    },
+    {
+      "key": "codex/mermaid/p03",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 38,
+      "imageCount": 0,
+      "types": {
+        "arrow": 12,
+        "rectangle": 9,
+        "diamond": 2,
+        "text": 15
+      },
+      "arrows": 12,
+      "boundArrows": 12,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 567,
+      "outputTokens": 157,
+      "durationMs": 9091,
+      "png": "renders/codex/mermaid/p03.png",
+      "legible": true,
+      "reason": "Flowchart with two loops and clear yes/no labels."
+    },
+    {
+      "key": "codex/mermaid/p04",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "arrow": 12,
+        "rectangle": 13,
+        "text": 19
+      },
+      "arrows": 12,
+      "boundArrows": 12,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 585,
+      "outputTokens": 181,
+      "durationMs": 15097,
+      "png": "renders/codex/mermaid/p04.png",
+      "legible": true,
+      "reason": "Three clean columns."
+    },
+    {
+      "key": "codex/mermaid/p05",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p05",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 34,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 8,
+        "text": 17
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 5,
+        "danglingArrows": 0
+      },
+      "chars": 579,
+      "outputTokens": 215,
+      "durationMs": 8865,
+      "png": "renders/codex/mermaid/p05.png",
+      "legible": true,
+      "reason": "Edges cross once but labels sit on lines and no box is covered."
+    },
+    {
+      "key": "codex/mermaid/p06",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p06",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 45,
+      "imageCount": 0,
+      "types": {
+        "arrow": 15,
+        "rectangle": 15,
+        "text": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 662,
+      "outputTokens": 220,
+      "durationMs": 10570,
+      "png": "renders/codex/mermaid/p06.png",
+      "legible": true,
+      "reason": "Tall chain with two branches; readable."
+    },
+    {
+      "key": "codex/mermaid/p07",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p07",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 50,
+      "imageCount": 0,
+      "types": {
+        "arrow": 16,
+        "rectangle": 17,
+        "text": 17
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 963,
+      "outputTokens": 314,
+      "durationMs": 11880,
+      "png": "renders/codex/mermaid/p07.png",
+      "legible": true,
+      "reason": "Timeline as one tall chain of 18 boxes; narrow but readable."
+    },
+    {
+      "key": "codex/mermaid/p08",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p08",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 58,
+      "imageCount": 0,
+      "types": {
+        "arrow": 21,
+        "rectangle": 18,
+        "text": 19
+      },
+      "arrows": 21,
+      "boundArrows": 21,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 873,
+      "outputTokens": 255,
+      "durationMs": 14813,
+      "png": "renders/codex/mermaid/p08.png",
+      "legible": true,
+      "reason": "Causes feed a crisis chain; the one label sits on its edge."
+    },
+    {
+      "key": "codex/mermaid/p09",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p09",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 49,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 15,
+        "text": 16
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 533,
+      "outputTokens": 481,
+      "durationMs": 19031,
+      "png": "renders/codex/mermaid/p09.png",
+      "legible": false,
+      "reason": "Supply and demand became a node graph with edges that connect axes labels and curves; no graph, edges tangle through boxes."
+    },
+    {
+      "key": "codex/mermaid/p10",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p10",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 48,
+      "imageCount": 0,
+      "types": {
+        "arrow": 19,
+        "rectangle": 9,
+        "text": 20
+      },
+      "arrows": 19,
+      "boundArrows": 19,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 2,
+        "danglingArrows": 0
+      },
+      "chars": 613,
+      "outputTokens": 222,
+      "durationMs": 14106,
+      "png": "renders/codex/mermaid/p10.png",
+      "legible": false,
+      "reason": "Wide spaghetti of 13 curved edges, labels sit on top of other edges."
+    },
+    {
+      "key": "codex/mermaid/p11",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 40,
+      "imageCount": 0,
+      "types": {
+        "rectangle": 10,
+        "line": 2,
+        "arrow": 9,
+        "text": 19
+      },
+      "arrows": 9,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 9,
+        "danglingArrows": 7
+      },
+      "chars": 448,
+      "outputTokens": 171,
+      "durationMs": 11252,
+      "png": "renders/codex/mermaid/p11.png",
+      "legible": true,
+      "reason": "Native sequence diagram; participant names show literal quote marks, otherwise clean."
+    },
+    {
+      "key": "codex/mermaid/p12",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "arrow": 14,
+        "rectangle": 9,
+        "diamond": 3,
+        "text": 18
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 525,
+      "outputTokens": 192,
+      "durationMs": 19931,
+      "png": "renders/codex/mermaid/p12.png",
+      "legible": true,
+      "reason": "Flowchart with loops; two edge labels crowd each other near the bottom (minor)."
+    },
+    {
+      "key": "codex/mermaid/p13",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 29,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 10,
+        "text": 10
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 215,
+      "outputTokens": 92,
+      "durationMs": 12520,
+      "png": "renders/codex/mermaid/p13.png",
+      "legible": true,
+      "reason": "Clean tree."
+    },
+    {
+      "key": "codex/mermaid/p14",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p14",
+      "subject": "literature",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "arrow": 9,
+        "rectangle": 10,
+        "text": 14
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 3,
+        "danglingArrows": 0
+      },
+      "chars": 450,
+      "outputTokens": 240,
+      "durationMs": 13387,
+      "png": "renders/codex/mermaid/p14.png",
+      "legible": true,
+      "reason": "Plot stages as a chain with climax at the top; unusual order but readable."
+    },
+    {
+      "key": "codex/mermaid/p15",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "arrow": 14,
+        "rectangle": 15,
+        "text": 15
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 628,
+      "outputTokens": 299,
+      "durationMs": 16242,
+      "png": "renders/codex/mermaid/p15.png",
+      "legible": true,
+      "reason": "Very tall single chain; readable."
+    },
+    {
+      "key": "codex/mermaid/p16",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 56,
+      "imageCount": 0,
+      "types": {
+        "arrow": 18,
+        "rectangle": 15,
+        "diamond": 2,
+        "text": 21
+      },
+      "arrows": 18,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 723,
+      "outputTokens": 240,
+      "durationMs": 11167,
+      "png": "renders/codex/mermaid/p16.png",
+      "legible": true,
+      "reason": "Decision flowchart, three branches, clean."
+    },
+    {
+      "key": "codex/mermaid/p17",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p17",
+      "subject": "geography",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 42,
+      "imageCount": 0,
+      "types": {
+        "arrow": 16,
+        "rectangle": 13,
+        "text": 13
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 407,
+      "outputTokens": 147,
+      "durationMs": 8648,
+      "png": "renders/codex/mermaid/p17.png",
+      "legible": true,
+      "reason": "Cycle with long return edges; readable."
+    },
+    {
+      "key": "codex/mermaid/p18",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p18",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 59,
+      "imageCount": 0,
+      "types": {
+        "arrow": 19,
+        "rectangle": 20,
+        "text": 20
+      },
+      "arrows": 19,
+      "boundArrows": 19,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 1049,
+      "outputTokens": 297,
+      "durationMs": 16810,
+      "png": "renders/codex/mermaid/p18.png",
+      "legible": true,
+      "reason": "Clean tree but wide, so text is small at fit-to-width."
+    },
+    {
+      "key": "codex/mermaid/p19",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p19",
+      "subject": "civics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 47,
+      "imageCount": 0,
+      "types": {
+        "arrow": 17,
+        "rectangle": 12,
+        "text": 18
+      },
+      "arrows": 17,
+      "boundArrows": 17,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 2,
+        "danglingArrows": 0
+      },
+      "chars": 663,
+      "outputTokens": 185,
+      "durationMs": 13052,
+      "png": "renders/codex/mermaid/p19.png",
+      "legible": false,
+      "reason": "Tangled cross-branch edges, labels cut by lines, one label runs off the edge."
+    },
+    {
+      "key": "codex/mermaid/p20",
+      "model": "codex",
+      "pipeline": "mermaid",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 53,
+      "imageCount": 0,
+      "types": {
+        "arrow": 17,
+        "rectangle": 18,
+        "text": 18
+      },
+      "arrows": 17,
+      "boundArrows": 17,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 686,
+      "outputTokens": 190,
+      "durationMs": 13465,
+      "png": "renders/codex/mermaid/p20.png",
+      "legible": true,
+      "reason": "Clean tree but wide, so text is small at fit-to-width."
+    },
+    {
+      "key": "codex/skeleton/p01",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 10,
+        "arrow": 9
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3438,
+      "outputTokens": 1173,
+      "durationMs": 33715,
+      "png": "renders/codex/skeleton/p01.png",
+      "legible": true,
+      "reason": "Five stage boxes chained down, each with an attached description box; text fits."
+    },
+    {
+      "key": "codex/skeleton/p02",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 53,
+      "imageCount": 0,
+      "types": {
+        "text": 24,
+        "rectangle": 14,
+        "line": 1,
+        "arrow": 14
+      },
+      "arrows": 14,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 5
+      },
+      "chars": 4948,
+      "outputTokens": 1921,
+      "durationMs": 54394,
+      "png": "renders/codex/skeleton/p02.png",
+      "legible": true,
+      "reason": "Cycle of nine labeled molecules with attached arrows; NADH/FADH2/ATP side outputs hang off cycle edges, summary list in the middle is clear."
+    },
+    {
+      "key": "codex/skeleton/p03",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 22,
+        "rectangle": 8,
+        "diamond": 1,
+        "arrow": 8
+      },
+      "arrows": 8,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 3803,
+      "outputTokens": 1457,
+      "durationMs": 35029,
+      "png": "renders/codex/skeleton/p03.png",
+      "legible": true,
+      "reason": "Vertical flowchart with a decision diamond, yes/no loop and a worked-example column; the 'No' label sits slightly off its line, nothing overlaps."
+    },
+    {
+      "key": "codex/skeleton/p04",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 35,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "rectangle": 15
+      },
+      "arrows": 0,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3534,
+      "outputTokens": 1126,
+      "durationMs": 26896,
+      "png": "renders/codex/skeleton/p04.png",
+      "legible": true,
+      "reason": "Clean 3x4 comparison grid with row labels; no arrows needed and text fits every cell."
+    },
+    {
+      "key": "codex/skeleton/p05",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p05",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 24,
+        "line": 5,
+        "arrow": 6,
+        "rectangle": 8
+      },
+      "arrows": 6,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 6
+      },
+      "chars": 4097,
+      "outputTokens": 1543,
+      "durationMs": 42901,
+      "png": "renders/codex/skeleton/p05.png",
+      "legible": true,
+      "reason": "Incline, block and force vectors are labeled and readable; 'Friction fk' label touches the incline line but stays readable; side boxes fit."
+    },
+    {
+      "key": "codex/skeleton/p06",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p06",
+      "subject": "physics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 34,
+      "imageCount": 0,
+      "types": {
+        "text": 16,
+        "rectangle": 9,
+        "arrow": 8,
+        "line": 1
+      },
+      "arrows": 8,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3753,
+      "outputTokens": 1430,
+      "durationMs": 37993,
+      "png": "renders/codex/skeleton/p06.png",
+      "legible": true,
+      "reason": "Nine step boxes snake right, left, right with attached arrows; all formulas fit, exam tips below."
+    },
+    {
+      "key": "codex/skeleton/p07",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p07",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 45,
+      "imageCount": 0,
+      "types": {
+        "text": 16,
+        "rectangle": 15,
+        "arrow": 14
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4706,
+      "outputTokens": 1730,
+      "durationMs": 45178,
+      "png": "renders/codex/skeleton/p07.png",
+      "legible": true,
+      "reason": "Snake layout of 15 dated boxes with attached arrows in date order; text fits."
+    },
+    {
+      "key": "codex/skeleton/p08",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p08",
+      "subject": "history",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 51,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "rectangle": 16,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 1,
+        "danglingArrows": 0
+      },
+      "chars": 5262,
+      "outputTokens": 1855,
+      "durationMs": 47225,
+      "png": "renders/codex/skeleton/p08.png",
+      "legible": true,
+      "reason": "Four causes feed a tension box, then a trigger chain; every arrow attached, labels fit."
+    },
+    {
+      "key": "codex/skeleton/p09",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p09",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 50,
+      "imageCount": 0,
+      "types": {
+        "text": 26,
+        "arrow": 9,
+        "line": 7,
+        "rectangle": 8
+      },
+      "arrows": 9,
+      "boundArrows": 4,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 4
+      },
+      "chars": 4659,
+      "outputTokens": 1850,
+      "durationMs": 47915,
+      "png": "renders/codex/skeleton/p09.png",
+      "legible": true,
+      "reason": "Real axes with S, D1, D2, E1, E2 and dashed guides to P and Q; the only flaw is E1 and E2 labels sitting close to the curves."
+    },
+    {
+      "key": "codex/skeleton/p10",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p10",
+      "subject": "economics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 52,
+      "imageCount": 0,
+      "types": {
+        "text": 23,
+        "rectangle": 9,
+        "arrow": 20
+      },
+      "arrows": 20,
+      "boundArrows": 18,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 2
+      },
+      "chars": 5155,
+      "outputTokens": 1856,
+      "durationMs": 49969,
+      "png": "renders/codex/skeleton/p10.png",
+      "legible": true,
+      "reason": "Circular flow with 8 colored, labeled arrows and a legend; busy but labels sit on their own arrows and nothing collides."
+    },
+    {
+      "key": "codex/skeleton/p11",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 52,
+      "imageCount": 0,
+      "types": {
+        "text": 28,
+        "rectangle": 14,
+        "line": 3,
+        "arrow": 7
+      },
+      "arrows": 7,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 7
+      },
+      "chars": 4025,
+      "outputTokens": 1430,
+      "durationMs": 40150,
+      "png": "renders/codex/skeleton/p11.png",
+      "legible": true,
+      "reason": "Two lifelines, state boxes and seven labeled message arrows in order; slightly tilted arrows but all readable."
+    },
+    {
+      "key": "codex/skeleton/p12",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 7,
+        "diamond": 3,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 6,
+        "danglingArrows": 0
+      },
+      "chars": 3553,
+      "outputTokens": 1330,
+      "durationMs": 36633,
+      "png": "renders/codex/skeleton/p12.png",
+      "legible": true,
+      "reason": "Binary search flowchart with two diamonds, yes/no labels and a purple loop-back; loop lines run along the left edge but are followable."
+    },
+    {
+      "key": "codex/skeleton/p13",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 35,
+      "imageCount": 0,
+      "types": {
+        "text": 15,
+        "rectangle": 10,
+        "arrow": 10
+      },
+      "arrows": 10,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 1
+      },
+      "chars": 3387,
+      "outputTokens": 1189,
+      "durationMs": 33569,
+      "png": "renders/codex/skeleton/p13.png",
+      "legible": true,
+      "reason": "Three-level hierarchy with elbow arrows into parents; legend explains direction."
+    },
+    {
+      "key": "codex/skeleton/p14",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p14",
+      "subject": "literature",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 34,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 10,
+        "arrow": 5,
+        "line": 5
+      },
+      "arrows": 5,
+      "boundArrows": 4,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 1
+      },
+      "chars": 3111,
+      "outputTokens": 1163,
+      "durationMs": 27947,
+      "png": "renders/codex/skeleton/p14.png",
+      "legible": true,
+      "reason": "Five-step pyramid with climax at the top, detail box under each stage; arrows attached."
+    },
+    {
+      "key": "codex/skeleton/p15",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 15,
+        "rectangle": 12,
+        "arrow": 16
+      },
+      "arrows": 16,
+      "boundArrows": 16,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4337,
+      "outputTokens": 1690,
+      "durationMs": 40894,
+      "png": "renders/codex/skeleton/p15.png",
+      "legible": true,
+      "reason": "Two columns of six steps, arrows across and down; the arrow into the last row touches the final text line of step 5, still readable."
+    },
+    {
+      "key": "codex/skeleton/p16",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 39,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 9,
+        "diamond": 2,
+        "arrow": 10
+      },
+      "arrows": 10,
+      "boundArrows": 10,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 4,
+        "danglingArrows": 0
+      },
+      "chars": 3786,
+      "outputTokens": 1413,
+      "durationMs": 38686,
+      "png": "renders/codex/skeleton/p16.png",
+      "legible": true,
+      "reason": "Quadratic flowchart with two diamonds, yes/no labels and three branches; all text fits."
+    },
+    {
+      "key": "codex/skeleton/p17",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p17",
+      "subject": "geography",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 44,
+      "imageCount": 0,
+      "types": {
+        "text": 18,
+        "rectangle": 11,
+        "ellipse": 1,
+        "arrow": 14
+      },
+      "arrows": 14,
+      "boundArrows": 14,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 4,
+        "danglingArrows": 0
+      },
+      "chars": 4150,
+      "outputTokens": 1677,
+      "durationMs": 45318,
+      "png": "renders/codex/skeleton/p17.png",
+      "legible": true,
+      "reason": "Water-cycle loop with attached labeled arrows; the 'Root uptake' label floats near a long elbow line but is clear."
+    },
+    {
+      "key": "codex/skeleton/p18",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p18",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 30,
+      "imageCount": 0,
+      "types": {
+        "text": 12,
+        "rectangle": 8,
+        "ellipse": 1,
+        "arrow": 8,
+        "line": 1
+      },
+      "arrows": 8,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3291,
+      "outputTokens": 1170,
+      "durationMs": 30104,
+      "png": "renders/codex/skeleton/p18.png",
+      "legible": true,
+      "reason": "Central ellipse with eight organelle boxes, all arrows attached; glossary below."
+    },
+    {
+      "key": "codex/skeleton/p19",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p19",
+      "subject": "civics",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 22,
+        "rectangle": 9,
+        "line": 6,
+        "arrow": 6
+      },
+      "arrows": 6,
+      "boundArrows": 6,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 4525,
+      "outputTokens": 1800,
+      "durationMs": 43693,
+      "png": "renders/codex/skeleton/p19.png",
+      "legible": true,
+      "reason": "Three branches with sub-boxes and colored check arrows; explanatory text blocks sit beside arrows instead of on them, so no overlap."
+    },
+    {
+      "key": "codex/skeleton/p20",
+      "model": "codex",
+      "pipeline": "skeleton",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 48,
+      "imageCount": 0,
+      "types": {
+        "text": 17,
+        "rectangle": 16,
+        "arrow": 15
+      },
+      "arrows": 15,
+      "boundArrows": 15,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 5254,
+      "outputTokens": 1881,
+      "durationMs": 46485,
+      "png": "renders/codex/skeleton/p20.png",
+      "legible": true,
+      "reason": "Root with five technique branches each two steps deep, colored arrows attached; text fits."
+    },
+    {
+      "key": "codex/skeleton-v1/p01",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p01",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 33,
+      "imageCount": 0,
+      "types": {
+        "text": 14,
+        "rectangle": 10,
+        "arrow": 9
+      },
+      "arrows": 9,
+      "boundArrows": 9,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 4
+      },
+      "chars": 3235,
+      "outputTokens": 1065,
+      "durationMs": 26482,
+      "png": "renders/codex/skeleton-v1/p01.png",
+      "legible": true,
+      "reason": "Stage to description links read fine; stub arrows below boxes are clutter."
+    },
+    {
+      "key": "codex/skeleton-v1/p02",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p02",
+      "subject": "biology",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 43,
+      "imageCount": 0,
+      "types": {
+        "text": 23,
+        "rectangle": 10,
+        "arrow": 9,
+        "line": 1
+      },
+      "arrows": 9,
+      "boundArrows": 8,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 9
+      },
+      "chars": 3909,
+      "outputTokens": 1519,
+      "durationMs": 43116,
+      "png": "renders/codex/skeleton-v1/p02.png",
+      "legible": false,
+      "reason": "Arrows are stubs floating beside the molecules and one overlaps a label; cycle order unclear."
+    },
+    {
+      "key": "codex/skeleton-v1/p03",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p03",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 38,
+      "imageCount": 0,
+      "types": {
+        "text": 16,
+        "rectangle": 9,
+        "diamond": 1,
+        "ellipse": 1,
+        "arrow": 11
+      },
+      "arrows": 11,
+      "boundArrows": 11,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 2,
+        "danglingArrows": 11
+      },
+      "chars": 3391,
+      "outputTokens": 1298,
+      "durationMs": 40907,
+      "png": "renders/codex/skeleton-v1/p03.png",
+      "legible": false,
+      "reason": "Step arrows float under the boxes, flow into the decision diamond is ambiguous."
+    },
+    {
+      "key": "codex/skeleton-v1/p04",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p04",
+      "subject": "chemistry",
+      "status": "ok",
+      "detail": "",
+      "elementCount": 40,
+      "imageCount": 0,
+      "types": {
+        "text": 20,
+        "rectangle": 15,
+        "line": 5
+      },
+      "arrows": 0,
+      "boundArrows": 0,
+      "lint": {
+        "overlaps": 0,
+        "textOverflow": 0,
+        "danglingArrows": 0
+      },
+      "chars": 3834,
+      "outputTokens": 1235,
+      "durationMs": 44633,
+      "png": "renders/codex/skeleton-v1/p04.png",
+      "legible": true,
+      "reason": "Comparison grid with row labels; no arrows needed."
+    },
+    {
+      "key": "codex/skeleton-v1/p05",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p05",
+      "subject": "physics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p06",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p06",
+      "subject": "physics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p07",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p07",
+      "subject": "history",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p08",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p08",
+      "subject": "history",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p09",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p09",
+      "subject": "economics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p10",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p10",
+      "subject": "economics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p11",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p11",
+      "subject": "computer science",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p12",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p12",
+      "subject": "computer science",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p13",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p13",
+      "subject": "computer science",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p14",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p14",
+      "subject": "literature",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p15",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p15",
+      "subject": "mathematics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p16",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p16",
+      "subject": "mathematics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p17",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p17",
+      "subject": "geography",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p18",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p18",
+      "subject": "biology",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p19",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p19",
+      "subject": "civics",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    },
+    {
+      "key": "codex/skeleton-v1/p20",
+      "model": "codex",
+      "pipeline": "skeleton-v1",
+      "id": "p20",
+      "subject": "study skills",
+      "status": "generation_failed",
+      "detail": "no cached output",
+      "chars": 0
+    }
+  ]
+}

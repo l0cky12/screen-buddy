@@ -1,0 +1,12 @@
+```mermaid
+flowchart TD
+  A["Animal"] --> M["Mammal"]
+  A --> B["Bird"]
+  A --> R["Reptile"]
+  M --> M1["Dog"]
+  M --> M2["Cat"]
+  B --> B1["Eagle"]
+  B --> B2["Penguin"]
+  R --> R1["Snake"]
+  R --> R2["Lizard"]
+```

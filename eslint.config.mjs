@@ -12,6 +12,7 @@ export default defineConfig([
     "**/next-env.d.ts",
     "apps/web/public/sw.js",
     ".audit/**",
+    "spikes/**",
     "coverage/**",
     "playwright-report/**",
     "test-results/**",

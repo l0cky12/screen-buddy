@@ -1,0 +1,26 @@
+```mermaid
+flowchart TD
+  CON["US Constitution"]
+  CON --> LEG["Legislative Branch<br/>Makes laws"]
+  CON --> EXE["Executive Branch<br/>Enforces laws"]
+  CON --> JUD["Judicial Branch<br/>Interprets laws"]
+
+  LEG --> CG["Congress"]
+  CG --> SEN["Senate<br/>100 members"]
+  CG --> HOU["House of Representatives<br/>435 voting members"]
+
+  EXE --> PRE["President"]
+  EXE --> VP["Vice President"]
+  EXE --> CAB["Cabinet and federal agencies"]
+
+  JUD --> SC["Supreme Court<br/>9 justices"]
+  JUD --> AC["Courts of Appeals"]
+  JUD --> DC["District Courts"]
+
+  LEG -.->|"Overrides vetoes, impeaches, controls funding"| EXE
+  EXE -.->|"Vetoes bills, calls special sessions"| LEG
+  LEG -.->|"Senate confirms judges, Congress can impeach"| JUD
+  JUD -.->|"Can rule laws unconstitutional"| LEG
+  EXE -.->|"Nominates judges, grants pardons"| JUD
+  JUD -.->|"Can rule executive acts unconstitutional"| EXE
+```

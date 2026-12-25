@@ -1,0 +1,17 @@
+```mermaid
+flowchart LR
+  A["1. Exposition<br/>Setting, characters, conflict introduced"] -->|"tension begins"| B["2. Rising Action<br/>Complications build"]
+  B -->|"tension rises"| C["3. Climax<br/>Turning point"]
+  C -->|"tension falls"| D["4. Falling Action<br/>Consequences unfold"]
+  D -->|"conflict ends"| E["5. Resolution<br/>Outcome is settled"]
+
+  A --- A1["Montagues and Capulets brawl in Verona"]
+  B --- B1["Romeo and Juliet meet at Capulet feast"]
+  B1 --> B2["They marry in secret"]
+  C --- C1["Tybalt kills Mercutio"]
+  C1 --> C2["Romeo kills Tybalt and is banished"]
+  D --- D1["Juliet takes potion to fake death"]
+  D1 --> D2["Friar's letter never reaches Romeo"]
+  E --- E1["Romeo and Juliet die in the tomb"]
+  E1 --> E2["The feuding families make peace"]
+```

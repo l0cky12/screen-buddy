@@ -53,6 +53,18 @@ pub fn open_main(app: &AppHandle) -> Result<(), AppError> {
     Ok(())
 }
 
+/// The windows `create_all` opens. They are hidden rather than closed; any other
+/// window, such as the setup wizard, closes normally.
+pub fn keeps_app_running(label: &str) -> bool {
+    matches!(label, MAIN | PILL | OVERLAY)
+}
+
+/// Hides the Buddy window. It keeps its lesson, but should not go on reading aloud.
+pub fn hide_main(app: &AppHandle) -> Result<(), AppError> {
+    get(app, MAIN)?.hide()?;
+    Ok(app.emit_to(MAIN, MAIN_CLOSED_EVENT, ())?)
+}
+
 /// The app runs for as long as the Buddy window or the pill is open. Closing one
 /// of them only hides it while the other is there to bring it back. Returns
 /// `false` when `label` was the last one, so the caller lets the app quit.
@@ -71,11 +83,7 @@ pub fn hide_instead_of_closing(app: &AppHandle, label: &str) -> bool {
     let hidden = if closing == PILL {
         panel::set_visible(app, false)
     } else {
-        // The window keeps its lesson, but it should not go on reading aloud.
-        get(app, MAIN).and_then(|window| {
-            window.hide()?;
-            Ok(app.emit_to(MAIN, MAIN_CLOSED_EVENT, ())?)
-        })
+        hide_main(app)
     };
     if let Err(error) = hidden {
         eprintln!("screen-buddy: could not hide the {closing} window: {error}");

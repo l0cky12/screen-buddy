@@ -1,0 +1,36 @@
+```json
+[
+  {"type":"text","x":380,"y":10,"text":"How to Solve a Quadratic Equation","fontSize":28},
+
+  {"type":"rectangle","id":"start","x":80,"y":70,"width":340,"height":70,"label":{"text":"Write as ax² + bx + c = 0"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+
+  {"type":"diamond","id":"q1","x":110,"y":210,"width":280,"height":140,"label":{"text":"Is b = 0?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"diamond","id":"q2","x":110,"y":420,"width":280,"height":140,"label":{"text":"Factors easily?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+  {"type":"diamond","id":"q3","x":110,"y":630,"width":280,"height":140,"label":{"text":"a = 1 and b even?"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"r1","x":520,"y":240,"width":280,"height":80,"label":{"text":"Use square roots"},"backgroundColor":"#d0bfff","fillStyle":"solid"},
+  {"type":"rectangle","id":"r2","x":520,"y":450,"width":280,"height":80,"label":{"text":"Factor"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"r3","x":520,"y":660,"width":280,"height":80,"label":{"text":"Complete the square"},"backgroundColor":"#ffd8a8","fillStyle":"solid"},
+  {"type":"rectangle","id":"r4","x":110,"y":860,"width":280,"height":80,"label":{"text":"Quadratic formula"},"backgroundColor":"#ffc9c9","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"s1","x":920,"y":240,"width":400,"height":80,"label":{"text":"x² = -c/a, then x = ±√(-c/a)"}},
+  {"type":"rectangle","id":"s2","x":920,"y":450,"width":400,"height":80,"label":{"text":"Set each factor equal to 0"}},
+  {"type":"rectangle","id":"s3","x":920,"y":660,"width":400,"height":80,"label":{"text":"(x + b/2)² = (b/2)² - c"}},
+  {"type":"rectangle","id":"s4","x":520,"y":860,"width":400,"height":80,"label":{"text":"x = (-b ± √(b² - 4ac)) / (2a)"}},
+
+  {"type":"text","x":980,"y":850,"text":"Discriminant D = b² - 4ac\nD > 0: two real solutions\nD = 0: one real solution\nD < 0: no real solutions","fontSize":20},
+  {"type":"text","x":520,"y":80,"text":"The formula works for every quadratic.\nCompleting the square also gives vertex form.","fontSize":20},
+
+  {"type":"arrow","x":250,"y":140,"start":{"id":"start"},"end":{"id":"q1"}},
+  {"type":"arrow","x":390,"y":280,"start":{"id":"q1"},"end":{"id":"r1"},"label":{"text":"yes"}},
+  {"type":"arrow","x":250,"y":350,"start":{"id":"q1"},"end":{"id":"q2"},"label":{"text":"no"}},
+  {"type":"arrow","x":390,"y":490,"start":{"id":"q2"},"end":{"id":"r2"},"label":{"text":"yes"}},
+  {"type":"arrow","x":250,"y":560,"start":{"id":"q2"},"end":{"id":"q3"},"label":{"text":"no"}},
+  {"type":"arrow","x":390,"y":700,"start":{"id":"q3"},"end":{"id":"r3"},"label":{"text":"yes"}},
+  {"type":"arrow","x":250,"y":770,"start":{"id":"q3"},"end":{"id":"r4"},"label":{"text":"no"}},
+  {"type":"arrow","x":800,"y":280,"start":{"id":"r1"},"end":{"id":"s1"}},
+  {"type":"arrow","x":800,"y":490,"start":{"id":"r2"},"end":{"id":"s2"}},
+  {"type":"arrow","x":800,"y":700,"start":{"id":"r3"},"end":{"id":"s3"}},
+  {"type":"arrow","x":390,"y":900,"start":{"id":"r4"},"end":{"id":"s4"}}
+]
+```

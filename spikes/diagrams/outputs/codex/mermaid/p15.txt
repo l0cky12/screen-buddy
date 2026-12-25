@@ -1,0 +1,17 @@
+```mermaid
+flowchart TD
+  A["Proof by Mathematical Induction"] --> B["Step 1: State the proposition"]
+  B --> C["P(n): 1 + ... + n = n(n+1)/2"]
+  C --> D["Step 2: Verify the base case"]
+  D --> E["n = 1: 1 = 1(1+1)/2"]
+  E --> F["Step 3: Assume P(k) is true"]
+  F --> G["1 + ... + k = k(k+1)/2"]
+  G --> H["Step 4: Prove P(k+1)"]
+  H --> I["Add k+1 to both sides"]
+  I --> J["1 + ... + k + (k+1)<br/>= k(k+1)/2 + (k+1)"]
+  J --> K["Factor out k+1"]
+  K --> L["= (k+1)(k+2)/2"]
+  L --> M["Therefore P(k+1) holds"]
+  M --> N["Step 5: Conclude by induction"]
+  N --> O["1 + ... + n = n(n+1)/2<br/>for every positive integer n"]
+```

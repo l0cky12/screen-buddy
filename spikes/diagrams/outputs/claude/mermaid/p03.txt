@@ -1,0 +1,21 @@
+```mermaid
+flowchart TD
+  A["Write the unbalanced equation"] --> B["Check that all formulas are correct"]
+  B --> C["List every element on both sides"]
+  C --> D["Count atoms of each element"]
+  D --> E{"Do atoms match on both sides?"}
+  E -->|"no"| F["Pick an unbalanced element"]
+  F --> G["Leave H, O and lone elements last"]
+  G --> H["Add a coefficient before a formula"]
+  H --> I["Never change the subscripts"]
+  I --> J["Recount all atoms"]
+  J --> E
+  E -->|"yes"| K{"Any fractional coefficients?"}
+  K -->|"yes"| L["Multiply all coefficients by the denominator"]
+  L --> M{"Are coefficients in lowest ratio?"}
+  K -->|"no"| M
+  M -->|"no"| N["Divide all by the common factor"]
+  N --> O["Final check: atoms match on both sides"]
+  M -->|"yes"| O
+  O --> P["Balanced equation"]
+```

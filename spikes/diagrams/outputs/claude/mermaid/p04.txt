@@ -1,0 +1,22 @@
+```mermaid
+flowchart TD
+  A["Chemical bonds"]
+  A --> B["Ionic bond"]
+  A --> C["Covalent bond"]
+  A --> D["Metallic bond"]
+
+  B -->|"how it forms"| B1["Electrons transfer from metal to nonmetal"]
+  B1 -->|"particles"| B2["Positive and negative ions"]
+  B2 -->|"held by"| B3["Attraction between opposite ions"]
+  B3 -->|"example"| B4["Sodium chloride, NaCl"]
+
+  C -->|"how it forms"| C1["Nonmetal atoms share electron pairs"]
+  C1 -->|"particles"| C2["Atoms and shared electron pairs"]
+  C2 -->|"held by"| C3["Attraction of nuclei to shared electrons"]
+  C3 -->|"example"| C4["Water, H2O"]
+
+  D -->|"how it forms"| D1["Metal atoms release outer electrons"]
+  D1 -->|"particles"| D2["Positive metal ions and delocalized electrons"]
+  D2 -->|"held by"| D3["Attraction of ions to electron sea"]
+  D3 -->|"example"| D4["Copper, Cu"]
+```

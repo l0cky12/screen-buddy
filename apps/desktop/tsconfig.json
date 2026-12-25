@@ -1,7 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "types": ["dom-speech-recognition", "vite/client", "node"]
+    "types": ["dom-speech-recognition", "vite/client", "node"],
+    "allowImportingTsExtensions": true
   },
   "include": ["src", "vite.config.ts"]
 }

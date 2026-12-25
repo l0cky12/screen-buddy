@@ -1,0 +1,12 @@
+```mermaid
+flowchart TD
+  A["Prophase"] --> B["Chromosomes condense and spindle fibers form"]
+  B --> C["Metaphase"]
+  C --> D["Chromosomes align at the cell equator"]
+  D --> E["Anaphase"]
+  E --> F["Sister chromatids separate toward opposite poles"]
+  F --> G["Telophase"]
+  G --> H["Nuclear membranes reform and chromosomes decondense"]
+  H --> I["Cytokinesis"]
+  I --> J["Cytoplasm divides into two daughter cells"]
+```

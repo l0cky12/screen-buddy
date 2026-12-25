@@ -1,0 +1,38 @@
+{
+  "provider": "codex",
+  "scenario": "rate-limited",
+  "cliVersion": "codex-cli 0.180.0",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI against a local stub that returns HTTP 429 (codex body shape)",
+  "invocation": {
+    "program": "codex",
+    "args": [
+      "exec",
+      "-c",
+      "model_providers.sbstub={name=\"sbstub\",base_url=\"{STUB_URL}/v1\",wire_api=\"responses\",requires_openai_auth=true}",
+      "-c",
+      "model_provider=sbstub",
+      "--json",
+      "--skip-git-repo-check",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--sandbox",
+      "read-only",
+      "-"
+    ],
+    "stdinChars": 253,
+    "envRemove": ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"],
+    "env": {
+      "CODEX_HOME": "C:/sb-spike/fx-work/profiles/codex"
+    },
+    "files": []
+  },
+  "stubRequests": ["GET /v1/models", "GET /v1/models", "GET /v1/models", "POST /v1/responses"],
+  "exitCode": 1,
+  "spawnFailed": null,
+  "durationMs": 1323,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2aa9a-f3cf-7b53-857d-677bb02be9d2\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:30 PM.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:30 PM.\"}}\n",
+  "stderr": "2026-12-25T00:30:11.369656Z ERROR codex_models_manager::manager: failed to refresh available models: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:30 PM.\n2026-12-25T00:30:11.426133Z ERROR codex_models_manager::manager: failed to refresh available models: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:30 PM.\n2026-12-25T00:30:11.432705Z ERROR codex_models_manager::manager: failed to refresh available models: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 7:30 PM.\nWARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n"
+}

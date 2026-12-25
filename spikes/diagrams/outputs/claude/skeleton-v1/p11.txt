@@ -1,0 +1,41 @@
+```json
+[
+  {"type":"text","x":440,"y":10,"text":"TCP Handshake and Connection Teardown","fontSize":28},
+  {"type":"rectangle","id":"client","x":310,"y":60,"width":180,"height":60,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Client"}},
+  {"type":"rectangle","id":"server","x":910,"y":60,"width":180,"height":60,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Server"}},
+  {"type":"line","x":400,"y":120,"points":[[0,0],[0,800]]},
+  {"type":"line","x":1000,"y":120,"points":[[0,0],[0,800]]},
+
+  {"type":"rectangle","id":"c1","x":60,"y":120,"width":200,"height":60,"label":{"text":"CLOSED"}},
+  {"type":"rectangle","id":"c2","x":60,"y":240,"width":200,"height":60,"label":{"text":"SYN-SENT"}},
+  {"type":"rectangle","id":"c3","x":60,"y":360,"width":200,"height":60,"backgroundColor":"#fff3bf","fillStyle":"solid","label":{"text":"ESTABLISHED"}},
+  {"type":"rectangle","id":"c4","x":60,"y":480,"width":200,"height":60,"label":{"text":"FIN-WAIT-1"}},
+  {"type":"rectangle","id":"c5","x":60,"y":600,"width":200,"height":60,"label":{"text":"FIN-WAIT-2"}},
+  {"type":"rectangle","id":"c6","x":60,"y":720,"width":200,"height":60,"label":{"text":"TIME-WAIT"}},
+  {"type":"rectangle","id":"c7","x":60,"y":840,"width":200,"height":60,"label":{"text":"CLOSED"}},
+  {"type":"text","x":95,"y":798,"text":"Wait 2 x MSL","fontSize":18},
+
+  {"type":"rectangle","id":"s1","x":1140,"y":120,"width":200,"height":60,"label":{"text":"LISTEN"}},
+  {"type":"rectangle","id":"s2","x":1140,"y":240,"width":200,"height":60,"label":{"text":"SYN-RECEIVED"}},
+  {"type":"rectangle","id":"s3","x":1140,"y":390,"width":200,"height":60,"backgroundColor":"#fff3bf","fillStyle":"solid","label":{"text":"ESTABLISHED"}},
+  {"type":"rectangle","id":"s4","x":1140,"y":520,"width":200,"height":60,"label":{"text":"CLOSE-WAIT"}},
+  {"type":"rectangle","id":"s5","x":1140,"y":650,"width":200,"height":60,"label":{"text":"LAST-ACK"}},
+  {"type":"rectangle","id":"s6","x":1140,"y":780,"width":200,"height":60,"label":{"text":"CLOSED"}},
+
+  {"type":"text","x":575,"y":150,"text":"1. Three-way handshake","fontSize":22,"strokeColor":"#1971c2"},
+  {"type":"arrow","x":400,"y":210,"points":[[0,0],[600,40]],"strokeColor":"#1971c2","label":{"text":"SYN, seq = x"}},
+  {"type":"arrow","x":1000,"y":290,"points":[[0,0],[-600,40]],"strokeColor":"#1971c2","label":{"text":"SYN + ACK, seq = y, ack = x+1"}},
+  {"type":"arrow","x":400,"y":360,"points":[[0,0],[600,40]],"strokeColor":"#1971c2","label":{"text":"ACK, seq = x+1, ack = y+1"}},
+
+  {"type":"text","x":570,"y":415,"text":"2. Data flows both ways","fontSize":22,"strokeColor":"#2f9e44"},
+
+  {"type":"text","x":570,"y":455,"text":"3. Connection teardown","fontSize":22,"strokeColor":"#e03131"},
+  {"type":"arrow","x":400,"y":495,"points":[[0,0],[600,40]],"strokeColor":"#e03131","label":{"text":"FIN, seq = u"}},
+  {"type":"arrow","x":1000,"y":565,"points":[[0,0],[-600,40]],"strokeColor":"#e03131","label":{"text":"ACK, ack = u+1"}},
+  {"type":"text","x":545,"y":620,"text":"Server may still send remaining data","fontSize":18},
+  {"type":"arrow","x":1000,"y":665,"points":[[0,0],[-600,40]],"strokeColor":"#e03131","label":{"text":"FIN, seq = v"}},
+  {"type":"arrow","x":400,"y":750,"points":[[0,0],[600,40]],"strokeColor":"#e03131","label":{"text":"ACK, seq = u+1, ack = v+1"}},
+
+  {"type":"text","x":470,"y":850,"text":"Side boxes show the TCP state at each end. Time runs down.","fontSize":16}
+]
+```

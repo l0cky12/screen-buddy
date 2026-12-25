@@ -1,0 +1,25 @@
+```mermaid
+flowchart TD
+  A["Long-term causes of World War I"]
+  A --> B["Militarism"]
+  A --> C["Alliances"]
+  A --> D["Imperialism"]
+  A --> E["Nationalism"]
+  B --> F["Arms races and military expansion"]
+  C --> G["Europe divided into rival blocs"]
+  D --> H["Competition for colonies and resources"]
+  E --> I["Ethnic tensions and Balkan independence movements"]
+  F --> J["Rising tensions across Europe"]
+  G --> J
+  H --> J
+  I --> J
+  I --> K["Archduke Franz Ferdinand assassinated<br/>28 June 1914"]
+  J --> L["July Crisis"]
+  K -->|"Triggers"| L
+  L --> M["Austria-Hungary declares war on Serbia<br/>28 July 1914"]
+  M --> N["Russia mobilizes to support Serbia"]
+  N --> O["Germany declares war on Russia and France"]
+  O --> P["Germany invades neutral Belgium"]
+  P --> Q["Britain declares war on Germany"]
+  Q --> R["Widespread European war<br/>August 1914"]
+```

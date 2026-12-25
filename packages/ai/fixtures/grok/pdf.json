@@ -1,0 +1,54 @@
+{
+  "provider": "grok",
+  "scenario": "pdf",
+  "cliVersion": "grok 1.0.98 (11c359439e88) [stable]",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "grok",
+    "args": [
+      "--prompt-json",
+      "[{\"type\":\"resource_link\",\"uri\":\"file:///C:/sb-spike/fx-work/grok-pdf/attachment-1.pdf\",\"name\":\"attachment-1.pdf\",\"mimeType\":\"application/pdf\"},{\"type\":\"text\",\"text\":\"Answer the quiz question in this PDF in one sentence.\"}]",
+      "--output-format",
+      "stream-json",
+      "--system-prompt-file",
+      "system.txt",
+      "--tools",
+      "read_file",
+      "--no-memory",
+      "--no-subagents",
+      "--disable-web-search",
+      "--max-turns",
+      "6"
+    ],
+    "stdinChars": null,
+    "envRemove": [
+      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
+      "GROK_CLI_CHAT_PROXY_BASE_URL",
+      "GROK_MODELS_BASE_URL"
+    ],
+    "env": {
+      "GROK_HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "HOME": "C:/sb-spike/fx-work/profiles/grok",
+      "USERPROFILE": "C:/sb-spike/fx-work/profiles/grok"
+    },
+    "files": [
+      {
+        "name": "system.txt",
+        "bytes": 180
+      },
+      {
+        "name": "attachment-1.pdf",
+        "bytes": 663
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 6059,
+  "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"apiKeySource\":\"login\",\"cwd\":\"C:\\\\sb-spike\\\\fx-work\\\\grok-pdf\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"model\":\"grok-4.7\",\"permissionMode\":\"default\"}\n{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Answer the quiz question in this PDF in one sentence.\"}]},\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\"}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\"I need to answer a quiz\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158667739}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" question from the attached\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158667819}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" PDF in one sentence.\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158667851}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\"\\n\\nThe quiz asks what\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158668930}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" molecule mitochondria\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158669023}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" produce during cellular\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158669052}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" respiration. The answer\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158669097}\n{\"type\":\"thinking\",\"subtype\":\"delta\",\"text\":\" is ATP.\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158669141}\n{\"type\":\"thinking\",\"subtype\":\"completed\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"timestamp_ms\":1798158669976}\n{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Mitochondria produce ATP (adenosine triphosphate), the molecule cells use for energy.\"}]},\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":3763,\"duration_api_ms\":3763,\"is_error\":false,\"result\":\"Mitochondria produce ATP (adenosine triphosphate), the molecule cells use for energy.\",\"session_id\":\"01a2aa9b-c7a1-7d71-9415-b87cd71af68a\",\"request_id\":\"a213ce09-ef15-432d-8319-0283a3308f77\",\"usage\":{\"inputTokens\":4532,\"outputTokens\":290,\"cacheReadTokens\":1152,\"cacheWriteTokens\":0,\"reasoningTokens\":272}}\n",
+  "stderr": ""
+}

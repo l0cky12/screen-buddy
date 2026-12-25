@@ -1,0 +1,53 @@
+```json
+[
+  {"type":"text","x":300,"y":30,"text":"Supply and Demand: An Increase in Demand","fontSize":28},
+
+  {"type":"arrow","x":120,"y":800,"points":[[0,0],[0,-680]]},
+  {"type":"arrow","x":120,"y":800,"points":[[0,0],[730,0]]},
+  {"type":"text","x":95,"y":85,"text":"Price","fontSize":20},
+  {"type":"text","x":770,"y":815,"text":"Quantity","fontSize":20},
+
+  {"type":"line","x":200,"y":720,"points":[[0,0],[520,-520]],"strokeColor":"#2f9e44","strokeWidth":3},
+  {"type":"line","x":200,"y":280,"points":[[0,0],[440,440]],"strokeColor":"#1971c2","strokeWidth":3},
+  {"type":"line","x":320,"y":200,"points":[[0,0],[460,460]],"strokeColor":"#e03131","strokeWidth":3},
+  {"type":"text","x":730,"y":180,"text":"S (supply)","fontSize":20,"strokeColor":"#2f9e44"},
+  {"type":"text","x":650,"y":715,"text":"D1 (original)","fontSize":20,"strokeColor":"#1971c2"},
+  {"type":"text","x":790,"y":655,"text":"D2 (new)","fontSize":20,"strokeColor":"#e03131"},
+
+  {"type":"line","x":120,"y":500,"points":[[0,0],[300,0]],"strokeColor":"#868e96","strokeStyle":"dashed"},
+  {"type":"line","x":420,"y":500,"points":[[0,0],[0,300]],"strokeColor":"#868e96","strokeStyle":"dashed"},
+  {"type":"line","x":120,"y":400,"points":[[0,0],[400,0]],"strokeColor":"#868e96","strokeStyle":"dashed"},
+  {"type":"line","x":520,"y":400,"points":[[0,0],[0,400]],"strokeColor":"#868e96","strokeStyle":"dashed"},
+
+  {"type":"ellipse","id":"e1","x":412,"y":492,"width":16,"height":16,"backgroundColor":"#1971c2","fillStyle":"solid"},
+  {"type":"ellipse","id":"e2","x":512,"y":392,"width":16,"height":16,"backgroundColor":"#e03131","fillStyle":"solid"},
+  {"type":"text","x":408,"y":450,"text":"E1","fontSize":20,"strokeColor":"#1971c2"},
+  {"type":"text","x":508,"y":350,"text":"E2","fontSize":20,"strokeColor":"#e03131"},
+
+  {"type":"text","x":80,"y":488,"text":"P1","fontSize":20,"strokeColor":"#1971c2"},
+  {"type":"text","x":80,"y":388,"text":"P2","fontSize":20,"strokeColor":"#e03131"},
+  {"type":"text","x":408,"y":815,"text":"Q1","fontSize":20,"strokeColor":"#1971c2"},
+  {"type":"text","x":508,"y":815,"text":"Q2","fontSize":20,"strokeColor":"#e03131"},
+
+  {"type":"arrow","x":250,"y":320,"points":[[0,0],[180,0]],"strokeColor":"#e8590c"},
+  {"type":"text","x":255,"y":290,"text":"Demand increases","fontSize":16,"strokeColor":"#e8590c"},
+  {"type":"arrow","x":570,"y":640,"points":[[0,0],[180,0]],"strokeColor":"#e8590c"},
+  {"type":"arrow","x":150,"y":490,"points":[[0,0],[0,-80]],"strokeColor":"#e8590c"},
+  {"type":"arrow","x":430,"y":780,"points":[[0,0],[80,0]],"strokeColor":"#e8590c"},
+
+  {"type":"rectangle","id":"s1","x":960,"y":110,"width":420,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"1. Start at E1: price P1, quantity Q1"}},
+  {"type":"rectangle","id":"s2","x":960,"y":240,"width":420,"height":70,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"2. Demand shifts right: D1 to D2"}},
+  {"type":"rectangle","id":"s3","x":960,"y":370,"width":420,"height":70,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"3. At P1 there is a shortage"}},
+  {"type":"rectangle","id":"s4","x":960,"y":500,"width":420,"height":70,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"4. Price rises along supply curve S"}},
+  {"type":"rectangle","id":"s5","x":960,"y":630,"width":420,"height":70,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"5. New equilibrium E2: P2 and Q2"}},
+  {"type":"rectangle","id":"s6","x":960,"y":760,"width":420,"height":70,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Result: price and quantity both rise"}},
+
+  {"type":"arrow","x":1170,"y":180,"points":[[0,0],[0,60]],"start":{"id":"s1"},"end":{"id":"s2"}},
+  {"type":"arrow","x":1170,"y":310,"points":[[0,0],[0,60]],"start":{"id":"s2"},"end":{"id":"s3"}},
+  {"type":"arrow","x":1170,"y":440,"points":[[0,0],[0,60]],"start":{"id":"s3"},"end":{"id":"s4"}},
+  {"type":"arrow","x":1170,"y":570,"points":[[0,0],[0,60]],"start":{"id":"s4"},"end":{"id":"s5"}},
+  {"type":"arrow","x":1170,"y":700,"points":[[0,0],[0,60]],"start":{"id":"s5"},"end":{"id":"s6"}},
+
+  {"type":"text","x":200,"y":880,"text":"Note: the supply curve does not shift. Only quantity supplied increases.","fontSize":20}
+]
+```

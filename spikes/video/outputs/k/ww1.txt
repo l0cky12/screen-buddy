@@ -1,0 +1,215 @@
+from manim import *
+
+NARRATION = [
+    (0.5, "Why did one murder in 1914 start a world war?"),
+    (5.0, "First, militarism. Great powers raced to build bigger armies and navies."),
+    (10.2, "Second, alliances. Europe split into two rival groups that promised support."),
+    (15.4, "Third, imperialism. Empires competed for colonies, trade, and resources."),
+    (20.2, "Fourth, nationalism. Pride and the desire for independence strained empires, especially in the Balkans."),
+    (26.8, "Then came the spark. In Sarajevo, a Bosnian Serb nationalist killed Archduke Franz Ferdinand of Austria-Hungary."),
+    (34.2, "Austria-Hungary declared war on Serbia, and alliances pulled in the other powers."),
+    (40.0, "Four pressures and one spark led to war."),
+]
+
+
+def make_box(label, color, width=3.8, height=0.9):
+    rect = RoundedRectangle(
+        width=width, height=height, corner_radius=0.15,
+        color=color, fill_color=color, fill_opacity=0.25,
+    )
+    text = Text(label, font_size=30, color=WHITE).move_to(rect)
+    return VGroup(rect, text)
+
+
+def make_ship(color):
+    hull = Polygon(
+        [-1.0, 0.0, 0], [1.0, 0.0, 0], [0.7, -0.4, 0], [-0.7, -0.4, 0],
+        color=color, fill_color=color, fill_opacity=0.8,
+    )
+    cabin = Rectangle(
+        width=0.7, height=0.3, color=color, fill_color=color, fill_opacity=0.8
+    ).move_to([0, 0.15, 0])
+    funnel = Rectangle(
+        width=0.18, height=0.3, color=color, fill_color=color, fill_opacity=0.8
+    ).move_to([0, 0.45, 0])
+    return VGroup(hull, cabin, funnel)
+
+
+class Explainer(Scene):
+    def construct(self):
+        self.clock = 0.0
+
+        # Title card
+        title = Text("Causes of World War I", font_size=60, color=YELLOW)
+        year = Text("Europe, 1914", font_size=38).next_to(title, DOWN, buff=0.5)
+        self.step(FadeIn(title, shift=UP * 0.3), t=1.0)
+        self.step(FadeIn(year), t=0.7)
+        self.clear_at(4.5)
+
+        # 1. Militarism
+        self.until(5.0)
+        head = self.heading("1. Militarism")
+        self.step(FadeIn(head), t=0.5)
+        blue_ships = [make_ship(BLUE).move_to([-3.2, y, 0]) for y in (-1.9, -0.4, 1.1)]
+        red_ships = [make_ship(RED).move_to([3.2, y, 0]) for y in (-1.9, -0.4, 1.1)]
+        race = Text("Arms race", font_size=36, color=YELLOW)
+        self.step(FadeIn(race), t=0.4)
+        for b, r in zip(blue_ships, red_ships):
+            self.step(FadeIn(b, shift=UP * 0.3), t=0.5)
+            self.step(FadeIn(r, shift=UP * 0.3), t=0.5)
+        self.clear_at(9.7)
+
+        # 2. Alliances
+        self.until(10.2)
+        head = self.heading("2. Alliances")
+        self.step(FadeIn(head), t=0.5)
+        ys = (1.4, 0.0, -1.4)
+        left = VGroup(*[
+            make_box(n, BLUE).move_to([-4.2, y, 0])
+            for n, y in zip(("France", "Russia", "Britain"), ys)
+        ])
+        right = VGroup(*[
+            make_box(n, RED).move_to([4.2, y, 0])
+            for n, y in zip(("Germany", "Austria-Hungary", "Italy"), ys)
+        ])
+        links = VGroup()
+        for group, color in ((left, BLUE), (right, RED)):
+            for i in range(2):
+                links.add(Line(
+                    group[i].get_bottom(), group[i + 1].get_top(),
+                    color=color, stroke_width=8,
+                ))
+        left_name = Text("Triple Entente", font_size=32, color=BLUE).move_to([-4.2, -2.7, 0])
+        right_name = Text("Triple Alliance", font_size=32, color=RED).move_to([4.2, -2.7, 0])
+        rivals = DoubleArrow([-2.0, 0, 0], [2.0, 0, 0], color=YELLOW, buff=0.1)
+        self.step(FadeIn(left), FadeIn(right), t=0.9)
+        self.step(Create(links), FadeIn(left_name), FadeIn(right_name), t=0.9)
+        self.step(GrowFromCenter(rivals), t=0.6)
+        self.clear_at(14.9)
+
+        # 3. Imperialism
+        self.until(15.4)
+        head = self.heading("3. Imperialism")
+        self.step(FadeIn(head), t=0.5)
+        globe = VGroup(
+            Circle(radius=1.3, color=WHITE),
+            Ellipse(width=1.2, height=2.6, color=WHITE),
+            Line([-1.3, 0, 0], [1.3, 0, 0], color=WHITE),
+        ).move_to([0, 0.2, 0])
+        empire_a = make_box("Empire", BLUE, width=2.4).move_to([-5.0, 0.2, 0])
+        empire_b = make_box("Empire", RED, width=2.4).move_to([5.0, 0.2, 0])
+        arrow_a = Arrow(empire_a.get_right(), globe.get_left(), color=BLUE, buff=0.15)
+        arrow_b = Arrow(empire_b.get_left(), globe.get_right(), color=RED, buff=0.15)
+        goods = Text("Colonies, trade, resources", font_size=36, color=YELLOW).move_to([0, -2.3, 0])
+        self.step(Create(globe), FadeIn(empire_a), FadeIn(empire_b), t=1.0)
+        self.step(GrowArrow(arrow_a), GrowArrow(arrow_b), t=0.7)
+        self.step(FadeIn(goods), t=0.5)
+        self.clear_at(19.7)
+
+        # 4. Nationalism
+        self.until(20.2)
+        head = self.heading("4. Nationalism")
+        self.step(FadeIn(head), t=0.5)
+        tiles = VGroup()
+        directions = [UL, UR, DL, DR]
+        for d in directions:
+            tile = Rectangle(
+                width=2.2, height=1.2, color=RED, fill_color=RED, fill_opacity=0.35
+            )
+            tile.move_to([d[0] * 1.1, d[1] * 0.6 + 0.2, 0])
+            tiles.add(tile)
+        empire_word = Text("One empire", font_size=36).move_to([0, 0.2, 0])
+        self.step(FadeIn(tiles), FadeIn(empire_word), t=0.9)
+        self.until(22.4)
+        self.step(FadeOut(empire_word), t=0.3)
+        self.step(
+            *[
+                t.animate.shift([d[0] * 1.0, d[1] * 0.45, 0]).set_color(YELLOW)
+                for t, d in zip(tiles, directions)
+            ],
+            t=1.3,
+        )
+        balkans = Text("Balkans: calls for independence", font_size=36, color=YELLOW)
+        balkans.move_to([0, -2.6, 0])
+        self.step(FadeIn(balkans), t=0.6)
+        self.clear_at(26.3)
+
+        # 5. The spark
+        self.until(26.8)
+        head = self.heading("The spark")
+        self.step(FadeIn(head), t=0.5)
+        barrel = make_box("Europe", RED, width=2.8, height=2.4).move_to([4.6, 0, 0])
+        fuse = Line([-5.2, 0, 0], barrel.get_left(), color=WHITE, stroke_width=8)
+        spark = Star(
+            n=8, outer_radius=0.45, inner_radius=0.2,
+            color=YELLOW, fill_color=YELLOW, fill_opacity=1,
+        ).move_to(fuse.get_start())
+        place = Text("Sarajevo, June 28, 1914", font_size=36, color=YELLOW)
+        place.move_to([-2.4, 1.4, 0])
+        victim = Text("Archduke Franz Ferdinand killed", font_size=34)
+        victim.move_to([-2.2, -1.6, 0])
+        self.step(FadeIn(barrel), Create(fuse), t=0.8)
+        self.step(FadeIn(spark, scale=0.3), FadeIn(place), t=0.6)
+        self.until(30.2)
+        self.step(FadeIn(victim), t=0.6)
+        self.step(
+            spark.animate(rate_func=linear).move_to(fuse.get_end()), t=2.2
+        )
+        self.clear_at(33.7)
+
+        # 6. The chain reaction
+        self.until(34.2)
+        head = self.heading("Chain reaction")
+        self.step(FadeIn(head), t=0.4)
+        spots = [
+            ("Austria-Hungary", RED, [-4.5, 0.9, 0]),
+            ("Serbia", BLUE, [0, 0.9, 0]),
+            ("Russia", BLUE, [4.5, 0.9, 0]),
+            ("Germany", RED, [4.5, -1.4, 0]),
+            ("France", BLUE, [0, -1.4, 0]),
+            ("Britain", BLUE, [-4.5, -1.4, 0]),
+        ]
+        nodes = [make_box(n, c).move_to(p) for n, c, p in spots]
+        self.step(FadeIn(nodes[0]), t=0.5)
+        for i in range(1, 6):
+            if i in (1, 2):
+                start, end = nodes[i - 1].get_right(), nodes[i].get_left()
+            elif i == 3:
+                start, end = nodes[2].get_bottom(), nodes[3].get_top()
+            else:
+                start, end = nodes[i - 1].get_left(), nodes[i].get_right()
+            link = Line(start, end, color=YELLOW, stroke_width=8)
+            self.step(Create(link), FadeIn(nodes[i]), t=0.7)
+        self.clear_at(39.5)
+
+        # Recap
+        self.until(40.0)
+        causes = VGroup(
+            make_box("Militarism", BLUE, width=2.9),
+            make_box("Alliances", BLUE, width=2.9),
+            make_box("Imperialism", BLUE, width=2.9),
+            make_box("Nationalism", BLUE, width=2.9),
+        ).arrange(RIGHT, buff=0.3).move_to([0, 1.2, 0])
+        recap = Text("Four pressures + one spark = war", font_size=44, color=YELLOW)
+        recap.move_to([0, -1.0, 0])
+        self.step(FadeIn(causes, shift=DOWN * 0.3), t=0.9)
+        self.step(Write(recap), t=1.2)
+        self.until(44.3)
+
+    # Timing helpers: track elapsed time so visuals match the narration
+    def step(self, *animations, t=1.0):
+        self.play(*animations, run_time=t)
+        self.clock += t
+
+    def until(self, moment):
+        gap = moment - self.clock
+        if gap > 0.05:
+            self.wait(gap)
+            self.clock += gap
+
+    def clear_at(self, moment):
+        self.until(moment)
+        self.step(*[FadeOut(m) for m in list(self.mobjects)], t=0.4)
+
+    def heading(self, label):
+        return Text(label, font_size=48, color=YELLOW).move_to([0, 3.0, 0])

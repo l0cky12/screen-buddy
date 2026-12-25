@@ -1,0 +1,21 @@
+{
+  "name": "diagram-pipeline-spike",
+  "private": true,
+  "type": "module",
+  "description": "Spike: Mermaid vs Excalidraw-skeleton diagram pipelines. Standalone, outside the npm workspaces.",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "score": "node run.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@excalidraw/mermaid-to-excalidraw": "^3.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

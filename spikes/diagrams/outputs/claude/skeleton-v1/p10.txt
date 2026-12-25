@@ -1,0 +1,53 @@
+```json
+[
+  {"type":"text","x":400,"y":15,"text":"Circular Flow of the Economy with Government","fontSize":28},
+
+  {"type":"rectangle","id":"product","x":600,"y":80,"width":200,"height":90,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Product markets"}},
+  {"type":"rectangle","id":"firms","x":40,"y":440,"width":220,"height":120,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Firms"}},
+  {"type":"rectangle","id":"gov","x":600,"y":440,"width":200,"height":120,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Government"}},
+  {"type":"rectangle","id":"households","x":1140,"y":440,"width":220,"height":120,"backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Households"}},
+  {"type":"rectangle","id":"factor","x":600,"y":840,"width":200,"height":90,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"Factor markets"}},
+
+  {"type":"ellipse","id":"sold","x":40,"y":75,"width":220,"height":100,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Goods and services sold"}},
+  {"type":"ellipse","id":"bought","x":1140,"y":75,"width":220,"height":100,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Goods and services bought"}},
+  {"type":"ellipse","id":"resources","x":1140,"y":830,"width":220,"height":110,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Labor, land, capital"}},
+  {"type":"ellipse","id":"inputs","x":40,"y":830,"width":220,"height":110,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Inputs for production"}},
+
+  {"type":"rectangle","id":"revenue","x":320,"y":250,"width":200,"height":80,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Sales revenue"}},
+  {"type":"rectangle","id":"spending","x":880,"y":250,"width":200,"height":80,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Consumer spending"}},
+  {"type":"rectangle","id":"costs","x":320,"y":670,"width":200,"height":80,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Payments for factors"}},
+  {"type":"rectangle","id":"income","x":880,"y":670,"width":200,"height":80,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Wages, rent, interest, profit"}},
+
+  {"type":"arrow","x":150,"y":440,"strokeColor":"#1971c2","start":{"id":"firms"},"end":{"id":"sold"}},
+  {"type":"arrow","x":260,"y":125,"strokeColor":"#1971c2","start":{"id":"sold"},"end":{"id":"product"}},
+  {"type":"arrow","x":800,"y":125,"strokeColor":"#1971c2","start":{"id":"product"},"end":{"id":"bought"}},
+  {"type":"arrow","x":1250,"y":175,"strokeColor":"#1971c2","start":{"id":"bought"},"end":{"id":"households"}},
+  {"type":"arrow","x":1250,"y":560,"strokeColor":"#1971c2","start":{"id":"households"},"end":{"id":"resources"}},
+  {"type":"arrow","x":1140,"y":885,"strokeColor":"#1971c2","start":{"id":"resources"},"end":{"id":"factor"}},
+  {"type":"arrow","x":600,"y":885,"strokeColor":"#1971c2","start":{"id":"factor"},"end":{"id":"inputs"}},
+  {"type":"arrow","x":150,"y":830,"strokeColor":"#1971c2","start":{"id":"inputs"},"end":{"id":"firms"}},
+
+  {"type":"arrow","x":1170,"y":440,"strokeColor":"#2f9e44","start":{"id":"households"},"end":{"id":"spending"}},
+  {"type":"arrow","x":900,"y":250,"strokeColor":"#2f9e44","start":{"id":"spending"},"end":{"id":"product"}},
+  {"type":"arrow","x":600,"y":180,"strokeColor":"#2f9e44","start":{"id":"product"},"end":{"id":"revenue"}},
+  {"type":"arrow","x":350,"y":330,"strokeColor":"#2f9e44","start":{"id":"revenue"},"end":{"id":"firms"}},
+  {"type":"arrow","x":230,"y":560,"strokeColor":"#2f9e44","start":{"id":"firms"},"end":{"id":"costs"}},
+  {"type":"arrow","x":500,"y":750,"strokeColor":"#2f9e44","start":{"id":"costs"},"end":{"id":"factor"}},
+  {"type":"arrow","x":800,"y":840,"strokeColor":"#2f9e44","start":{"id":"factor"},"end":{"id":"income"}},
+  {"type":"arrow","x":1050,"y":670,"strokeColor":"#2f9e44","start":{"id":"income"},"end":{"id":"households"}},
+
+  {"type":"arrow","x":268,"y":470,"points":[[0,0],[324,0]],"strokeColor":"#2f9e44","label":{"text":"Taxes","fontSize":16}},
+  {"type":"arrow","x":592,"y":530,"points":[[0,0],[-324,0]],"strokeColor":"#7048e8","label":{"text":"Subsidies, public services","fontSize":16}},
+  {"type":"arrow","x":1132,"y":470,"points":[[0,0],[-324,0]],"strokeColor":"#2f9e44","label":{"text":"Taxes","fontSize":16}},
+  {"type":"arrow","x":808,"y":530,"points":[[0,0],[324,0]],"strokeColor":"#7048e8","label":{"text":"Transfers, public services","fontSize":16}},
+
+  {"type":"arrow","x":640,"y":432,"points":[[0,0],[0,-254]],"strokeColor":"#2f9e44","label":{"text":"Spending","fontSize":16}},
+  {"type":"arrow","x":760,"y":178,"points":[[0,0],[0,254]],"strokeColor":"#1971c2","label":{"text":"Goods","fontSize":16}},
+  {"type":"arrow","x":640,"y":568,"points":[[0,0],[0,264]],"strokeColor":"#2f9e44","label":{"text":"Wages","fontSize":16}},
+  {"type":"arrow","x":760,"y":832,"points":[[0,0],[0,-264]],"strokeColor":"#1971c2","label":{"text":"Labor","fontSize":16}},
+
+  {"type":"text","x":130,"y":965,"text":"Blue: goods, services and resources","fontSize":18,"strokeColor":"#1971c2"},
+  {"type":"text","x":590,"y":965,"text":"Green: money flows","fontSize":18,"strokeColor":"#2f9e44"},
+  {"type":"text","x":900,"y":965,"text":"Purple: government money and services","fontSize":18,"strokeColor":"#7048e8"}
+]
+```

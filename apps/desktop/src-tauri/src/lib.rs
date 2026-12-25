@@ -8,6 +8,7 @@
 pub mod app_windows;
 pub mod ask;
 pub mod capture;
+pub mod cli;
 pub mod commands;
 pub mod connection;
 pub mod desktop;
@@ -18,6 +19,8 @@ pub mod monitor;
 pub mod overlay;
 pub mod panel;
 pub mod placement;
+pub mod search_path;
+pub mod setup;
 pub mod shortcut;
 pub mod state;
 
@@ -43,12 +46,17 @@ pub fn run() {
         .setup(|app| {
             shortcut::enable(app.handle());
             app_windows::create_all(app.handle())?;
+            if setup::needs_wizard(app.handle()) {
+                setup::open_wizard(app.handle())?;
+            }
             Ok(())
         })
         .on_window_event(|window, event| {
             let app = window.app_handle();
             match event {
-                WindowEvent::CloseRequested { api, .. } => {
+                WindowEvent::CloseRequested { api, .. }
+                    if app_windows::keeps_app_running(window.label()) =>
+                {
                     if app_windows::hide_instead_of_closing(app, window.label()) {
                         api.prevent_close();
                     } else {
@@ -58,6 +66,9 @@ pub fn run() {
                 }
                 WindowEvent::Focused(true) if window.label() == app_windows::MAIN => {
                     app_windows::main_focused(app);
+                }
+                WindowEvent::Destroyed if window.label() == setup::SETUP => {
+                    setup::wizard_closed(app);
                 }
                 _ => {}
             }
@@ -78,6 +89,14 @@ pub fn run() {
             commands::dictate,
             commands::stop_dictation,
             commands::quit_app,
+            setup::setup_mode,
+            setup::log_step,
+            setup::finish_setup,
+            setup::detect_clis,
+            setup::prepare_dirs,
+            setup::run_cli,
+            setup::start_sign_in,
+            setup::install_cli,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Screen Buddy");

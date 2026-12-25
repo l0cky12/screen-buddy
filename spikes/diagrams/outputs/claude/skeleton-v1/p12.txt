@@ -1,0 +1,35 @@
+```json
+[
+  {"type":"text","x":420,"y":20,"text":"Binary Search on a Sorted Array","fontSize":28},
+
+  {"type":"ellipse","id":"start","x":510,"y":80,"width":300,"height":70,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"Start: sorted A, target"}},
+  {"type":"rectangle","id":"init","x":510,"y":210,"width":300,"height":70,"label":{"text":"low = 0, high = n - 1"}},
+  {"type":"diamond","id":"loop","x":530,"y":340,"width":260,"height":130,"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"low <= high?"}},
+  {"type":"rectangle","id":"mid","x":490,"y":540,"width":340,"height":70,"label":{"text":"mid = floor((low + high) / 2)"}},
+  {"type":"diamond","id":"cmp","x":510,"y":680,"width":300,"height":140,"strokeColor":"#e67700","backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"A[mid] vs target?"}},
+
+  {"type":"rectangle","id":"small","x":90,"y":715,"width":260,"height":70,"strokeColor":"#6741d9","backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"Too small: go right"}},
+  {"type":"rectangle","id":"low","x":90,"y":540,"width":260,"height":70,"strokeColor":"#6741d9","backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"low = mid + 1"}},
+
+  {"type":"rectangle","id":"large","x":970,"y":715,"width":260,"height":70,"strokeColor":"#d9480f","backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"Too large: go left"}},
+  {"type":"rectangle","id":"high","x":970,"y":540,"width":260,"height":70,"strokeColor":"#d9480f","backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"high = mid - 1"}},
+
+  {"type":"ellipse","id":"found","x":510,"y":900,"width":300,"height":70,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"Found: return mid"}},
+  {"type":"ellipse","id":"missing","x":970,"y":210,"width":300,"height":70,"strokeColor":"#e03131","backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"Missing: return -1"}},
+
+  {"type":"arrow","x":660,"y":150,"start":{"id":"start"},"end":{"id":"init"}},
+  {"type":"arrow","x":660,"y":280,"start":{"id":"init"},"end":{"id":"loop"}},
+  {"type":"arrow","x":660,"y":470,"start":{"id":"loop"},"end":{"id":"mid"},"label":{"text":"yes"}},
+  {"type":"arrow","x":790,"y":390,"start":{"id":"loop"},"end":{"id":"missing"},"label":{"text":"no"}},
+  {"type":"arrow","x":660,"y":610,"start":{"id":"mid"},"end":{"id":"cmp"}},
+  {"type":"arrow","x":510,"y":750,"start":{"id":"cmp"},"end":{"id":"small"},"label":{"text":"A[mid] < target"}},
+  {"type":"arrow","x":810,"y":750,"start":{"id":"cmp"},"end":{"id":"large"},"label":{"text":"A[mid] > target"}},
+  {"type":"arrow","x":660,"y":820,"start":{"id":"cmp"},"end":{"id":"found"},"label":{"text":"equal"}},
+  {"type":"arrow","x":220,"y":715,"start":{"id":"small"},"end":{"id":"low"}},
+  {"type":"arrow","x":1100,"y":715,"start":{"id":"large"},"end":{"id":"high"}},
+  {"type":"arrow","x":350,"y":540,"start":{"id":"low"},"end":{"id":"loop"},"label":{"text":"repeat"}},
+  {"type":"arrow","x":970,"y":540,"start":{"id":"high"},"end":{"id":"loop"},"label":{"text":"repeat"}},
+
+  {"type":"text","x":60,"y":90,"text":"Each pass halves the range.\nTime: O(log n)\nExtra space: O(1)","fontSize":20}
+]
+```

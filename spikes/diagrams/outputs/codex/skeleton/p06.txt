@@ -1,0 +1,29 @@
+```json
+[
+  {"type":"text","x":330,"y":20,"text":"Projectile Motion — Step by Step","fontSize":36},
+  {"type":"text","x":250,"y":80,"text":"Example: Launch speed = 20 m/s, angle = 45°, gravity = 9.8 m/s²","fontSize":24},
+  {"type":"text","x":305,"y":125,"text":"Assume no air resistance and equal launch and landing heights.","fontSize":20},
+  {"type":"rectangle","id":"given","x":50,"y":200,"width":360,"height":120,"label":{"text":"1. Identify known values\nv₀ = 20 m/s\nθ = 45°"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"horizontal","x":510,"y":200,"width":360,"height":120,"label":{"text":"2. Horizontal component\nv₀ₓ = v₀ cos θ\n= 14.14 m/s"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"vertical","x":970,"y":200,"width":360,"height":120,"label":{"text":"3. Vertical component\nv₀ᵧ = v₀ sin θ\n= 14.14 m/s"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"equation","x":970,"y":420,"width":360,"height":120,"label":{"text":"4. Vertical displacement\nΔy = v₀ᵧt − ½gt²\nΔy = 0 at landing"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"factor","x":510,"y":420,"width":360,"height":120,"label":{"text":"5. Factor the equation\n0 = 14.14t − 4.9t²\n0 = t(14.14 − 4.9t)"},"strokeColor":"#e67700","backgroundColor":"#fff3bf","fillStyle":"solid"},
+  {"type":"rectangle","id":"time","x":50,"y":420,"width":360,"height":120,"label":{"text":"6. Time of flight\nT = 2v₀ᵧ / g\nT ≈ 2.89 s"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"constant","x":50,"y":640,"width":360,"height":120,"label":{"text":"7. Horizontal motion\naₓ = 0\nvₓ = 14.14 m/s"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"rangeformula","x":510,"y":640,"width":360,"height":120,"label":{"text":"8. Calculate range\nR = v₀ₓ × T\nR ≈ 14.14 × 2.89"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"result","x":970,"y":640,"width":360,"height":120,"label":{"text":"9. Final answers\nRange ≈ 40.8 m\nFlight time ≈ 2.89 s"},"strokeColor":"#2b8a3e","backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"arrow","x":410,"y":260,"points":[[0,0],[100,0]],"start":{"id":"given"},"end":{"id":"horizontal"}},
+  {"type":"arrow","x":870,"y":260,"points":[[0,0],[100,0]],"start":{"id":"horizontal"},"end":{"id":"vertical"}},
+  {"type":"arrow","x":1150,"y":320,"points":[[0,0],[0,100]],"start":{"id":"vertical"},"end":{"id":"equation"}},
+  {"type":"arrow","x":970,"y":480,"points":[[0,0],[-100,0]],"start":{"id":"equation"},"end":{"id":"factor"}},
+  {"type":"arrow","x":510,"y":480,"points":[[0,0],[-100,0]],"start":{"id":"factor"},"end":{"id":"time"}},
+  {"type":"arrow","x":230,"y":540,"points":[[0,0],[0,100]],"start":{"id":"time"},"end":{"id":"constant"}},
+  {"type":"arrow","x":410,"y":700,"points":[[0,0],[100,0]],"start":{"id":"constant"},"end":{"id":"rangeformula"}},
+  {"type":"arrow","x":870,"y":700,"points":[[0,0],[100,0]],"start":{"id":"rangeformula"},"end":{"id":"result"}},
+  {"type":"line","x":50,"y":810,"points":[[0,0],[1280,0]]},
+  {"type":"text","x":50,"y":835,"text":"Exam tips","fontSize":26},
+  {"type":"text","x":50,"y":880,"text":"• Vertical motion determines flight time. Horizontal motion determines range.","fontSize":21},
+  {"type":"text","x":50,"y":920,"text":"• Discard t = 0 because it represents launch. Keep full precision until the final answer.","fontSize":21},
+  {"type":"text","x":50,"y":960,"text":"• Same-height shortcut: R = v₀² sin(2θ) / g","fontSize":21}
+]
+```

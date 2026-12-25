@@ -1,0 +1,21 @@
+```mermaid
+flowchart TD
+  S1["Step 1: State the claim P(n)"] --> S2["Step 2: Base case, prove P(1)"]
+  S2 --> S3["Step 3: Assume P(k) for some k >= 1"]
+  S3 --> S4["Step 4: Use P(k) to prove P(k+1)"]
+  S4 --> S5["Step 5: Conclude P(n) for all n >= 1"]
+
+  A1["P(n): 1 + 2 + ... + n = n(n+1)/2"] --> A2["n = 1: left = 1, right = 1(2)/2 = 1"]
+  A2 --> A3["Assume 1 + 2 + ... + k = k(k+1)/2"]
+  A3 --> B1["Sum to k+1 = (1 + ... + k) + (k+1)"]
+  B1 -->|"use the assumption"| B2["= k(k+1)/2 + (k+1)"]
+  B2 -->|"common denominator"| B3["= [k(k+1) + 2(k+1)]/2"]
+  B3 -->|"factor out (k+1)"| B4["= (k+1)(k+2)/2, which is P(k+1)"]
+  B4 --> A5["By induction, P(n) holds for all n >= 1"]
+
+  S1 -.->|"apply"| A1
+  S2 -.->|"apply"| A2
+  S3 -.->|"apply"| A3
+  S4 -.->|"apply"| B1
+  S5 -.->|"apply"| A5
+```

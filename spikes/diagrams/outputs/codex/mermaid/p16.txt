@@ -1,0 +1,21 @@
+```mermaid
+flowchart TD
+  A["Start with a quadratic equation"] --> B["Rewrite as ax² + bx + c = 0"]
+  B --> C{"Does it factor easily?"}
+  C -->|"Yes"| D["Factor the quadratic"]
+  D --> E["Set each factor equal to zero"]
+  E --> F["Solve for x"]
+  C -->|"No"| G{"Is b/a an easy even integer?"}
+  G -->|"Yes"| H["Complete the square"]
+  H --> I["Divide by a and move constant"]
+  I --> J["Add (b/2a)² to both sides"]
+  J --> K["Rewrite as a perfect square"]
+  K --> L["Take square roots using ±"]
+  L --> F
+  G -->|"No"| M["Use the quadratic formula"]
+  M --> N["Identify a, b and c"]
+  N --> O["x = (-b ± √(b² - 4ac))/(2a)"]
+  O --> P["Simplify the solutions"]
+  F --> Q["Check solutions in original equation"]
+  P --> Q
+```

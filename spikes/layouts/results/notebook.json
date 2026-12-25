@@ -1,0 +1,39 @@
+{
+  "layout": "notebook",
+  "tasks": {
+    "1 Create topic": {
+      "clicks": 1,
+      "steps": 2
+    },
+    "2 Drop files": {
+      "clicks": 0,
+      "steps": 1
+    },
+    "3 Ask question": {
+      "clicks": 1,
+      "steps": 2
+    },
+    "4 Make diagram": {
+      "clicks": 1,
+      "steps": 1
+    }
+  },
+  "total": {
+    "clicks": 3,
+    "steps": 6
+  },
+  "answerInView": false,
+  "diagramInView": false,
+  "axe": {
+    "byImpact": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+    },
+    "violations": [],
+    "rulesPassed": 41,
+    "rulesIncomplete": 1
+  },
+  "tabsToChooseFiles": 1
+}

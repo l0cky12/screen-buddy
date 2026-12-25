@@ -1,0 +1,20 @@
+```mermaid
+flowchart TD
+  A["List knowns: v0, angle θ, height h, g"] --> B["Split velocity into components"]
+  B --> C["Horizontal: vx = v0 cos θ"]
+  B --> D["Vertical: vy0 = v0 sin θ"]
+  C --> E["No horizontal acceleration: x = vx t"]
+  D --> F["Constant gravity: y = h + vy0 t - ½ g t²"]
+  F --> G["At the peak, vy = 0"]
+  G --> H["Time to peak: t = vy0 / g"]
+  H --> I["Max height: H = h + vy0² / (2g)"]
+  F --> J{"Lands at launch height (h = 0)?"}
+  J -->|"yes"| K["Time of flight: T = 2 vy0 / g"]
+  J -->|"no"| L["Set y = 0, solve the quadratic"]
+  L --> M["T = (vy0 + √(vy0² + 2gh)) / g"]
+  K --> N["Range: R = vx T"]
+  M --> N
+  E -->|"use t = T"| N
+  N --> O["If h = 0: R = v0² sin(2θ) / g"]
+  N --> P["Check units and positive time"]
+```

@@ -1,0 +1,13 @@
+﻿{
+    "pipeline":  "h",
+    "installed_at":  "2026-12-24T14:39:40.7719986-06:00",
+    "steps":  [
+                  {
+                      "step":  "npm install (harness only)",
+                      "seconds":  5.1
+                  }
+              ],
+    "sizes_mb":  {
+                     "node_modules_mb":  13.5
+                 }
+}

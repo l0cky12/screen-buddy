@@ -1,0 +1,40 @@
+{
+  "provider": "codex",
+  "scenario": "image",
+  "cliVersion": "codex-cli 0.180.0",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "codex",
+    "args": [
+      "exec",
+      "--json",
+      "--skip-git-repo-check",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--sandbox",
+      "read-only",
+      "--image=attachment-1.webp",
+      "-"
+    ],
+    "stdinChars": 259,
+    "envRemove": ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"],
+    "env": {
+      "CODEX_HOME": "C:/sb-spike/fx-work/profiles/codex"
+    },
+    "files": [
+      {
+        "name": "attachment-1.webp",
+        "bytes": 121509
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 4080,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2aa9a-dbc6-7cb3-b69b-0ef1875d1311\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"The diagram shows a cutaway view of Earth and its four main layers. From the outside inward, they are the crust, mantle, outer core, and inner core.\",\"phase\":\"final_answer\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":15210,\"cached_input_tokens\":9728,\"cache_write_input_tokens\":0,\"output_tokens\":38,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n"
+}

@@ -1,0 +1,436 @@
+import React from "react";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+
+export const DURATION_SEC = 42;
+
+export const NARRATION: { at: number; text: string }[] = [
+  { at: 0.5, text: "How does a plant make food from light?" },
+  { at: 4.5, text: "Roots pull water up from the soil to the leaves." },
+  { at: 9.3, text: "Carbon dioxide enters through tiny pores in the leaf." },
+  { at: 13.8, text: "Inside the cells, green chloroplasts capture energy from sunlight." },
+  { at: 19, text: "That energy splits water, releasing oxygen into the air." },
+  { at: 24, text: "The captured energy then turns carbon dioxide into sugar." },
+  { at: 29, text: "Overall, carbon dioxide plus water, powered by light, becomes sugar plus oxygen." },
+  { at: 35.5, text: "So photosynthesis stores sunlight as food, and gives us oxygen." },
+];
+
+const BG = "#0d1b2a";
+const WHITE = "#f4f7f5";
+const GREEN = "#4cc46a";
+const YELLOW = "#ffd24a";
+const BLUE = "#5cb8ff";
+const FONT = "Arial, Helvetica, sans-serif";
+
+const fade = (t: number, start: number, dur = 0.4) =>
+  interpolate(t, [start, start + dur], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+const Scene: React.FC<{
+  t: number;
+  from: number;
+  to: number;
+  children: React.ReactNode;
+}> = ({ t, from, to, children }) => {
+  if (t < from || t >= to) return null;
+  const opacity = Math.min(fade(t, from, 0.3), 1 - fade(t, to - 0.3, 0.3));
+  return (
+    <AbsoluteFill style={{ opacity }}>
+      <svg width={1280} height={720} viewBox="0 0 1280 720" fontFamily={FONT}>
+        {children}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+const Caption: React.FC<{ t: number; from: number; to: number; text: string }> = ({
+  t,
+  from,
+  to,
+  text,
+}) => {
+  if (t < from || t >= to) return null;
+  return (
+    <text
+      x={640}
+      y={94}
+      textAnchor="middle"
+      fontSize={46}
+      fontWeight={700}
+      fill={WHITE}
+      opacity={fade(t, from, 0.3)}
+    >
+      {text}
+    </text>
+  );
+};
+
+const Pill: React.FC<{
+  x: number;
+  y: number;
+  label: string;
+  color: string;
+  w?: number;
+  opacity?: number;
+}> = ({ x, y, label, color, w = 110, opacity = 1 }) => (
+  <g transform={`translate(${x} ${y})`} opacity={opacity}>
+    <rect x={-w / 2} y={-26} width={w} height={52} rx={26} fill={color} />
+    <text y={11} textAnchor="middle" fontSize={32} fontWeight={700} fill={BG}>
+      {label}
+    </text>
+  </g>
+);
+
+const Flow: React.FC<{
+  t: number;
+  start: number;
+  from: [number, number];
+  to: [number, number];
+  label: string;
+  color: string;
+  w?: number;
+}> = ({ t, start, from, to, label, color, w }) => (
+  <g>
+    {[0, 1].map((i) => {
+      const raw = (t - start) / 2.6 - i * 0.5;
+      if (raw < 0) return null;
+      const p = raw % 1;
+      const opacity = interpolate(p, [0, 0.12, 0.85, 1], [0, 1, 1, 0]);
+      return (
+        <Pill
+          key={i}
+          x={from[0] + (to[0] - from[0]) * p}
+          y={from[1] + (to[1] - from[1]) * p}
+          label={label}
+          color={color}
+          w={w}
+          opacity={opacity}
+        />
+      );
+    })}
+  </g>
+);
+
+const Arrow: React.FC<{ x1: number; x2: number; y: number; color: string; p?: number }> = ({
+  x1,
+  x2,
+  y,
+  color,
+  p = 1,
+}) => {
+  if (p <= 0) return null;
+  const end = x1 + 24 + (x2 - x1 - 24) * p;
+  return (
+    <g>
+      <line x1={x1} y1={y} x2={end - 20} y2={y} stroke={color} strokeWidth={8} />
+      <polygon points={`${end},${y} ${end - 24},${y - 16} ${end - 24},${y + 16}`} fill={color} />
+    </g>
+  );
+};
+
+const Sun: React.FC<{ x: number; y: number; r: number; t: number }> = ({ x, y, r, t }) => (
+  <g transform={`translate(${x} ${y}) rotate(${t * 12})`}>
+    <circle r={r} fill={YELLOW} />
+    {Array.from({ length: 8 }).map((_, i) => (
+      <line
+        key={i}
+        x1={r + 10}
+        x2={r + 26}
+        y1={0}
+        y2={0}
+        stroke={YELLOW}
+        strokeWidth={7}
+        strokeLinecap="round"
+        transform={`rotate(${i * 45})`}
+      />
+    ))}
+  </g>
+);
+
+const Leaf: React.FC<{ x: number; y: number; scale: number }> = ({ x, y, scale }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    <path d="M-100 0 C-50 -80 50 -80 100 0 C50 80 -50 80 -100 0 Z" fill={GREEN} />
+    <line x1={-130} y1={0} x2={70} y2={0} stroke={BG} strokeWidth={5} />
+    <line x1={-130} y1={0} x2={-98} y2={0} stroke={GREEN} strokeWidth={8} />
+  </g>
+);
+
+const Drops: React.FC<{ t: number; start: number }> = ({ t, start }) => (
+  <g>
+    {[0, 1, 2, 3, 4, 5].map((i) => {
+      const raw = (t - start) / 3 - i / 6;
+      if (raw < 0) return null;
+      const p = raw % 1;
+      const x = interpolate(p, [0, 0.7, 1], [640, 640, 780]);
+      const y = interpolate(p, [0, 0.7, 1], [662, 385, 355]);
+      const opacity = interpolate(p, [0, 0.08, 0.9, 1], [0, 1, 1, 0]);
+      return (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={12}
+          fill={BLUE}
+          stroke={BG}
+          strokeWidth={3}
+          opacity={opacity}
+        />
+      );
+    })}
+  </g>
+);
+
+const Card: React.FC<{
+  x: number;
+  name: string;
+  formula: string;
+  color: string;
+  opacity: number;
+}> = ({ x, name, formula, color, opacity }) => (
+  <g opacity={opacity}>
+    <rect
+      x={x}
+      y={300}
+      width={220}
+      height={170}
+      rx={20}
+      fill={BG}
+      stroke={color}
+      strokeWidth={5}
+    />
+    <text x={x + 110} y={360} textAnchor="middle" fontSize={30} fill={WHITE}>
+      {name}
+    </text>
+    <text x={x + 110} y={428} textAnchor="middle" fontSize={40} fontWeight={700} fill={color}>
+      {formula}
+    </text>
+  </g>
+);
+
+export const Video: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const pop = (at: number) =>
+    spring({ frame: frame - Math.round(at * fps), fps, config: { damping: 14 } });
+
+  const glow = fade(t, 15.8, 1);
+  const pulse = 0.5 + 0.5 * Math.sin(t * 4);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BG }}>
+      {/* Title */}
+      <Scene t={t} from={0} to={4.5}>
+        <Sun x={470} y={230} r={60} t={t} />
+        <Leaf x={790} y={230} scale={pop(0.4)} />
+        <text x={640} y={460} textAnchor="middle" fontSize={96} fontWeight={700} fill={WHITE}>
+          Photosynthesis
+        </text>
+        <text
+          x={640}
+          y={540}
+          textAnchor="middle"
+          fontSize={44}
+          fill={GREEN}
+          opacity={fade(t, 1)}
+        >
+          Turning light into food
+        </text>
+      </Scene>
+
+      {/* Steps 1 and 2: the whole plant */}
+      <Scene t={t} from={4.5} to={13.8}>
+        <Caption t={t} from={4.5} to={9.3} text="1. Roots take up water" />
+        <Caption t={t} from={9.3} to={13.8} text="2. Leaves take in carbon dioxide" />
+
+        <rect x={40} y={580} width={1200} height={100} rx={12} fill={WHITE} opacity={0.12} />
+        <g stroke={GREEN} fill="none" strokeLinecap="round">
+          <path d="M640 580 Q610 630 550 655" strokeWidth={9} />
+          <path d="M640 580 Q670 630 730 655" strokeWidth={9} />
+          <path d="M640 665 L640 250" strokeWidth={28} />
+        </g>
+        <path
+          d="M640 460 C560 350 400 340 310 410 C390 500 540 520 640 460 Z"
+          fill={GREEN}
+        />
+        <path
+          d="M640 380 C720 260 900 260 980 330 C900 430 740 440 640 380 Z"
+          fill={GREEN}
+        />
+        <Drops t={t} start={4.6} />
+        <text x={775} y={642} fontSize={36} fontWeight={700} fill={BLUE} opacity={fade(t, 4.8)}>
+          Water (H₂O)
+        </text>
+
+        <g opacity={fade(t, 9.3)}>
+          {[
+            [860, 325],
+            [908, 350],
+            [830, 370],
+          ].map(([x, y]) => (
+            <ellipse key={x} cx={x} cy={y} rx={13} ry={7} fill={BG} />
+          ))}
+          <line x1={1005} y1={445} x2={920} y2={360} stroke={WHITE} strokeWidth={4} />
+          <text x={1010} y={476} fontSize={36} fill={WHITE}>
+            Pore
+          </text>
+        </g>
+        <Flow
+          t={t}
+          start={9.4}
+          from={[1150, 200]}
+          to={[930, 320]}
+          label="CO₂"
+          color={WHITE}
+        />
+      </Scene>
+
+      {/* Steps 3 to 5: inside a chloroplast */}
+      <Scene t={t} from={13.8} to={29}>
+        <Caption t={t} from={13.8} to={19} text="3. Chloroplasts capture light" />
+        <Caption t={t} from={19} to={24} text="4. Light energy splits water" />
+        <Caption t={t} from={24} to={29} text="5. Energy builds sugar" />
+
+        <ellipse
+          cx={640}
+          cy={400}
+          rx={400}
+          ry={210}
+          fill={GREEN}
+          fillOpacity={0.16}
+          stroke={GREEN}
+          strokeWidth={7}
+        />
+        <text x={640} y={255} textAnchor="middle" fontSize={34} fontWeight={700} fill={GREEN}>
+          Chloroplast
+        </text>
+
+        <Sun x={130} y={205} r={48} t={t} />
+        <g opacity={fade(t, 15.2)}>
+          {[
+            [215, 215, 465, 322],
+            [208, 245, 375, 322],
+          ].map(([x1, y1, x2, y2]) => (
+            <line
+              key={x2}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke={YELLOW}
+              strokeWidth={8}
+              strokeLinecap="round"
+              strokeDasharray="22 18"
+              strokeDashoffset={-frame * 2}
+            />
+          ))}
+        </g>
+
+        {[340, 440].map((x) => (
+          <g key={x}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <rect
+                key={i}
+                x={x}
+                y={335 + i * 24}
+                width={80}
+                height={19}
+                rx={9}
+                fill={GREEN}
+                stroke={YELLOW}
+                strokeWidth={4}
+                strokeOpacity={glow * (0.45 + 0.55 * pulse)}
+              />
+            ))}
+          </g>
+        ))}
+
+        <Flow t={t} start={19} from={[420, 650]} to={[420, 500]} label="H₂O" color={BLUE} />
+        <Flow t={t} start={20.6} from={[290, 470]} to={[110, 590]} label="O₂" color={BLUE} />
+
+        <g opacity={fade(t, 24)}>
+          <Arrow x1={540} x2={696} y={395} color={YELLOW} p={fade(t, 24, 0.8)} />
+          <text x={615} y={362} textAnchor="middle" fontSize={32} fill={YELLOW}>
+            Energy
+          </text>
+          <circle
+            cx={800}
+            cy={400}
+            r={88}
+            fill="none"
+            stroke={WHITE}
+            strokeWidth={8}
+            strokeDasharray="70 22.15"
+            transform={`rotate(${(t - 24) * 60} 800 400)`}
+          />
+          <text x={800} y={394} textAnchor="middle" fontSize={32} fill={WHITE}>
+            Calvin
+          </text>
+          <text x={800} y={430} textAnchor="middle" fontSize={32} fill={WHITE}>
+            cycle
+          </text>
+        </g>
+        <Flow t={t} start={24.4} from={[1150, 210]} to={[935, 330]} label="CO₂" color={WHITE} />
+        <Flow
+          t={t}
+          start={26}
+          from={[935, 480]}
+          to={[1135, 600]}
+          label="Sugar"
+          color={YELLOW}
+          w={130}
+        />
+      </Scene>
+
+      {/* Step 6: overall equation */}
+      <Scene t={t} from={29} to={35.5}>
+        <Caption t={t} from={29} to={35.5} text="6. The overall equation" />
+        <Card x={45} name="Carbon dioxide" formula="6 CO₂" color={WHITE} opacity={fade(t, 29.5)} />
+        <text
+          x={300}
+          y={402}
+          textAnchor="middle"
+          fontSize={52}
+          fill={WHITE}
+          opacity={fade(t, 30.5)}
+        >
+          +
+        </text>
+        <Card x={335} name="Water" formula="6 H₂O" color={BLUE} opacity={fade(t, 30.7)} />
+        <g opacity={fade(t, 31.5)}>
+          <Sun x={640} y={225} r={32} t={t} />
+          <text x={640} y={350} textAnchor="middle" fontSize={36} fontWeight={700} fill={YELLOW}>
+            Light
+          </text>
+          <Arrow x1={572} x2={708} y={385} color={YELLOW} p={fade(t, 31.5, 0.8)} />
+        </g>
+        <Card x={725} name="Sugar" formula="C₆H₁₂O₆" color={YELLOW} opacity={fade(t, 32.6)} />
+        <text
+          x={980}
+          y={402}
+          textAnchor="middle"
+          fontSize={52}
+          fill={WHITE}
+          opacity={fade(t, 33.2)}
+        >
+          +
+        </text>
+        <Card x={1015} name="Oxygen" formula="6 O₂" color={BLUE} opacity={fade(t, 33.4)} />
+      </Scene>
+
+      {/* Recap */}
+      <Scene t={t} from={35.5} to={DURATION_SEC + 1}>
+        <Sun x={270} y={290} r={62} t={t} />
+        <Arrow x1={385} x2={485} y={290} color={YELLOW} p={fade(t, 36, 0.6)} />
+        <Leaf x={640} y={290} scale={pop(36.2)} />
+        <Arrow x1={775} x2={875} y={290} color={GREEN} p={fade(t, 37, 0.6)} />
+        <Pill x={985} y={250} label="Sugar" color={YELLOW} w={140} opacity={fade(t, 37.5)} />
+        <Pill x={985} y={330} label="O₂" color={BLUE} w={140} opacity={fade(t, 38.3)} />
+        <text x={640} y={530} textAnchor="middle" fontSize={56} fontWeight={700} fill={WHITE}>
+          Sunlight in, food and oxygen out
+        </text>
+      </Scene>
+    </AbsoluteFill>
+  );
+};

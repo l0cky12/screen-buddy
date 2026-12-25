@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "setup-window",
+  "description": "First-run wizard. Its commands (detect, install, sign in, run a CLI) are app commands and are not gated here.",
+  "windows": ["setup"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

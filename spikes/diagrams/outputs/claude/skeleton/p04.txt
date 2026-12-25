@@ -1,0 +1,49 @@
+```json
+[
+  {"type":"text","x":420,"y":20,"text":"Comparing Chemical Bonds","fontSize":32},
+  {"type":"rectangle","id":"root","x":560,"y":80,"width":280,"height":70,"label":{"text":"Types of chemical bond"},"backgroundColor":"#e9ecef","fillStyle":"solid"},
+
+  {"type":"rectangle","id":"ion","x":160,"y":230,"width":320,"height":70,"label":{"text":"Ionic bond"},"backgroundColor":"#a5d8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"cov","x":540,"y":230,"width":320,"height":70,"label":{"text":"Covalent bond"},"backgroundColor":"#b2f2bb","fillStyle":"solid"},
+  {"type":"rectangle","id":"met","x":920,"y":230,"width":320,"height":70,"label":{"text":"Metallic bond"},"backgroundColor":"#ffec99","fillStyle":"solid"},
+
+  {"type":"text","x":20,"y":395,"text":"How it\nforms","fontSize":20},
+  {"type":"rectangle","id":"ion1","x":160,"y":370,"width":320,"height":100,"label":{"text":"Electrons transfer from\nmetal to non-metal"},"strokeColor":"#1971c2"},
+  {"type":"rectangle","id":"cov1","x":540,"y":370,"width":320,"height":100,"label":{"text":"Atoms share pairs\nof electrons"},"strokeColor":"#2f9e44"},
+  {"type":"rectangle","id":"met1","x":920,"y":370,"width":320,"height":100,"label":{"text":"Metal atoms release\nouter electrons"},"strokeColor":"#e67700"},
+
+  {"type":"text","x":20,"y":555,"text":"Particles\ninvolved","fontSize":20},
+  {"type":"rectangle","id":"ion2","x":160,"y":530,"width":320,"height":100,"label":{"text":"Positive and\nnegative ions"},"strokeColor":"#1971c2"},
+  {"type":"rectangle","id":"cov2","x":540,"y":530,"width":320,"height":100,"label":{"text":"Atoms, usually\nnon-metals"},"strokeColor":"#2f9e44"},
+  {"type":"rectangle","id":"met2","x":920,"y":530,"width":320,"height":100,"label":{"text":"Positive metal ions and\ndelocalized electrons"},"strokeColor":"#e67700"},
+
+  {"type":"text","x":20,"y":715,"text":"What holds\nit together","fontSize":20},
+  {"type":"rectangle","id":"ion3","x":160,"y":690,"width":320,"height":100,"label":{"text":"Attraction between\nopposite charges"},"strokeColor":"#1971c2"},
+  {"type":"rectangle","id":"cov3","x":540,"y":690,"width":320,"height":100,"label":{"text":"Nuclei attract the\nshared electrons"},"strokeColor":"#2f9e44"},
+  {"type":"rectangle","id":"met3","x":920,"y":690,"width":320,"height":100,"label":{"text":"Metal ions attract the\nsea of electrons"},"strokeColor":"#e67700"},
+
+  {"type":"text","x":20,"y":875,"text":"Example","fontSize":20},
+  {"type":"rectangle","id":"ion4","x":160,"y":850,"width":320,"height":80,"label":{"text":"Sodium chloride (NaCl)"},"backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"cov4","x":540,"y":850,"width":320,"height":80,"label":{"text":"Water (H2O)"},"backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"met4","x":920,"y":850,"width":320,"height":80,"label":{"text":"Copper (Cu)"},"backgroundColor":"#fff3bf","fillStyle":"solid"},
+
+  {"type":"arrow","x":620,"y":150,"points":[[0,0],[-300,80]],"start":{"id":"root"},"end":{"id":"ion"}},
+  {"type":"arrow","x":700,"y":150,"points":[[0,0],[0,80]],"start":{"id":"root"},"end":{"id":"cov"}},
+  {"type":"arrow","x":780,"y":150,"points":[[0,0],[300,80]],"start":{"id":"root"},"end":{"id":"met"}},
+
+  {"type":"arrow","x":320,"y":300,"points":[[0,0],[0,70]],"start":{"id":"ion"},"end":{"id":"ion1"}},
+  {"type":"arrow","x":320,"y":470,"points":[[0,0],[0,60]],"start":{"id":"ion1"},"end":{"id":"ion2"}},
+  {"type":"arrow","x":320,"y":630,"points":[[0,0],[0,60]],"start":{"id":"ion2"},"end":{"id":"ion3"}},
+  {"type":"arrow","x":320,"y":790,"points":[[0,0],[0,60]],"start":{"id":"ion3"},"end":{"id":"ion4"}},
+
+  {"type":"arrow","x":700,"y":300,"points":[[0,0],[0,70]],"start":{"id":"cov"},"end":{"id":"cov1"}},
+  {"type":"arrow","x":700,"y":470,"points":[[0,0],[0,60]],"start":{"id":"cov1"},"end":{"id":"cov2"}},
+  {"type":"arrow","x":700,"y":630,"points":[[0,0],[0,60]],"start":{"id":"cov2"},"end":{"id":"cov3"}},
+  {"type":"arrow","x":700,"y":790,"points":[[0,0],[0,60]],"start":{"id":"cov3"},"end":{"id":"cov4"}},
+
+  {"type":"arrow","x":1080,"y":300,"points":[[0,0],[0,70]],"start":{"id":"met"},"end":{"id":"met1"}},
+  {"type":"arrow","x":1080,"y":470,"points":[[0,0],[0,60]],"start":{"id":"met1"},"end":{"id":"met2"}},
+  {"type":"arrow","x":1080,"y":630,"points":[[0,0],[0,60]],"start":{"id":"met2"},"end":{"id":"met3"}},
+  {"type":"arrow","x":1080,"y":790,"points":[[0,0],[0,60]],"start":{"id":"met3"},"end":{"id":"met4"}}
+]
+```

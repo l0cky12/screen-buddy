@@ -1,0 +1,28 @@
+```json
+[
+  {"type":"text","x":385,"y":20,"text":"Freytag's Pyramid: Romeo and Juliet","fontSize":32},
+  {"type":"rectangle","id":"exposition","x":20,"y":650,"width":220,"height":70,"strokeColor":"#1971c2","backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"1. Exposition"}},
+  {"type":"rectangle","id":"rising","x":305,"y":380,"width":220,"height":70,"strokeColor":"#2f9e44","backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"2. Rising Action"}},
+  {"type":"rectangle","id":"climax","x":590,"y":110,"width":220,"height":70,"strokeColor":"#e03131","backgroundColor":"#ffa8a8","fillStyle":"solid","label":{"text":"3. Climax"}},
+  {"type":"rectangle","id":"falling","x":875,"y":380,"width":220,"height":70,"strokeColor":"#e8590c","backgroundColor":"#ffd8a8","fillStyle":"solid","label":{"text":"4. Falling Action"}},
+  {"type":"rectangle","id":"resolution","x":1160,"y":650,"width":220,"height":70,"strokeColor":"#9c36b5","backgroundColor":"#eebefa","fillStyle":"solid","label":{"text":"5. Resolution"}},
+  {"type":"rectangle","id":"event1","x":20,"y":790,"width":220,"height":110,"strokeColor":"#1971c2","backgroundColor":"#e7f5ff","fillStyle":"solid","label":{"text":"Montagues and\nCapulets fight\nin Verona."}},
+  {"type":"rectangle","id":"event2","x":305,"y":520,"width":220,"height":110,"strokeColor":"#2f9e44","backgroundColor":"#ebfbee","fillStyle":"solid","label":{"text":"Romeo and Juliet\nsecretly marry."}},
+  {"type":"rectangle","id":"event3","x":590,"y":250,"width":220,"height":110,"strokeColor":"#e03131","backgroundColor":"#fff5f5","fillStyle":"solid","label":{"text":"Romeo kills\nTybalt and is\nbanished."}},
+  {"type":"rectangle","id":"event4","x":875,"y":520,"width":220,"height":110,"strokeColor":"#e8590c","backgroundColor":"#fff4e6","fillStyle":"solid","label":{"text":"Juliet drinks\na potion to\nfake death."}},
+  {"type":"rectangle","id":"event5","x":1160,"y":790,"width":220,"height":110,"strokeColor":"#9c36b5","backgroundColor":"#f8f0fc","fillStyle":"solid","label":{"text":"Both lovers die.\nThe families\nreconcile."}},
+  {"type":"arrow","x":130,"y":650,"points":[[0,0],[175,-235]],"start":{"id":"exposition"},"end":{"id":"rising"}},
+  {"type":"arrow","x":415,"y":380,"points":[[0,0],[175,-235]],"start":{"id":"rising"},"end":{"id":"climax"}},
+  {"type":"arrow","x":810,"y":145,"points":[[0,0],[175,235]],"start":{"id":"climax"},"end":{"id":"falling"}},
+  {"type":"arrow","x":1095,"y":415,"points":[[0,0],[175,235]],"start":{"id":"falling"},"end":{"id":"resolution"}},
+  {"type":"line","x":130,"y":720,"points":[[0,0],[0,70]]},
+  {"type":"line","x":415,"y":450,"points":[[0,0],[0,70]]},
+  {"type":"line","x":700,"y":180,"points":[[0,0],[0,70]]},
+  {"type":"line","x":985,"y":450,"points":[[0,0],[0,70]]},
+  {"type":"line","x":1270,"y":720,"points":[[0,0],[0,70]]},
+  {"type":"text","x":95,"y":290,"text":"Tension builds","fontSize":22},
+  {"type":"text","x":1100,"y":290,"text":"Tension falls","fontSize":22},
+  {"type":"arrow","x":130,"y":950,"points":[[0,0],[1140,0]]},
+  {"type":"text","x":595,"y":915,"text":"Progression of plot","fontSize":22}
+]
+```

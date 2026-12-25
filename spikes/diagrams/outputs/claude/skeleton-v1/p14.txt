@@ -1,0 +1,25 @@
+```json
+[
+  {"type":"text","x":330,"y":30,"text":"Freytag's Pyramid: Romeo and Juliet","fontSize":36},
+  {"type":"text","x":30,"y":150,"text":"Top: stage of the plot\nBottom: event from the play","fontSize":20},
+  {"type":"rectangle","id":"expo","x":30,"y":570,"width":220,"height":70,"backgroundColor":"#a5d8ff","fillStyle":"solid","label":{"text":"1. Exposition"}},
+  {"type":"rectangle","id":"rise","x":310,"y":350,"width":220,"height":70,"backgroundColor":"#b2f2bb","fillStyle":"solid","label":{"text":"2. Rising action"}},
+  {"type":"rectangle","id":"climax","x":590,"y":130,"width":220,"height":70,"backgroundColor":"#ffc9c9","fillStyle":"solid","label":{"text":"3. Climax"}},
+  {"type":"rectangle","id":"fall","x":870,"y":350,"width":220,"height":70,"backgroundColor":"#ffec99","fillStyle":"solid","label":{"text":"4. Falling action"}},
+  {"type":"rectangle","id":"res","x":1150,"y":570,"width":220,"height":70,"backgroundColor":"#d0bfff","fillStyle":"solid","label":{"text":"5. Resolution"}},
+  {"type":"rectangle","id":"expoEvent","x":30,"y":760,"width":220,"height":150,"strokeColor":"#1971c2","label":{"text":"Montagues and Capulets brawl in Verona (Act 1)"}},
+  {"type":"rectangle","id":"riseEvent","x":310,"y":760,"width":220,"height":150,"strokeColor":"#2f9e44","label":{"text":"Lovers meet, then secretly marry (Acts 1-2)"}},
+  {"type":"rectangle","id":"climaxEvent","x":590,"y":760,"width":220,"height":150,"strokeColor":"#e03131","label":{"text":"Tybalt kills Mercutio; Romeo kills Tybalt (Act 3)"}},
+  {"type":"rectangle","id":"fallEvent","x":870,"y":760,"width":220,"height":150,"strokeColor":"#f08c00","label":{"text":"Romeo banished; Juliet fakes death (Acts 3-4)"}},
+  {"type":"rectangle","id":"resEvent","x":1150,"y":760,"width":220,"height":150,"strokeColor":"#6741d9","label":{"text":"Lovers die; families end feud (Act 5)"}},
+  {"type":"arrow","x":180,"y":570,"start":{"id":"expo"},"end":{"id":"rise"}},
+  {"type":"arrow","x":460,"y":350,"start":{"id":"rise"},"end":{"id":"climax"}},
+  {"type":"arrow","x":750,"y":200,"start":{"id":"climax"},"end":{"id":"fall"}},
+  {"type":"arrow","x":1030,"y":420,"start":{"id":"fall"},"end":{"id":"res"}},
+  {"type":"line","x":140,"y":645,"points":[[0,0],[0,110]],"strokeColor":"#1971c2"},
+  {"type":"line","x":420,"y":425,"points":[[0,0],[0,330]],"strokeColor":"#2f9e44"},
+  {"type":"line","x":700,"y":205,"points":[[0,0],[0,550]],"strokeColor":"#e03131"},
+  {"type":"line","x":980,"y":425,"points":[[0,0],[0,330]],"strokeColor":"#f08c00"},
+  {"type":"line","x":1260,"y":645,"points":[[0,0],[0,110]],"strokeColor":"#6741d9"}
+]
+```

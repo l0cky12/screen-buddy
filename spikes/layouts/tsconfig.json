@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": { "@workspace/*": ["../../packages/workspace/src/*"], "vitest": ["./src/vitest-shim.ts"] }
+  },
+  "include": ["src", "tests", "*.ts"]
+}

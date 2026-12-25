@@ -1,0 +1,25 @@
+```json
+[
+  {"type":"text","x":445,"y":25,"text":"Eukaryotic Cell Organelles","fontSize":36},
+  {"type":"rectangle","id":"nucleus","x":30,"y":110,"width":370,"height":120,"label":{"text":"Nucleus\nStores DNA and controls\ncell activities"},"strokeColor":"#6741d9","backgroundColor":"#e5dbff","fillStyle":"solid"},
+  {"type":"rectangle","id":"ribosomes","x":515,"y":110,"width":370,"height":120,"label":{"text":"Ribosomes\nBuild proteins"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"roughER","x":1000,"y":110,"width":370,"height":120,"label":{"text":"Rough ER\nFolds and transports\nnew proteins"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"mitochondria","x":30,"y":385,"width":370,"height":130,"label":{"text":"Mitochondria\nProduce ATP through\naerobic respiration"},"strokeColor":"#d9480f","backgroundColor":"#ffe8cc","fillStyle":"solid"},
+  {"type":"ellipse","id":"cell","x":515,"y":365,"width":370,"height":170,"label":{"text":"Eukaryotic\nCell"},"strokeColor":"#364fc7","backgroundColor":"#bac8ff","fillStyle":"solid"},
+  {"type":"rectangle","id":"smoothER","x":1000,"y":385,"width":370,"height":130,"label":{"text":"Smooth ER\nMakes lipids and\ndetoxifies chemicals"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"rectangle","id":"chloroplasts","x":30,"y":670,"width":370,"height":120,"label":{"text":"Chloroplasts\nPerform photosynthesis\nin plants and algae"},"strokeColor":"#2b8a3e","backgroundColor":"#d3f9d8","fillStyle":"solid"},
+  {"type":"rectangle","id":"lysosomes","x":515,"y":670,"width":370,"height":120,"label":{"text":"Lysosomes\nDigest waste and\nworn-out organelles"},"strokeColor":"#a61e4d","backgroundColor":"#ffdeeb","fillStyle":"solid"},
+  {"type":"rectangle","id":"golgi","x":1000,"y":670,"width":370,"height":120,"label":{"text":"Golgi apparatus\nModifies, sorts and\npackages proteins"},"strokeColor":"#1864ab","backgroundColor":"#d0ebff","fillStyle":"solid"},
+  {"type":"arrow","x":585,"y":384,"points":[[0,0],[-265,-154]],"start":{"id":"cell"},"end":{"id":"nucleus"}},
+  {"type":"arrow","x":700,"y":365,"points":[[0,0],[0,-135]],"start":{"id":"cell"},"end":{"id":"ribosomes"}},
+  {"type":"arrow","x":815,"y":384,"points":[[0,0],[265,-154]],"start":{"id":"cell"},"end":{"id":"roughER"}},
+  {"type":"arrow","x":515,"y":450,"points":[[0,0],[-115,0]],"start":{"id":"cell"},"end":{"id":"mitochondria"}},
+  {"type":"arrow","x":885,"y":450,"points":[[0,0],[115,0]],"start":{"id":"cell"},"end":{"id":"smoothER"}},
+  {"type":"arrow","x":585,"y":516,"points":[[0,0],[-265,154]],"start":{"id":"cell"},"end":{"id":"chloroplasts"}},
+  {"type":"arrow","x":700,"y":535,"points":[[0,0],[0,135]],"start":{"id":"cell"},"end":{"id":"lysosomes"}},
+  {"type":"arrow","x":815,"y":516,"points":[[0,0],[265,154]],"start":{"id":"cell"},"end":{"id":"golgi"}},
+  {"type":"line","x":100,"y":845,"points":[[0,0],[1200,0]]},
+  {"type":"text","x":100,"y":870,"text":"ER = Endoplasmic reticulum                                      ATP = Adenosine triphosphate","fontSize":20},
+  {"type":"text","x":100,"y":920,"text":"Plant cells also have a large central vacuole that stores water and maintains turgor pressure.","fontSize":20}
+]
+```

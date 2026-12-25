@@ -1,0 +1,7 @@
+{
+  "cliModel": "claude-opus-5-6",
+  "outputTokens": 3215,
+  "inputTokens": 2,
+  "costUsd": 0.0738144,
+  "durationMs": 23280
+}

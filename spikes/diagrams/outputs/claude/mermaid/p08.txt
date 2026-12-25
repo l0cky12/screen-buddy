@@ -1,0 +1,21 @@
+```mermaid
+flowchart TD
+  M["Militarism"] --> M1["Anglo-German naval race, rigid war plans"]
+  A["Alliances"] --> A1["Triple Alliance vs Triple Entente"]
+  I["Imperialism"] --> I1["Colonial rivalry, Moroccan Crises"]
+  N["Nationalism"] --> N1["Slavic nationalism, Balkan Wars"]
+  M1 --> T["Rising tension in Europe"]
+  A1 --> T
+  I1 --> T
+  N1 --> T
+  N1 -->|"motivates Bosnian Serb assassin"| S["Franz Ferdinand assassinated<br/>28 June 1914"]
+  T -->|"turns crisis into war"| J["July Crisis"]
+  S -->|"spark"| J
+  J --> U["Austria-Hungary's ultimatum to Serbia<br/>23 July"]
+  U -->|"German blank cheque support"| W1["Austria-Hungary declares war on Serbia<br/>28 July"]
+  W1 -->|"Russia backs Serbia"| R["Russia orders general mobilization<br/>30 July"]
+  R --> G["Germany declares war on Russia<br/>1 August"]
+  G -->|"Schlieffen Plan"| F["Germany declares war on France<br/>3 August"]
+  F --> B["Germany invades neutral Belgium<br/>4 August"]
+  B -->|"1839 Treaty of London"| UK["Britain declares war on Germany<br/>4 August"]
+```
