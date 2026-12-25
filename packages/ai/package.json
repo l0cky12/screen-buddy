@@ -13,6 +13,10 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@screen-buddy/workspace": "0.1.0"
+    "@screen-buddy/workspace": "0.1.0",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1"
   }
 }
