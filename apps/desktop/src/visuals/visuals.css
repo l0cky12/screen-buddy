@@ -1,0 +1,169 @@
+/* The visuals window is a normal opaque window; the pill's global styles make the page transparent. */
+html[data-view="visuals"],
+html[data-view="visuals"] body {
+  background: #faf9ff;
+  overflow: auto;
+}
+html[data-view="visuals"] #root {
+  overflow: visible;
+  height: auto;
+  min-height: 100%;
+  background: transparent;
+}
+
+.visuals {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 28px 40px;
+  color: #1c1733;
+  line-height: 1.5;
+}
+.visuals h1 {
+  margin: 4px 0 14px;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+}
+.visuals h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.visuals .small {
+  font-size: 0.9rem;
+  color: #5f5a78;
+}
+
+.make {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+}
+.make label {
+  font-weight: 600;
+}
+.make select,
+.make textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #b9b2dc;
+  border-radius: 8px;
+  background: white;
+  color: inherit;
+}
+.make-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.visuals button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid #5b47d6;
+  border-radius: 999px;
+  background: #5b47d6;
+  color: white;
+  cursor: pointer;
+}
+.visuals button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.visuals button:focus-visible,
+.diagram-scroll:focus-visible {
+  outline: 3px solid #f0a020;
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 12px 0 4px;
+  color: #3d3566;
+}
+.error {
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fde8e8;
+  color: #8a1c1c;
+}
+
+.made {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.made button {
+  background: white;
+  color: #1c1733;
+  border-color: #b9b2dc;
+}
+.made button[aria-current="true"] {
+  border-color: #5b47d6;
+  box-shadow: inset 0 0 0 1px #5b47d6;
+}
+.made .kind {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4a3bb0;
+}
+
+.visual {
+  margin: 12px 0 0;
+  padding: 14px;
+  border: 1px solid #dcd7f5;
+  border-radius: 14px;
+  background: white;
+}
+.visual-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.zoom {
+  display: flex;
+  gap: 4px;
+}
+.zoom button {
+  padding: 6px;
+}
+.diagram-scroll {
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 8px;
+  background: white;
+}
+.diagram-svg {
+  min-width: 100%;
+}
+.diagram-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.diagram-svg[data-fit] svg {
+  max-height: 70vh;
+}
+.visual video,
+.visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #0c0a18;
+}
+.visual img {
+  background: white;
+}
+.visual details {
+  margin-top: 10px;
+}

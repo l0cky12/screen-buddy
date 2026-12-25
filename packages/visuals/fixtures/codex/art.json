@@ -1,0 +1,45 @@
+{
+  "provider": "codex",
+  "scenario": "art",
+  "cliVersion": "codex-cli 0.180.0",
+  "recordedAt": "2026-12-24",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder; the plan came from the real codex adapter with packages/visuals/prompts/art.md. The PNG (1536x1024, 1,171,703 bytes) was written to $CODEX_HOME/generated_images/<thread_id>/exec-<uuid>.png and is not committed; spikes/art/codex-plant-cell.png is an earlier image from the same tool.",
+  "generatedImage": {
+    "folder": "generated_images/01a2abb7-6bdf-7982-a0dd-3d444c102e83",
+    "name": "exec-d64e093b-21a3-4831-8141-aba9fd46540d.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 1171703
+  },
+  "invocation": {
+    "program": "codex",
+    "args": [
+      "exec",
+      "--json",
+      "--skip-git-repo-check",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--sandbox",
+      "read-only",
+      "-"
+    ],
+    "stdinChars": 668,
+    "envRemove": [
+      "OPENAI_API_KEY",
+      "CODEX_API_KEY",
+      "OPENAI_BASE_URL"
+    ],
+    "env": {
+      "CODEX_HOME": "C:/sb-wsc/rec/profiles/codex"
+    },
+    "files": []
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 43857,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2abb7-6bdf-7982-a0dd-3d444c102e83\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"I’ll use the imagegen skill to make one plant cell diagram with large labels and clear pointer lines.\",\"phase\":\"commentary\"}}\n{\"type\":\"item.started\",\"item\":{\"id\":\"item_1\",\"type\":\"tool_call\",\"tool\":\"exec\"}}\n{\"type\":\"item.started\",\"item\":{\"id\":\"item_2\",\"type\":\"tool_call\",\"tool\":\"image_generation\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_2\",\"type\":\"tool_call\",\"tool\":\"image_generation\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"tool_call\",\"tool\":\"exec\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_3\",\"type\":\"agent_message\",\"text\":\"This diagram shows a plant cell with eight key structures clearly labeled.\",\"phase\":\"final_answer\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":27398,\"cached_input_tokens\":22079,\"cache_write_input_tokens\":0,\"output_tokens\":390,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n"
+}

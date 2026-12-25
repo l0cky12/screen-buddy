@@ -24,6 +24,7 @@ pub mod search_path;
 pub mod setup;
 pub mod shortcut;
 pub mod state;
+pub mod visuals;
 pub mod workspace;
 
 use std::sync::Arc;
@@ -103,6 +104,8 @@ pub fn run() {
             ai::cancel_cli,
             setup::start_sign_in,
             setup::install_cli,
+            visuals::synthesize_speech,
+            visuals::take_generated_image,
             workspace::open_workspace,
             workspace::open_setup,
             workspace::workspace_read_text,
