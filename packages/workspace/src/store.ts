@@ -3,6 +3,7 @@
  *
  * Layout under the app's local data folder (Tauri: appLocalDataDir()/workspace):
  *
+ *   workspace.json                         WorkspaceSettings: topic order, chosen AI
  *   topics/<topicId>/topic.json            the Topic document, validated on every read and write
  *   topics/<topicId>/files/<sha256>.<ext>  source and artifact files, content-addressed
  *
@@ -10,15 +11,18 @@
  * fs plugin in the app and on an in-memory or Node port in tests.
  */
 import {
+  defaultSettings,
   fileRefSchema,
   summarize,
   topicIdSchema,
   topicSchema,
+  workspaceSettingsSchema,
   type FileMediaType,
   type FileRef,
   type Topic,
   type TopicId,
   type TopicSummary,
+  type WorkspaceSettings,
 } from "./index.ts";
 
 /** Paths are relative to the workspace root and use forward slashes. */
@@ -48,8 +52,9 @@ export class WorkspaceError extends Error {
 
 export interface WorkspaceStore {
   /**
-   * Topics in the order they were created, newest first. Chatting does not reorder the list.
-   * Folders whose topic.json is unreadable are reported, never dropped.
+   * Topics in the student's order (`WorkspaceSettings.topicOrder`), after the topics missing from
+   * it, which come first, newest first. Chatting does not reorder the list. Folders whose
+   * topic.json is unreadable are reported, never dropped.
    */
   listTopics(): Promise<{ topics: TopicSummary[]; unreadable: string[] }>;
   readTopic(id: TopicId): Promise<Topic | null>;
@@ -77,7 +82,15 @@ export interface WorkspaceStore {
   /** Stores bytes under their hash. Writing the same bytes twice returns the same ref. */
   writeFile(topic: TopicId, bytes: Uint8Array, mediaType: FileMediaType): Promise<FileRef>;
   readFile(topic: TopicId, ref: FileRef): Promise<Uint8Array>;
+  /** The saved settings, or the defaults when workspace.json is missing or unreadable. */
+  readSettings(): Promise<WorkspaceSettings>;
+  /** Like updateTopic, for workspace.json: changes run one at a time in call order. */
+  updateSettings(
+    change: (settings: WorkspaceSettings) => WorkspaceSettings,
+  ): Promise<WorkspaceSettings>;
 }
+
+const SETTINGS = "workspace.json";
 
 const extensions: Record<FileMediaType, string> = {
   "image/png": "png",
@@ -123,9 +136,9 @@ export function createWorkspaceStore(
   fs: FileSystemPort,
   now: () => Date = () => new Date(),
 ): WorkspaceStore {
-  const queues = new Map<TopicId, Promise<unknown>>();
-  /** Runs `task` after every earlier task for the same topic, whether those succeeded or not. */
-  function serialize<T>(id: TopicId, task: () => Promise<T>): Promise<T> {
+  const queues = new Map<string, Promise<unknown>>();
+  /** Runs `task` after every earlier task for the same key, whether those succeeded or not. */
+  function serialize<T>(id: TopicId | typeof SETTINGS, task: () => Promise<T>): Promise<T> {
     const run = (queues.get(id) ?? Promise.resolve()).then(task, task);
     const settled = run.catch(() => {});
     queues.set(id, settled);
@@ -150,7 +163,14 @@ export function createWorkspaceStore(
         }
       }
       topics.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
-      return { topics, unreadable };
+      const rank = new Map<string, number>(
+        (await store.readSettings()).topicOrder.map((id, index) => [id, index]),
+      );
+      const unranked = topics.filter((t) => !rank.has(t.id));
+      const ranked = topics
+        .filter((t) => rank.has(t.id))
+        .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
+      return { topics: [...unranked, ...ranked], unreadable };
     },
 
     async readTopic(id) {
@@ -221,6 +241,25 @@ export function createWorkspaceStore(
       if (bytes.byteLength !== ref.bytes || (await sha256(bytes)) !== ref.sha256)
         throw new WorkspaceError("The file changed on disk.", "corrupt_file");
       return bytes;
+    },
+
+    async readSettings() {
+      const text = await fs.readText(SETTINGS);
+      if (text === null) return defaultSettings();
+      try {
+        return workspaceSettingsSchema.parse(JSON.parse(text));
+      } catch {
+        // Preferences only: losing them beats refusing to open the workspace.
+        return defaultSettings();
+      }
+    },
+
+    updateSettings(change) {
+      return serialize(SETTINGS, async () => {
+        const next = workspaceSettingsSchema.parse(change(await store.readSettings()));
+        await fs.writeTextAtomic(SETTINGS, JSON.stringify(next, null, 2));
+        return next;
+      });
     },
   };
   return store;

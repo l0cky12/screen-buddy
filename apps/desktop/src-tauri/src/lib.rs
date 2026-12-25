@@ -24,6 +24,7 @@ pub mod search_path;
 pub mod setup;
 pub mod shortcut;
 pub mod state;
+pub mod workspace;
 
 use std::sync::Arc;
 
@@ -49,6 +50,8 @@ pub fn run() {
             app_windows::create_all(app.handle())?;
             if setup::needs_wizard(app.handle()) {
                 setup::open_wizard(app.handle())?;
+            } else {
+                workspace::open(app.handle())?;
             }
             Ok(())
         })
@@ -70,6 +73,7 @@ pub fn run() {
                 }
                 WindowEvent::Destroyed if window.label() == setup::SETUP => {
                     setup::wizard_closed(app);
+                    workspace::open_later(app);
                 }
                 _ => {}
             }
@@ -99,6 +103,14 @@ pub fn run() {
             ai::cancel_cli,
             setup::start_sign_in,
             setup::install_cli,
+            workspace::open_workspace,
+            workspace::open_setup,
+            workspace::workspace_read_text,
+            workspace::workspace_write_text,
+            workspace::workspace_read_bytes,
+            workspace::workspace_write_bytes,
+            workspace::workspace_list,
+            workspace::workspace_remove_tree,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Screen Buddy");
