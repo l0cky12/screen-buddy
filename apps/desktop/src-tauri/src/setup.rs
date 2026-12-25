@@ -51,7 +51,10 @@ pub(crate) fn local_dir(app: &AppHandle) -> Result<PathBuf, AppError> {
 }
 
 pub(crate) fn now_ms() -> u128 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_millis())
+        .unwrap_or(0)
 }
 
 /// `2026-12-24T18:51:03.120Z`, without a date library.
@@ -62,7 +65,8 @@ fn iso(ms: u128) -> String {
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let day_of_era = z.rem_euclid(146_097);
-    let year_of_era = (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
     let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
     let mp = (5 * day_of_year + 2) / 153;
     let day = day_of_year - (153 * mp + 2) / 5 + 1;
@@ -87,7 +91,9 @@ pub fn needs_wizard(app: &AppHandle) -> bool {
     if flag(FORCE_VAR) || std::env::args().any(|arg| arg == "--setup") {
         return true;
     }
-    local_dir(app).map(|dir| !dir.join(MARKER).exists()).unwrap_or(false)
+    local_dir(app)
+        .map(|dir| !dir.join(MARKER).exists())
+        .unwrap_or(false)
 }
 
 /// Opens the wizard in its own window and keeps the Buddy window and the floating pill out of the
@@ -211,18 +217,28 @@ pub fn detect(program: &str, args: &[String]) -> Detection {
     };
     let scratch = std::env::temp_dir().join("screen-buddy-detect");
     let (mut stdout, mut stderr, mut code, mut failed) = (String::new(), String::new(), None, None);
-    cli::run(&invocation, &scratch, Duration::from_secs(30), |event| match event {
-        ProcessEvent::Stdout { chunk } => stdout.push_str(&chunk),
-        ProcessEvent::Stderr { chunk } => stderr.push_str(&chunk),
-        ProcessEvent::Exit { code: exit, .. } => code = exit,
-        ProcessEvent::SpawnFailed { detail } => failed = Some(detail),
-    });
+    cli::run(
+        &invocation,
+        &scratch,
+        Duration::from_secs(30),
+        |event| match event {
+            ProcessEvent::Stdout { chunk } => stdout.push_str(&chunk),
+            ProcessEvent::Stderr { chunk } => stderr.push_str(&chunk),
+            ProcessEvent::Exit { code: exit, .. } => code = exit,
+            ProcessEvent::SpawnFailed { detail } => failed = Some(detail),
+        },
+    );
     let ok = failed.is_none() && code == Some(0) && !stdout.trim().is_empty();
     Detection {
-        state: if ok { DetectState::Installed } else { DetectState::Broken },
+        state: if ok {
+            DetectState::Installed
+        } else {
+            DetectState::Broken
+        },
         path: Some(path.to_string_lossy().into_owned()),
         output: stdout,
-        detail: (!ok).then(|| failed.unwrap_or_else(|| format!("exit code {code:?}: {}", stderr.trim()))),
+        detail: (!ok)
+            .then(|| failed.unwrap_or_else(|| format!("exit code {code:?}: {}", stderr.trim()))),
         elapsed_ms: elapsed(),
     }
 }
@@ -256,7 +272,10 @@ pub async fn detect_clis(checks: Vec<VersionCheck>) -> Result<Vec<ProviderDetect
             handles
                 .into_iter()
                 .filter_map(|handle| handle.join().ok())
-                .map(|(provider, detection)| ProviderDetection { provider: provider.into(), detection })
+                .map(|(provider, detection)| ProviderDetection {
+                    provider: provider.into(),
+                    detection,
+                })
                 .collect()
         })
     })
@@ -266,21 +285,36 @@ pub async fn detect_clis(checks: Vec<VersionCheck>) -> Result<Vec<ProviderDetect
 
 // ---------------------------------------------------------------- sign in
 
-const SIGN_IN_FAILURE_NOTE: &str = "echo. & echo Something went wrong. Press any key to close this window. & pause >nul & exit 1";
+const SIGN_IN_FAILURE_NOTE: &str =
+    "echo. & echo Something went wrong. Press any key to close this window. & pause >nul & exit 1";
 
 /// The raw command line for `cmd.exe`: a visible console window that runs the sign-in, waits
 /// for it, and stays open (with a note) only when the CLI reports a failure.
 fn console_command_line(executable: &Path, args: &[String]) -> Result<String, AppError> {
     let executable = executable.to_string_lossy();
     if executable.contains(['"', '%', '^', '\r', '\n']) {
-        return Err(setup_error("the CLI path has characters that cannot be put in a command line"));
+        return Err(setup_error(
+            "the CLI path has characters that cannot be put in a command line",
+        ));
     }
-    let safe = |arg: &String| !arg.is_empty() && arg.chars().all(|c| c.is_ascii_alphanumeric() || "-_.=".contains(c));
+    let safe = |arg: &String| {
+        !arg.is_empty()
+            && arg
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || "-_.=".contains(c))
+    };
     if !args.iter().all(safe) {
-        return Err(setup_error("unexpected characters in the sign-in arguments"));
+        return Err(setup_error(
+            "unexpected characters in the sign-in arguments",
+        ));
     }
-    let inner = format!("\"{executable}\" {} & if errorlevel 1 ({SIGN_IN_FAILURE_NOTE})", args.join(" "));
-    Ok(format!("/S /C \"start \"Screen Buddy sign-in\" /wait cmd /S /C \"{inner}\"\""))
+    let inner = format!(
+        "\"{executable}\" {} & if errorlevel 1 ({SIGN_IN_FAILURE_NOTE})",
+        args.join(" ")
+    );
+    Ok(format!(
+        "/S /C \"start \"Screen Buddy sign-in\" /wait cmd /S /C \"{inner}\"\""
+    ))
 }
 
 #[derive(Serialize)]
@@ -292,17 +326,27 @@ pub struct ConsoleExit {
 /// The sign-in is the vendor's: a browser opens, the student approves, the CLI writes the
 /// sign-in into the profile folder named in `invocation.env`. This app reads none of it.
 #[tauri::command]
-pub async fn start_sign_in(app: AppHandle, invocation: Invocation) -> Result<ConsoleExit, AppError> {
+pub async fn start_sign_in(
+    app: AppHandle,
+    invocation: Invocation,
+) -> Result<ConsoleExit, AppError> {
     known_provider(&invocation.program)?;
     let executable = cli::resolve(&invocation.program)
         .ok_or_else(|| setup_error(format!("{} is not installed", invocation.program)))?;
     let line = console_command_line(&executable, &invocation.args)?;
     let home = local_dir(&app)?;
-    let _ = append_log(&app, &format!("sign-in console opened for {}", invocation.program));
-    let result = tauri::async_runtime::spawn_blocking(move || open_console(&line, &invocation, &home))
-        .await
-        .map_err(|e| setup_error(e.to_string()))??;
-    let _ = append_log(&app, &format!("sign-in console closed with {:?}", result.code));
+    let _ = append_log(
+        &app,
+        &format!("sign-in console opened for {}", invocation.program),
+    );
+    let result =
+        tauri::async_runtime::spawn_blocking(move || open_console(&line, &invocation, &home))
+            .await
+            .map_err(|e| setup_error(e.to_string()))??;
+    let _ = append_log(
+        &app,
+        &format!("sign-in console closed with {:?}", result.code),
+    );
     Ok(result)
 }
 
@@ -310,7 +354,8 @@ pub async fn start_sign_in(app: AppHandle, invocation: Invocation) -> Result<Con
 fn open_console(line: &str, invocation: &Invocation, home: &Path) -> Result<ConsoleExit, AppError> {
     use std::os::windows::process::CommandExt;
 
-    let comspec = std::env::var_os("ComSpec").unwrap_or_else(|| r"C:\Windows\System32\cmd.exe".into());
+    let comspec =
+        std::env::var_os("ComSpec").unwrap_or_else(|| r"C:\Windows\System32\cmd.exe".into());
     let _ = std::fs::create_dir_all(home);
     let mut command = std::process::Command::new(comspec);
     command.raw_arg(line);
@@ -325,12 +370,16 @@ fn open_console(line: &str, invocation: &Invocation, home: &Path) -> Result<Cons
         .current_dir(home)
         .status()
         .map_err(|e| setup_error(format!("could not open the sign-in window: {e}")))?;
-    Ok(ConsoleExit { code: status.code() })
+    Ok(ConsoleExit {
+        code: status.code(),
+    })
 }
 
 #[cfg(not(windows))]
 fn open_console(_: &str, _: &Invocation, _: &Path) -> Result<ConsoleExit, AppError> {
-    Err(setup_error("the sign-in window is only wired up on Windows"))
+    Err(setup_error(
+        "the sign-in window is only wired up on Windows",
+    ))
 }
 
 // ---------------------------------------------------------------- install
@@ -357,12 +406,18 @@ pub struct Installer {
 ///   `irm https://x.ai/cli/install.ps1 | iex`. Installs to `%USERPROFILE%\.grok\bin`.
 pub fn installer(provider: &str) -> Result<Installer, AppError> {
     Ok(match known_provider(provider)? {
-        "claude" => Installer { script: "irm https://claude.ai/install.ps1 | iex", env: &[] },
+        "claude" => Installer {
+            script: "irm https://claude.ai/install.ps1 | iex",
+            env: &[],
+        },
         "codex" => Installer {
             script: "irm https://chatgpt.com/codex/install.ps1 | iex",
             env: &[("CODEX_NON_INTERACTIVE", "1")],
         },
-        _ => Installer { script: "irm https://x.ai/cli/install.ps1 | iex", env: &[] },
+        _ => Installer {
+            script: "irm https://x.ai/cli/install.ps1 | iex",
+            env: &[],
+        },
     })
 }
 
@@ -378,15 +433,24 @@ fn powershell() -> String {
 
 /// Runs the vendor's installer for `provider` and streams its output.
 #[tauri::command]
-pub async fn install_cli(app: AppHandle, provider: String, on_event: Channel<ProcessEvent>) -> Result<(), AppError> {
+pub async fn install_cli(
+    app: AppHandle,
+    provider: String,
+    on_event: Channel<ProcessEvent>,
+) -> Result<(), AppError> {
     let installer = installer(&provider)?;
     let _ = append_log(&app, &format!("install started for {provider}"));
     let dry_run = flag(DRY_RUN_VAR);
     tauri::async_runtime::spawn_blocking(move || {
         if dry_run {
-            let _ = on_event.send(ProcessEvent::Stdout { chunk: format!("[dry run] would run: {}\n", installer.script) });
+            let _ = on_event.send(ProcessEvent::Stdout {
+                chunk: format!("[dry run] would run: {}\n", installer.script),
+            });
             std::thread::sleep(Duration::from_millis(1500));
-            let _ = on_event.send(ProcessEvent::Exit { code: Some(0), reason: None });
+            let _ = on_event.send(ProcessEvent::Exit {
+                code: Some(0),
+                reason: None,
+            });
             return;
         }
         let invocation = Invocation {
@@ -399,13 +463,20 @@ pub async fn install_cli(app: AppHandle, provider: String, on_event: Channel<Pro
                 "Bypass",
                 "-Command",
                 // The installers print their own progress; hiding PowerShell's keeps it quick.
-                &format!("$ProgressPreference='SilentlyContinue'; {}", installer.script),
+                &format!(
+                    "$ProgressPreference='SilentlyContinue'; {}",
+                    installer.script
+                ),
             ]
             .map(String::from)
             .to_vec(),
             stdin: None,
             env_remove: Vec::new(),
-            env: installer.env.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(),
+            env: installer
+                .env
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect(),
             files: Vec::new(),
         };
         let scratch = std::env::temp_dir().join("screen-buddy-install");
@@ -447,7 +518,10 @@ mod tests {
             let installer = installer(id).unwrap();
             assert!(installer.script.starts_with("irm https://"), "{id}");
             assert!(installer.script.ends_with("| iex"), "{id}");
-            assert!(!installer.script.to_ascii_lowercase().contains("runas"), "{id}");
+            assert!(
+                !installer.script.to_ascii_lowercase().contains("runas"),
+                "{id}"
+            );
         }
     }
 
@@ -460,7 +534,11 @@ mod tests {
 
     #[test]
     fn an_installed_cli_reports_its_version_output() {
-        let (program, args) = if cfg!(windows) { ("cmd", ["/C", "echo 1.2.3"]) } else { ("sh", ["-c", "echo 1.2.3"]) };
+        let (program, args) = if cfg!(windows) {
+            ("cmd", ["/C", "echo 1.2.3"])
+        } else {
+            ("sh", ["-c", "echo 1.2.3"])
+        };
         let detection = detect(program, &args.map(String::from));
         assert_eq!(detection.state, DetectState::Installed);
         assert_eq!(detection.output.trim(), "1.2.3");
@@ -468,7 +546,11 @@ mod tests {
 
     #[test]
     fn a_cli_that_fails_is_broken() {
-        let (program, args) = if cfg!(windows) { ("cmd", ["/C", "exit 5"]) } else { ("sh", ["-c", "exit 5"]) };
+        let (program, args) = if cfg!(windows) {
+            ("cmd", ["/C", "exit 5"])
+        } else {
+            ("sh", ["-c", "exit 5"])
+        };
         let detection = detect(program, &args.map(String::from));
         assert_eq!(detection.state, DetectState::Broken);
         assert!(detection.detail.unwrap().contains("Some(5)"));
@@ -476,7 +558,11 @@ mod tests {
 
     #[test]
     fn builds_a_console_command_line_for_cmd() {
-        let line = console_command_line(Path::new(r"C:\Users\sam smith\.local\bin\claude.exe"), &["auth".into(), "login".into()]).unwrap();
+        let line = console_command_line(
+            Path::new(r"C:\Users\sam smith\.local\bin\claude.exe"),
+            &["auth".into(), "login".into()],
+        )
+        .unwrap();
         assert!(line.starts_with("/S /C \"start \"Screen Buddy sign-in\" /wait cmd /S /C \"\"C:\\Users\\sam smith\\.local\\bin\\claude.exe\" auth login & if errorlevel 1 ("));
         assert!(line.ends_with("exit 1)\"\""));
     }

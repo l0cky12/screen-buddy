@@ -101,7 +101,11 @@ pub fn resolve_in(program: &str, path: &OsStr) -> Option<PathBuf> {
     }
     let extensions: Vec<OsString> = if cfg!(windows) {
         let pathext = std::env::var("PATHEXT").unwrap_or_else(|_| ".COM;.EXE;.BAT;.CMD".into());
-        pathext.split(';').filter(|e| !e.is_empty()).map(OsString::from).collect()
+        pathext
+            .split(';')
+            .filter(|e| !e.is_empty())
+            .map(OsString::from)
+            .collect()
     } else {
         vec![OsString::new()]
     };
@@ -125,7 +129,9 @@ static LOGIN_PATH: Mutex<Option<(Instant, Vec<PathBuf>)>> = Mutex::new(None);
 /// The login shell's PATH entries plus the folders the vendors' macOS installers use, in case
 /// the shell could not be asked (no `$SHELL`, or a startup file that hangs).
 fn login_entries() -> Vec<PathBuf> {
-    let mut cache = LOGIN_PATH.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+    let mut cache = LOGIN_PATH
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     if let Some((at, entries)) = cache.as_ref() {
         if at.elapsed() < LOGIN_PATH_TTL {
             return entries.clone();
@@ -195,8 +201,9 @@ mod tree {
     use windows::core::PCWSTR;
     use windows::Win32::Foundation::{CloseHandle, HANDLE};
     use windows::Win32::System::JobObjects::{
-        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation, SetInformationJobObject,
-        TerminateJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, TerminateJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
     };
 
     pub fn prepare(_: &mut Command) {}
@@ -231,7 +238,10 @@ mod tree {
                     }
                 })
             };
-            Self { job, pid: child.id() }
+            Self {
+                job,
+                pid: child.id(),
+            }
         }
 
         pub fn kill(&self, child: &mut Child) {
@@ -285,7 +295,11 @@ mod tree {
         }
 
         pub fn kill(&self, child: &mut Child) {
-            let program = if std::path::Path::new("/bin/kill").is_file() { "/bin/kill" } else { "kill" };
+            let program = if std::path::Path::new("/bin/kill").is_file() {
+                "/bin/kill"
+            } else {
+                "kill"
+            };
             let _ = Command::new(program)
                 .args(["-s", "KILL", "--", &format!("-{}", self.group)])
                 .stdout(Stdio::null())
@@ -312,7 +326,11 @@ fn command(executable: &Path) -> Command {
     command
 }
 
-fn pump(mut reader: impl Read + Send + 'static, wrap: fn(String) -> ProcessEvent, tx: mpsc::Sender<ProcessEvent>) {
+fn pump(
+    mut reader: impl Read + Send + 'static,
+    wrap: fn(String) -> ProcessEvent,
+    tx: mpsc::Sender<ProcessEvent>,
+) {
     thread::spawn(move || {
         let mut buffer = [0u8; 8192];
         let mut pending = Vec::new();
@@ -341,7 +359,12 @@ fn pump(mut reader: impl Read + Send + 'static, wrap: fn(String) -> ProcessEvent
 }
 
 /// `run_until` with no way to cancel.
-pub fn run(invocation: &Invocation, work_dir: &Path, timeout: Duration, emit: impl FnMut(ProcessEvent)) {
+pub fn run(
+    invocation: &Invocation,
+    work_dir: &Path,
+    timeout: Duration,
+    emit: impl FnMut(ProcessEvent),
+) {
     run_until(invocation, work_dir, timeout, &AtomicBool::new(false), emit);
 }
 
@@ -360,7 +383,9 @@ pub fn run_until(
         return emit(fail(format!("{} is not on PATH", invocation.program)));
     };
     if let Err(error) = std::fs::create_dir_all(work_dir) {
-        return emit(fail(format!("could not create the working folder: {error}")));
+        return emit(fail(format!(
+            "could not create the working folder: {error}"
+        )));
     }
     for file in &invocation.files {
         let name = Path::new(&file.name);
@@ -393,13 +418,26 @@ pub fn run_until(
         .spawn()
     {
         Ok(child) => child,
-        Err(error) => return emit(fail(format!("could not start {}: {error}", executable.display()))),
+        Err(error) => {
+            return emit(fail(format!(
+                "could not start {}: {error}",
+                executable.display()
+            )))
+        }
     };
     let tree = tree::Tree::adopt(&child);
 
     let (tx, rx) = mpsc::channel();
-    pump(child.stdout.take().expect("piped"), |chunk| ProcessEvent::Stdout { chunk }, tx.clone());
-    pump(child.stderr.take().expect("piped"), |chunk| ProcessEvent::Stderr { chunk }, tx);
+    pump(
+        child.stdout.take().expect("piped"),
+        |chunk| ProcessEvent::Stdout { chunk },
+        tx.clone(),
+    );
+    pump(
+        child.stderr.take().expect("piped"),
+        |chunk| ProcessEvent::Stderr { chunk },
+        tx,
+    );
     let mut stdin = child.stdin.take().expect("piped");
     let input = invocation.stdin.clone().unwrap_or_default();
     // Write on a thread: a large stdin can fill the pipe before the child starts reading.
@@ -413,9 +451,13 @@ pub fn run_until(
         tree.kill(&mut child);
     }
     if reason == Some(ExitReason::Timeout) {
-        emit(ProcessEvent::Stderr { chunk: format!("\n[screen-buddy] killed after {timeout:?}\n") });
+        emit(ProcessEvent::Stderr {
+            chunk: format!("\n[screen-buddy] killed after {timeout:?}\n"),
+        });
     }
-    let code = status.or_else(|| child.wait().ok()).and_then(|status| status.code());
+    let code = status
+        .or_else(|| child.wait().ok())
+        .and_then(|status| status.code());
     drop(tree);
     emit(ProcessEvent::Exit { code, reason });
 }
@@ -465,14 +507,21 @@ mod tests {
     use std::sync::Arc;
 
     fn shell(script: &str) -> Invocation {
-        let (program, flag) = if cfg!(windows) { ("cmd", "/C") } else { ("sh", "-c") };
+        let (program, flag) = if cfg!(windows) {
+            ("cmd", "/C")
+        } else {
+            ("sh", "-c")
+        };
         Invocation {
             program: program.into(),
             args: vec![flag.into(), script.into()],
             stdin: None,
             env_remove: Vec::new(),
             env: HashMap::new(),
-            files: vec![InvocationFile { name: "note.txt".into(), base64: "aGk=".into() }],
+            files: vec![InvocationFile {
+                name: "note.txt".into(),
+                base64: "aGk=".into(),
+            }],
         }
     }
 
@@ -494,16 +543,31 @@ mod tests {
 
     fn collect(invocation: &Invocation) -> (String, Vec<ProcessEvent>) {
         let mut events = Vec::new();
-        run(invocation, &scratch("collect"), Duration::from_secs(20), |e| events.push(e));
+        run(
+            invocation,
+            &scratch("collect"),
+            Duration::from_secs(20),
+            |e| events.push(e),
+        );
         (stdout_of(&events), events)
     }
 
     #[test]
     fn writes_files_runs_in_the_work_dir_and_reports_exit() {
-        let script = if cfg!(windows) { "type note.txt & exit /b 3" } else { "cat note.txt; exit 3" };
+        let script = if cfg!(windows) {
+            "type note.txt & exit /b 3"
+        } else {
+            "cat note.txt; exit 3"
+        };
         let (stdout, events) = collect(&shell(script));
         assert_eq!(stdout.trim(), "hi");
-        assert_eq!(events.last(), Some(&ProcessEvent::Exit { code: Some(3), reason: None }));
+        assert_eq!(
+            events.last(),
+            Some(&ProcessEvent::Exit {
+                code: Some(3),
+                reason: None
+            })
+        );
     }
 
     #[test]
@@ -511,7 +575,10 @@ mod tests {
         let mut invocation = shell("");
         invocation.program = "screen-buddy-no-such-cli".into();
         let (_, events) = collect(&invocation);
-        assert!(matches!(events.as_slice(), [ProcessEvent::SpawnFailed { .. }]));
+        assert!(matches!(
+            events.as_slice(),
+            [ProcessEvent::SpawnFailed { .. }]
+        ));
     }
 
     #[test]
@@ -519,21 +586,35 @@ mod tests {
         let mut invocation = shell("");
         invocation.files[0].name = "../escape.txt".into();
         let (_, events) = collect(&invocation);
-        assert!(matches!(events.as_slice(), [ProcessEvent::SpawnFailed { .. }]));
+        assert!(matches!(
+            events.as_slice(),
+            [ProcessEvent::SpawnFailed { .. }]
+        ));
     }
 
     #[test]
     fn serializes_the_exit_reason_only_when_this_module_ended_the_process() {
-        let plain = serde_json::to_string(&ProcessEvent::Exit { code: Some(0), reason: None }).unwrap();
+        let plain = serde_json::to_string(&ProcessEvent::Exit {
+            code: Some(0),
+            reason: None,
+        })
+        .unwrap();
         assert_eq!(plain, r#"{"type":"exit","code":0}"#);
-        let killed = serde_json::to_string(&ProcessEvent::Exit { code: None, reason: Some(ExitReason::Timeout) }).unwrap();
+        let killed = serde_json::to_string(&ProcessEvent::Exit {
+            code: None,
+            reason: Some(ExitReason::Timeout),
+        })
+        .unwrap();
         assert_eq!(killed, r#"{"type":"exit","code":null,"reason":"timeout"}"#);
     }
 
     #[test]
     fn finds_the_path_between_the_markers_whatever_the_startup_files_print() {
         let output = format!("Welcome!\n{PATH_MARK}/opt/homebrew/bin:/usr/bin{PATH_MARK}\nbye");
-        assert_eq!(parse_marked_path(&output), Some("/opt/homebrew/bin:/usr/bin"));
+        assert_eq!(
+            parse_marked_path(&output),
+            Some("/opt/homebrew/bin:/usr/bin")
+        );
         assert_eq!(parse_marked_path(&format!("{PATH_MARK}{PATH_MARK}")), None);
         assert_eq!(parse_marked_path(&format!("{PATH_MARK}/usr/bin")), None);
         assert_eq!(parse_marked_path("no markers"), None);
@@ -570,10 +651,18 @@ exit $Code
             )
             .unwrap();
             let root = std::env::var("SystemRoot").unwrap_or_else(|_| r"C:\Windows".into());
-            let powershell = Path::new(&root).join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
-            let mut args: Vec<String> = ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File"]
-                .map(String::from)
-                .to_vec();
+            let powershell =
+                Path::new(&root).join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
+            let mut args: Vec<String> = [
+                "-NoLogo",
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+            ]
+            .map(String::from)
+            .to_vec();
             args.push(script.to_string_lossy().into_owned());
             args.extend(mode.split(' ').map(String::from));
             (powershell.to_string_lossy().into_owned(), args)
@@ -588,25 +677,44 @@ exit $Code
             args.extend(mode.split(' ').map(String::from));
             ("/bin/sh".to_string(), args)
         };
-        Invocation { program, args, stdin: None, env_remove: Vec::new(), env: HashMap::new(), files: Vec::new() }
+        Invocation {
+            program,
+            args,
+            stdin: None,
+            env_remove: Vec::new(),
+            env: HashMap::new(),
+            files: Vec::new(),
+        }
     }
 
     fn alive(pid: u32) -> bool {
         if cfg!(windows) {
-            let out = Command::new("tasklist").args(["/FI", &format!("PID eq {pid}"), "/NH", "/FO", "CSV"]).output().unwrap();
+            let out = Command::new("tasklist")
+                .args(["/FI", &format!("PID eq {pid}"), "/NH", "/FO", "CSV"])
+                .output()
+                .unwrap();
             String::from_utf8_lossy(&out.stdout).contains(&format!("\"{pid}\""))
         } else {
-            Command::new("kill").args(["-0", &pid.to_string()]).status().is_ok_and(|s| s.success())
+            Command::new("kill")
+                .args(["-0", &pid.to_string()])
+                .status()
+                .is_ok_and(|s| s.success())
         }
     }
 
     fn child_pid(dir: &Path) -> u32 {
         let deadline = Instant::now() + Duration::from_secs(5);
         loop {
-            if let Some(pid) = std::fs::read_to_string(dir.join("child.pid")).ok().and_then(|s| s.trim().parse().ok()) {
+            if let Some(pid) = std::fs::read_to_string(dir.join("child.pid"))
+                .ok()
+                .and_then(|s| s.trim().parse().ok())
+            {
                 return pid;
             }
-            assert!(Instant::now() < deadline, "the fake CLI never wrote child.pid");
+            assert!(
+                Instant::now() < deadline,
+                "the fake CLI never wrote child.pid"
+            );
             thread::sleep(Duration::from_millis(50));
         }
     }
@@ -620,7 +728,12 @@ exit $Code
         }
     }
 
-    fn run_fake(name: &str, mode: &str, timeout: Duration, cancel: Arc<AtomicBool>) -> (PathBuf, Vec<ProcessEvent>, Duration) {
+    fn run_fake(
+        name: &str,
+        mode: &str,
+        timeout: Duration,
+        cancel: Arc<AtomicBool>,
+    ) -> (PathBuf, Vec<ProcessEvent>, Duration) {
         let dir = scratch(name);
         let invocation = fake_cli(&dir, mode);
         let started = Instant::now();
@@ -631,10 +744,22 @@ exit $Code
 
     #[test]
     fn a_timeout_kills_the_fake_cli_and_its_child() {
-        let (dir, events, took) = run_fake("timeout", "sleep", Duration::from_secs(4), Arc::default());
+        let (dir, events, took) =
+            run_fake("timeout", "sleep", Duration::from_secs(4), Arc::default());
         assert!(stdout_of(&events).contains("started"), "{events:?}");
-        assert!(matches!(events.last(), Some(ProcessEvent::Exit { reason: Some(ExitReason::Timeout), .. })), "{events:?}");
-        assert!(events.iter().any(|e| matches!(e, ProcessEvent::Stderr { chunk } if chunk.contains("killed after"))));
+        assert!(
+            matches!(
+                events.last(),
+                Some(ProcessEvent::Exit {
+                    reason: Some(ExitReason::Timeout),
+                    ..
+                })
+            ),
+            "{events:?}"
+        );
+        assert!(events.iter().any(
+            |e| matches!(e, ProcessEvent::Stderr { chunk } if chunk.contains("killed after"))
+        ));
         assert!(took < Duration::from_secs(10), "took {took:?}");
         assert_gone(child_pid(&dir));
     }
@@ -653,16 +778,38 @@ exit $Code
             }
             events.push(e);
         });
-        let stopped_in = cancelled_at.expect("the fake CLI printed its first line").elapsed();
-        assert!(matches!(events.last(), Some(ProcessEvent::Exit { reason: Some(ExitReason::Cancelled), .. })), "{events:?}");
-        assert!(stopped_in < Duration::from_secs(3), "stopping took {stopped_in:?}");
+        let stopped_in = cancelled_at
+            .expect("the fake CLI printed its first line")
+            .elapsed();
+        assert!(
+            matches!(
+                events.last(),
+                Some(ProcessEvent::Exit {
+                    reason: Some(ExitReason::Cancelled),
+                    ..
+                })
+            ),
+            "{events:?}"
+        );
+        assert!(
+            stopped_in < Duration::from_secs(3),
+            "stopping took {stopped_in:?}"
+        );
         assert_gone(child_pid(&dir));
     }
 
     #[test]
     fn reports_the_fake_clis_exit_code_and_cleans_up_what_it_left_running() {
-        let (dir, events, took) = run_fake("exit", "exit 7", Duration::from_secs(60), Arc::default());
-        assert_eq!(events.last(), Some(&ProcessEvent::Exit { code: Some(7), reason: None }), "{events:?}");
+        let (dir, events, took) =
+            run_fake("exit", "exit 7", Duration::from_secs(60), Arc::default());
+        assert_eq!(
+            events.last(),
+            Some(&ProcessEvent::Exit {
+                code: Some(7),
+                reason: None
+            }),
+            "{events:?}"
+        );
         // The left-behind child holds the output pipes open, so the run waits LINGER and then ends.
         assert!(took < Duration::from_secs(15), "took {took:?}");
         assert_gone(child_pid(&dir));
@@ -670,9 +817,26 @@ exit $Code
 
     #[test]
     fn a_cancel_before_the_start_still_ends_with_one_exit() {
-        let (_, events, took) = run_fake("early", "sleep", Duration::from_secs(60), Arc::new(AtomicBool::new(true)));
-        assert!(matches!(events.last(), Some(ProcessEvent::Exit { reason: Some(ExitReason::Cancelled), .. })));
-        assert_eq!(events.iter().filter(|e| matches!(e, ProcessEvent::Exit { .. })).count(), 1);
+        let (_, events, took) = run_fake(
+            "early",
+            "sleep",
+            Duration::from_secs(60),
+            Arc::new(AtomicBool::new(true)),
+        );
+        assert!(matches!(
+            events.last(),
+            Some(ProcessEvent::Exit {
+                reason: Some(ExitReason::Cancelled),
+                ..
+            })
+        ));
+        assert_eq!(
+            events
+                .iter()
+                .filter(|e| matches!(e, ProcessEvent::Exit { .. }))
+                .count(),
+            1
+        );
         assert!(took < Duration::from_secs(10), "took {took:?}");
     }
 }

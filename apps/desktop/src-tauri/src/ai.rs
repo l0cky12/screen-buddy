@@ -28,12 +28,17 @@ fn ai_error(message: impl Into<String>) -> AppError {
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
-    mutex.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    mutex
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 /// True when `candidate` is `root` or below it and never steps out with `..`.
 fn inside(root: &Path, candidate: &Path) -> bool {
-    candidate.starts_with(root) && !candidate.components().any(|part| matches!(part, Component::ParentDir))
+    candidate.starts_with(root)
+        && !candidate
+            .components()
+            .any(|part| matches!(part, Component::ParentDir))
 }
 
 // ---------------------------------------------------------------- folders
@@ -58,9 +63,17 @@ pub fn prepare_dirs(app: AppHandle, provider: String) -> Result<Dirs, AppError> 
     // run that crashed or was killed with the app.
     SWEPT.call_once(|| sweep(&work_root));
     let profile = root.join("profiles").join(provider);
-    std::fs::create_dir_all(&profile).map_err(|e| ai_error(format!("could not create the profile folder: {e}")))?;
-    let work = work_root.join(format!("{}-{}", now_ms(), WORK_COUNTER.fetch_add(1, Ordering::Relaxed)));
-    Ok(Dirs { profile_dir: profile.to_string_lossy().into_owned(), work_dir: work.to_string_lossy().into_owned() })
+    std::fs::create_dir_all(&profile)
+        .map_err(|e| ai_error(format!("could not create the profile folder: {e}")))?;
+    let work = work_root.join(format!(
+        "{}-{}",
+        now_ms(),
+        WORK_COUNTER.fetch_add(1, Ordering::Relaxed)
+    ));
+    Ok(Dirs {
+        profile_dir: profile.to_string_lossy().into_owned(),
+        work_dir: work.to_string_lossy().into_owned(),
+    })
 }
 
 fn sweep(work_root: &Path) {
@@ -115,7 +128,10 @@ impl ProfileGate {
                 return None;
             }
             if busy.insert(profile.to_string()) {
-                return Some(Turn { gate: self, profile: profile.to_string() });
+                return Some(Turn {
+                    gate: self,
+                    profile: profile.to_string(),
+                });
             }
             busy = match self.freed.wait_timeout(busy, Duration::from_millis(100)) {
                 Ok((guard, _)) => guard,
@@ -145,11 +161,17 @@ fn cancel_flag(run_id: &str) -> Arc<AtomicBool> {
     lock(&RUNS).entry(run_id.to_string()).or_default().clone()
 }
 
-fn check_invocation(app: &AppHandle, invocation: &Invocation, work_dir: &str) -> Result<PathBuf, AppError> {
+fn check_invocation(
+    app: &AppHandle,
+    invocation: &Invocation,
+    work_dir: &str,
+) -> Result<PathBuf, AppError> {
     known_provider(&invocation.program)?;
     let work = PathBuf::from(work_dir);
     if !inside(&local_dir(app)?.join("work"), &work) {
-        return Err(ai_error("the working folder must be inside the app's work folder"));
+        return Err(ai_error(
+            "the working folder must be inside the app's work folder",
+        ));
     }
     Ok(work)
 }
@@ -175,7 +197,10 @@ pub async fn run_cli(
             let _ = on_event.send(event);
         };
         let Some(_turn) = GATE.enter(&invocation.program, &cancel) else {
-            return send(ProcessEvent::Exit { code: None, reason: Some(ExitReason::Cancelled) });
+            return send(ProcessEvent::Exit {
+                code: None,
+                reason: Some(ExitReason::Cancelled),
+            });
         };
         let timeout = Duration::from_secs(timeout_secs.clamp(1, 900));
         cli::run_until(&invocation, &work, timeout, &cancel, send);
@@ -225,10 +250,15 @@ mod tests {
                 tx.send(Instant::now()).unwrap();
             })
         };
-        assert!(rx.recv_timeout(Duration::from_millis(300)).is_err(), "the second run started early");
+        assert!(
+            rx.recv_timeout(Duration::from_millis(300)).is_err(),
+            "the second run started early"
+        );
         let released = Instant::now();
         drop(first);
-        let started = rx.recv_timeout(Duration::from_secs(2)).expect("the second run never started");
+        let started = rx
+            .recv_timeout(Duration::from_secs(2))
+            .expect("the second run never started");
         assert!(started >= released);
         waiter.join().unwrap();
     }
@@ -244,7 +274,10 @@ mod tests {
         };
         thread::sleep(Duration::from_millis(150));
         cancel.store(true, Ordering::SeqCst);
-        assert!(waiter.join().unwrap(), "a cancelled wait must not get a turn");
+        assert!(
+            waiter.join().unwrap(),
+            "a cancelled wait must not get a turn"
+        );
     }
 
     #[test]
