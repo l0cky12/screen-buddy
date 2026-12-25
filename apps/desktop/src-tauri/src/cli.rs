@@ -61,7 +61,11 @@ pub fn resolve_in(program: &str, path: &OsStr) -> Option<PathBuf> {
     }
     let extensions: Vec<OsString> = if cfg!(windows) {
         let pathext = std::env::var("PATHEXT").unwrap_or_else(|_| ".COM;.EXE;.BAT;.CMD".into());
-        pathext.split(';').filter(|e| !e.is_empty()).map(OsString::from).collect()
+        pathext
+            .split(';')
+            .filter(|e| !e.is_empty())
+            .map(OsString::from)
+            .collect()
     } else {
         vec![OsString::new()]
     };
@@ -88,7 +92,11 @@ fn command(executable: &Path) -> Command {
     command
 }
 
-fn pump(mut reader: impl Read + Send + 'static, wrap: fn(String) -> ProcessEvent, tx: mpsc::Sender<ProcessEvent>) {
+fn pump(
+    mut reader: impl Read + Send + 'static,
+    wrap: fn(String) -> ProcessEvent,
+    tx: mpsc::Sender<ProcessEvent>,
+) {
     thread::spawn(move || {
         let mut buffer = [0u8; 8192];
         let mut pending = Vec::new();
@@ -118,13 +126,20 @@ fn pump(mut reader: impl Read + Send + 'static, wrap: fn(String) -> ProcessEvent
 
 /// Runs `invocation` in `work_dir` (created if needed) and reports every event to `emit`.
 /// Kills the child after `timeout`. Always ends with `Exit` or `SpawnFailed`.
-pub fn run(invocation: &Invocation, work_dir: &Path, timeout: Duration, mut emit: impl FnMut(ProcessEvent)) {
+pub fn run(
+    invocation: &Invocation,
+    work_dir: &Path,
+    timeout: Duration,
+    mut emit: impl FnMut(ProcessEvent),
+) {
     let fail = |detail: String| ProcessEvent::SpawnFailed { detail };
     let Some(executable) = resolve(&invocation.program) else {
         return emit(fail(format!("{} is not on PATH", invocation.program)));
     };
     if let Err(error) = std::fs::create_dir_all(work_dir) {
-        return emit(fail(format!("could not create the working folder: {error}")));
+        return emit(fail(format!(
+            "could not create the working folder: {error}"
+        )));
     }
     for file in &invocation.files {
         let name = Path::new(&file.name);
@@ -157,12 +172,25 @@ pub fn run(invocation: &Invocation, work_dir: &Path, timeout: Duration, mut emit
         .spawn()
     {
         Ok(child) => child,
-        Err(error) => return emit(fail(format!("could not start {}: {error}", executable.display()))),
+        Err(error) => {
+            return emit(fail(format!(
+                "could not start {}: {error}",
+                executable.display()
+            )))
+        }
     };
 
     let (tx, rx) = mpsc::channel();
-    pump(child.stdout.take().expect("piped"), |chunk| ProcessEvent::Stdout { chunk }, tx.clone());
-    pump(child.stderr.take().expect("piped"), |chunk| ProcessEvent::Stderr { chunk }, tx);
+    pump(
+        child.stdout.take().expect("piped"),
+        |chunk| ProcessEvent::Stdout { chunk },
+        tx.clone(),
+    );
+    pump(
+        child.stderr.take().expect("piped"),
+        |chunk| ProcessEvent::Stderr { chunk },
+        tx,
+    );
     let mut stdin = child.stdin.take().expect("piped");
     let input = invocation.stdin.clone().unwrap_or_default();
     // Write on a thread: a large stdin can fill the pipe before the child starts reading.
@@ -183,7 +211,9 @@ pub fn run(invocation: &Invocation, work_dir: &Path, timeout: Duration, mut emit
         }
         if Instant::now() > deadline {
             let _ = child.kill();
-            emit(ProcessEvent::Stderr { chunk: format!("\n[screen-buddy] killed after {timeout:?}\n") });
+            emit(ProcessEvent::Stderr {
+                chunk: format!("\n[screen-buddy] killed after {timeout:?}\n"),
+            });
             break;
         }
     }
@@ -196,21 +226,30 @@ mod tests {
     use super::*;
 
     fn shell(script: &str) -> Invocation {
-        let (program, flag) = if cfg!(windows) { ("cmd", "/C") } else { ("sh", "-c") };
+        let (program, flag) = if cfg!(windows) {
+            ("cmd", "/C")
+        } else {
+            ("sh", "-c")
+        };
         Invocation {
             program: program.into(),
             args: vec![flag.into(), script.into()],
             stdin: None,
             env_remove: Vec::new(),
             env: HashMap::new(),
-            files: vec![InvocationFile { name: "note.txt".into(), base64: "aGk=".into() }],
+            files: vec![InvocationFile {
+                name: "note.txt".into(),
+                base64: "aGk=".into(),
+            }],
         }
     }
 
     fn collect(invocation: &Invocation) -> (String, Vec<ProcessEvent>) {
         let dir = std::env::temp_dir().join(format!("sb-cli-test-{}", std::process::id()));
         let mut events = Vec::new();
-        run(invocation, &dir, Duration::from_secs(20), |e| events.push(e));
+        run(invocation, &dir, Duration::from_secs(20), |e| {
+            events.push(e)
+        });
         let stdout = events
             .iter()
             .filter_map(|e| match e {
@@ -223,7 +262,11 @@ mod tests {
 
     #[test]
     fn writes_files_runs_in_the_work_dir_and_reports_exit() {
-        let script = if cfg!(windows) { "type note.txt & exit /b 3" } else { "cat note.txt; exit 3" };
+        let script = if cfg!(windows) {
+            "type note.txt & exit /b 3"
+        } else {
+            "cat note.txt; exit 3"
+        };
         let (stdout, events) = collect(&shell(script));
         assert_eq!(stdout.trim(), "hi");
         assert_eq!(events.last(), Some(&ProcessEvent::Exit { code: Some(3) }));
@@ -234,7 +277,10 @@ mod tests {
         let mut invocation = shell("");
         invocation.program = "screen-buddy-no-such-cli".into();
         let (_, events) = collect(&invocation);
-        assert!(matches!(events.as_slice(), [ProcessEvent::SpawnFailed { .. }]));
+        assert!(matches!(
+            events.as_slice(),
+            [ProcessEvent::SpawnFailed { .. }]
+        ));
     }
 
     #[test]
@@ -242,6 +288,9 @@ mod tests {
         let mut invocation = shell("");
         invocation.files[0].name = "../escape.txt".into();
         let (_, events) = collect(&invocation);
-        assert!(matches!(events.as_slice(), [ProcessEvent::SpawnFailed { .. }]));
+        assert!(matches!(
+            events.as_slice(),
+            [ProcessEvent::SpawnFailed { .. }]
+        ));
     }
 }

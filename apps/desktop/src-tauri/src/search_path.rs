@@ -40,7 +40,10 @@ pub fn merge(process: &OsStr, extra: &[PathBuf]) -> OsString {
 
 fn same_path(a: &std::path::Path, b: &std::path::Path) -> bool {
     let (a, b) = (a.to_string_lossy(), b.to_string_lossy());
-    let (a, b) = (a.trim_end_matches(['\\', '/']), b.trim_end_matches(['\\', '/']));
+    let (a, b) = (
+        a.trim_end_matches(['\\', '/']),
+        b.trim_end_matches(['\\', '/']),
+    );
     if cfg!(windows) {
         a.eq_ignore_ascii_case(b)
     } else {
@@ -108,7 +111,9 @@ fn registry_entries() -> Vec<PathBuf> {
             .output();
         let Ok(output) = output else { continue };
         let text = String::from_utf8_lossy(&output.stdout);
-        let Some(value) = parse_reg_value(&text, "Path") else { continue };
+        let Some(value) = parse_reg_value(&text, "Path") else {
+            continue;
+        };
         let value = expand_vars(&value, |name| std::env::var(name).ok());
         entries.extend(std::env::split_paths(&value));
     }
@@ -132,13 +137,22 @@ mod tests {
             Some("C:\\Program Files\\x;%USERPROFILE%\\.local\\bin")
         );
         assert_eq!(parse_reg_value(output, "Nope"), None);
-        assert_eq!(parse_reg_value("ERROR: The system was unable to find the specified registry key or value.", "Path"), None);
+        assert_eq!(
+            parse_reg_value(
+                "ERROR: The system was unable to find the specified registry key or value.",
+                "Path"
+            ),
+            None
+        );
     }
 
     #[test]
     fn expands_known_variables_and_leaves_unknown_ones() {
         let lookup = |name: &str| (name == "USERPROFILE").then(|| "C:\\Users\\sam".to_string());
-        assert_eq!(expand_vars("%USERPROFILE%\\bin;%NOPE%\\x;100%", lookup), "C:\\Users\\sam\\bin;%NOPE%\\x;100%");
+        assert_eq!(
+            expand_vars("%USERPROFILE%\\bin;%NOPE%\\x;100%", lookup),
+            "C:\\Users\\sam\\bin;%NOPE%\\x;100%"
+        );
     }
 
     #[test]
@@ -148,14 +162,24 @@ mod tests {
         let extra = vec![PathBuf::from("/b/"), PathBuf::from("/c"), PathBuf::new()];
         let merged = merge(&process, &extra);
         let parts: Vec<PathBuf> = std::env::split_paths(&merged).collect();
-        assert_eq!(parts, vec![PathBuf::from("/a"), PathBuf::from("/b"), PathBuf::from("/c")]);
+        assert_eq!(
+            parts,
+            vec![
+                PathBuf::from("/a"),
+                PathBuf::from("/b"),
+                PathBuf::from("/c")
+            ]
+        );
     }
 
     #[cfg(windows)]
     #[test]
     fn the_registry_path_has_system_folders_after_expansion() {
         let entries = registry_entries();
-        assert!(entries.iter().any(|e| e.to_string_lossy().to_ascii_lowercase().ends_with("system32")));
+        assert!(entries.iter().any(|e| e
+            .to_string_lossy()
+            .to_ascii_lowercase()
+            .ends_with("system32")));
         assert!(!entries.iter().any(|e| e.to_string_lossy().contains('%')));
     }
 }
