@@ -3,7 +3,8 @@
 //!
 //!   cargo run --example record_cli -- <plan.json> <out-dir> [provider-scenario ...]
 //!
-//! `packages/ai/scripts/fixtures.mts plan` writes the plan from the TypeScript adapters.
+//! `packages/ai/scripts/fixtures.mts plan` writes the plan from the TypeScript adapters, including
+//! the sign-in checks (`status-signed-in`, `status-signed-out`) that `status()` runs.
 //! Env values and arguments may use two placeholders:
 //!   {EMPTY_DIR}  a fresh empty folder, to run a CLI with no sign-in
 //!   {STUB_URL}   a local server that answers every request with HTTP 429, so the real CLI
@@ -190,7 +191,7 @@ fn main() {
             |event| match event {
                 ProcessEvent::Stdout { chunk } => recording.stdout.push_str(&chunk),
                 ProcessEvent::Stderr { chunk } => recording.stderr.push_str(&chunk),
-                ProcessEvent::Exit { code } => recording.exit_code = code,
+                ProcessEvent::Exit { code, .. } => recording.exit_code = code,
                 ProcessEvent::SpawnFailed { detail } => recording.spawn_failed = Some(detail),
             },
         );

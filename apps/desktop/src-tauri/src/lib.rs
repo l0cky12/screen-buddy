@@ -5,6 +5,7 @@
 //! Each window loads its own page of the bundled frontend; see [`app_windows`]
 //! for the labels and the commands module for the IPC surface.
 
+pub mod ai;
 pub mod app_windows;
 pub mod ask;
 pub mod capture;
@@ -23,6 +24,8 @@ pub mod search_path;
 pub mod setup;
 pub mod shortcut;
 pub mod state;
+pub mod visuals;
+pub mod workspace;
 
 use std::sync::Arc;
 
@@ -48,6 +51,8 @@ pub fn run() {
             app_windows::create_all(app.handle())?;
             if setup::needs_wizard(app.handle()) {
                 setup::open_wizard(app.handle())?;
+            } else {
+                workspace::open(app.handle())?;
             }
             Ok(())
         })
@@ -69,6 +74,7 @@ pub fn run() {
                 }
                 WindowEvent::Destroyed if window.label() == setup::SETUP => {
                     setup::wizard_closed(app);
+                    workspace::open_later(app);
                 }
                 _ => {}
             }
@@ -93,10 +99,21 @@ pub fn run() {
             setup::log_step,
             setup::finish_setup,
             setup::detect_clis,
-            setup::prepare_dirs,
-            setup::run_cli,
+            ai::prepare_dirs,
+            ai::run_cli,
+            ai::cancel_cli,
             setup::start_sign_in,
             setup::install_cli,
+            visuals::synthesize_speech,
+            visuals::take_generated_image,
+            workspace::open_workspace,
+            workspace::open_setup,
+            workspace::workspace_read_text,
+            workspace::workspace_write_text,
+            workspace::workspace_read_bytes,
+            workspace::workspace_write_bytes,
+            workspace::workspace_list,
+            workspace::workspace_remove_tree,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Screen Buddy");

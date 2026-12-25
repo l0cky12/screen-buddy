@@ -1,0 +1,50 @@
+{
+  "provider": "grok",
+  "scenario": "status-signed-in",
+  "cliVersion": "grok 1.0.98 (11c359439e88) [stable]",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "grok",
+    "args": [
+      "--prompt-json",
+      "[{\"type\":\"text\",\"text\":\"Reply with OK.\"}]",
+      "--output-format",
+      "stream-json",
+      "--system-prompt-file",
+      "system.txt",
+      "--tools",
+      "read_file",
+      "--no-memory",
+      "--no-subagents",
+      "--disable-web-search",
+      "--max-turns",
+      "6"
+    ],
+    "stdinChars": null,
+    "envRemove": [
+      "XAI_API_KEY",
+      "GROK_CODE_XAI_API_KEY",
+      "GROK_CLI_CHAT_PROXY_BASE_URL",
+      "GROK_MODELS_BASE_URL"
+    ],
+    "env": {
+      "GROK_HOME": "C:/sb-ws-b/fx-work/profiles/grok",
+      "HOME": "C:/sb-ws-b/fx-work/profiles/grok",
+      "USERPROFILE": "C:/sb-ws-b/fx-work/profiles/grok"
+    },
+    "files": [
+      {
+        "name": "system.txt",
+        "bytes": 66
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 26827,
+  "stdout": "{\"type\":\"system\",\"subtype\":\"init\",\"apiKeySource\":\"login\",\"cwd\":\"C:\\\\sb-ws-b\\\\fx-work\\\\grok-status-signed-in\",\"session_id\":\"01a2abdf-8e59-7a53-9a87-7d31e9eca9b3\",\"model\":\"grok-4.7\",\"permissionMode\":\"default\"}\n{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Reply with OK.\"}]},\"session_id\":\"01a2abdf-8e59-7a53-9a87-7d31e9eca9b3\"}\n{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"OK\"}]},\"session_id\":\"01a2abdf-8e59-7a53-9a87-7d31e9eca9b3\"}\n{\"type\":\"result\",\"subtype\":\"success\",\"duration_ms\":1573,\"duration_api_ms\":1573,\"is_error\":false,\"result\":\"OK\",\"session_id\":\"01a2abdf-8e59-7a53-9a87-7d31e9eca9b3\",\"request_id\":\"21ce5a40-eada-4514-a120-51600ce9fe89\",\"usage\":{\"inputTokens\":4064,\"outputTokens\":28,\"cacheReadTokens\":1152,\"cacheWriteTokens\":0,\"reasoningTokens\":27}}\n",
+  "stderr": ""
+}

@@ -27,6 +27,8 @@ export const failureMessages: Record<Failure, string> = {
   rate_limited: "You've reached your AI plan's limit for now. Try again later.",
   unsupported_input:
     "Your AI can't read this kind of file. Mark the part you want on the page and make cards from that mark.",
+  timed_out: "Your AI took too long, so it was stopped. Try again.",
+  cancelled: "This was stopped before it finished.",
   failed: "Something went wrong while asking your AI. Try again.",
   no_cards: "Your AI answered, but its answer had no flashcards in it. Try again.",
 };

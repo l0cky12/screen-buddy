@@ -1,8 +1,12 @@
-import { Channel, invoke } from "@tauri-apps/api/core";
-import { providerIds, type Invocation, type ProcessEvent, type ProviderId, type Spawn } from "@screen-buddy/ai";
+import { invoke } from "@tauri-apps/api/core";
+import { providerIds, type Invocation, type ProcessEvent, type ProviderId } from "@screen-buddy/ai";
 import { providers } from "@screen-buddy/ai/providers";
+import { streamOf, toNative } from "../ai/native";
 
 /** The Rust side of the first-run wizard. See `src-tauri/src/setup.rs`. */
+
+/** Moved to `../ai` with the rest of the CLI bridge; re-exported so the wizard keeps its imports. */
+export { prepareDirs, tauriSpawn, toNative } from "../ai/native";
 
 export type Detection = {
   provider: ProviderId;
@@ -16,56 +20,9 @@ export type Detection = {
 
 export type SetupMode = { dryRunInstall: boolean; searchPathOverridden: boolean; dataDir: string };
 
-type NativeInvocation = Omit<Invocation, "files"> & { files: { name: string; base64: string }[] };
-
-function base64(bytes: Uint8Array) {
-  let text = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(text);
-}
-
-/** Bytes do not cross IPC as JSON, so attachments travel as base64. */
-export function toNative(invocation: Invocation): NativeInvocation {
-  return { ...invocation, files: invocation.files.map((f) => ({ name: f.name, base64: base64(f.bytes) })) };
-}
-
-/**
- * Turns a Rust command that reports through a `Channel` into an async stream. The stream ends
- * when the command returns, and throws if the command failed.
- */
-async function* streamOf<T>(start: (channel: Channel<T>) => Promise<unknown>): AsyncGenerator<T> {
-  const queue: T[] = [];
-  let wake: (() => void) | undefined;
-  let finished = false;
-  let failure: unknown;
-  const channel = new Channel<T>();
-  channel.onmessage = (event) => {
-    queue.push(event);
-    wake?.();
-  };
-  void start(channel)
-    .catch((error: unknown) => {
-      failure = error;
-    })
-    .finally(() => {
-      finished = true;
-      wake?.();
-    });
-  for (;;) {
-    while (queue.length) yield queue.shift() as T;
-    if (finished) break;
-    await new Promise<void>((resolve) => {
-      wake = resolve;
-    });
-  }
-  if (failure !== undefined) throw failure instanceof Error ? failure : new Error(String(failure));
-}
-
 export const setupMode = () => invoke<SetupMode>("setup_mode");
 export const logStep = (step: string) => invoke<void>("log_step", { step }).catch(() => {});
 export const finishSetup = () => invoke<void>("finish_setup");
-export const prepareDirs = (provider: ProviderId) =>
-  invoke<{ profileDir: string; workDir: string }>("prepare_dirs", { provider });
 
 /** Looks for one CLI and runs its version command. Calls for different providers run in parallel. */
 export async function detectCli(provider: ProviderId): Promise<Detection> {
@@ -91,17 +48,4 @@ export const installCli = (provider: ProviderId) =>
 export async function signInConsole(invocation: Invocation) {
   const { code } = await invoke<{ code: number | null }>("start_sign_in", { invocation: toNative(invocation) });
   return code;
-}
-
-/** A `Spawn` for the `ask(...)` contract that runs the process in Rust. */
-export function tauriSpawn(timeoutSecs: number): Spawn {
-  return async function* (invocation, workDir) {
-    try {
-      yield* streamOf<ProcessEvent>((onEvent) =>
-        invoke("run_cli", { invocation: toNative(invocation), workDir, timeoutSecs, onEvent }),
-      );
-    } catch (error) {
-      yield { type: "spawn_failed", detail: error instanceof Error ? error.message : String(error) };
-    }
-  };
 }

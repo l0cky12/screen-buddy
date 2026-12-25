@@ -218,6 +218,18 @@ describe("flashcards from the student's AI, replayed from recorded CLI transcrip
     }
   });
 
+  it("say so when the AI ran past the time limit and was stopped", async () => {
+    const spawn: Spawn = async function* () {
+      yield { type: "exit", code: null, reason: "timeout" };
+    };
+    const result = await makeFlashcards(askWith(spawn), request);
+    expect(result).toMatchObject({
+      ok: false,
+      failure: "timed_out",
+      message: expect.stringContaining("took too long"),
+    });
+  });
+
   it("tell a ChatGPT student to mark part of a PDF, which it cannot read whole", async () => {
     let started = false;
     const spawn: Spawn = async function* () {

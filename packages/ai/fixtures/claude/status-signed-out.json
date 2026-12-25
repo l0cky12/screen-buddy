@@ -1,0 +1,44 @@
+{
+  "provider": "claude",
+  "scenario": "status-signed-out",
+  "cliVersion": "2.1.358 (Claude Code)",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI with an empty profile folder",
+  "invocation": {
+    "program": "claude",
+    "args": ["auth", "status"],
+    "stdinChars": null,
+    "envRemove": [
+      "ANTHROPIC_API_KEY",
+      "ANTHROPIC_AUTH_TOKEN",
+      "ANTHROPIC_BASE_URL",
+      "ANTHROPIC_CUSTOM_HEADERS",
+      "CLAUDE_CODE_OAUTH_TOKEN",
+      "CLAUDE_CODE_OAUTH_REFRESH_TOKEN",
+      "CLAUDE_CODE_OAUTH_SCOPES",
+      "ANTHROPIC_PROFILE",
+      "ANTHROPIC_FEDERATION_RULE_ID",
+      "ANTHROPIC_ORGANIZATION_ID",
+      "CLAUDE_CODE_USE_BEDROCK",
+      "CLAUDE_CODE_USE_VERTEX",
+      "CLAUDE_CODE_USE_FOUNDRY",
+      "CLAUDE_CODE_USE_MANTLE",
+      "CLAUDE_CODE_USE_ANTHROPIC_AWS",
+      "CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD",
+      "CLAUDECODE",
+      "CLAUDE_CODE_ENTRYPOINT"
+    ],
+    "env": {
+      "CLAUDE_CONFIG_DIR": "{EMPTY_DIR}",
+      "ANTHROPIC_CONFIG_DIR": "{EMPTY_DIR}/anthropic"
+    },
+    "files": []
+  },
+  "stubRequests": [],
+  "exitCode": 1,
+  "spawnFailed": null,
+  "durationMs": 1534,
+  "stdout": "{\n  \"loggedIn\": false,\n  \"authMethod\": \"none\",\n  \"apiProvider\": \"firstParty\",\n  \"analyticsDisabled\": false,\n  \"projectsDirectory\": \"C:\\\\Users\\\\student\\\\AppData\\\\Local\\\\Temp\\\\sb-empty-claude-status-signed-out-1798179845\\\\projects\",\n  \"configDirectory\": \"C:\\\\Users\\\\student\\\\AppData\\\\Local\\\\Temp\\\\sb-empty-claude-status-signed-out-1798179845\",\n  \"loginExpiresAt\": null,\n  \"consoleProfileSignInOffered\": true,\n  \"consoleProfileSignInFirst\": true\n}\n",
+  "stderr": ""
+}
