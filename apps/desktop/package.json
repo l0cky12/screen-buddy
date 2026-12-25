@@ -13,6 +13,7 @@
   "dependencies": {
     "@screen-buddy/ai": "0.1.0",
     "@screen-buddy/annotations": "0.1.0",
+    "@screen-buddy/study": "0.1.0",
     "@screen-buddy/ui": "0.1.0",
     "@screen-buddy/visuals": "0.1.0",
     "@screen-buddy/workspace": "0.1.0",

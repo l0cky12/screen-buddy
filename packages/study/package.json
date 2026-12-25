@@ -1,0 +1,19 @@
+{
+  "name": "@screen-buddy/study",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@screen-buddy/ai": "0.1.0",
+    "@screen-buddy/workspace": "0.1.0",
+    "zod": "4.6.7"
+  }
+}

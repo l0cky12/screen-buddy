@@ -21,6 +21,7 @@ export default defineConfig({
         "setup.html",
         "workspace.html",
         "visuals.html",
+        "study.html",
       ],
     },
   },
