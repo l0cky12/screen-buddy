@@ -1,0 +1,59 @@
+{
+  "voice": "Microsoft Zira Desktop (Windows SAPI, System.Speech)",
+  "rate": 1,
+  "measuredAt": "2026-12-24",
+  "measuredWith": "spikes/video/lib/tts.ps1, WAV data length / byte rate",
+  "secondsPerScene": {
+    "photosynthesis": [
+      5.409,
+      5.989,
+      5.529,
+      6.758,
+      5.488,
+      7.108
+    ],
+    "mitosis": [
+      6.533,
+      7.288,
+      6.014,
+      5.349,
+      6.263,
+      5.143,
+      8.178
+    ],
+    "newton2": [
+      3.649,
+      5.244,
+      3.584,
+      3.964,
+      7.203,
+      5.509,
+      4.089
+    ],
+    "ww1": [
+      6.973,
+      6.273,
+      5.598,
+      4.734,
+      7.593,
+      8.403
+    ],
+    "binary-search": [
+      6.168,
+      4.694,
+      5.364,
+      6.229,
+      5.219,
+      5.174
+    ],
+    "mitosis-short": [
+      3.869,
+      4.734,
+      4.579,
+      4.369,
+      4.939,
+      5.333,
+      5.674
+    ]
+  }
+}

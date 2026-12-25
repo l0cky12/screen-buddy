@@ -23,6 +23,7 @@ pub mod search_path;
 pub mod setup;
 pub mod shortcut;
 pub mod state;
+pub mod visuals;
 
 use std::sync::Arc;
 
@@ -97,6 +98,8 @@ pub fn run() {
             setup::run_cli,
             setup::start_sign_in,
             setup::install_cli,
+            visuals::synthesize_speech,
+            visuals::take_generated_image,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Screen Buddy");

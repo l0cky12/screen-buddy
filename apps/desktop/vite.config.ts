@@ -13,6 +13,8 @@ export default defineConfig({
   // One page per native window. `tauri.conf.json` maps them to window labels.
   build: {
     target: "es2022",
-    rolldownOptions: { input: ["index.html", "pill.html", "overlay.html", "setup.html"] },
+    rolldownOptions: {
+      input: ["index.html", "pill.html", "overlay.html", "setup.html", "visuals.html"],
+    },
   },
 });
