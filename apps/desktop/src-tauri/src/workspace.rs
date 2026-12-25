@@ -94,12 +94,16 @@ pub fn resolve(root: &Path, path: &str) -> Result<PathBuf> {
         !part.is_empty()
             && part != "."
             && part != ".."
-            && part.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+            && part
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
     };
     if path.len() > 512 || !path.split('/').all(plain) {
         return Err(WorkspaceError::BadPath(path.chars().take(80).collect()));
     }
-    Ok(path.split('/').fold(root.to_path_buf(), |dir, part| dir.join(part)))
+    Ok(path
+        .split('/')
+        .fold(root.to_path_buf(), |dir, part| dir.join(part)))
 }
 
 fn missing(error: &std::io::Error) -> bool {
@@ -120,11 +124,16 @@ static TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 /// leaves either the old file or the new one. `rename` replaces an existing file on Windows too.
 pub fn write_atomic(root: &Path, path: &str, bytes: &[u8]) -> Result<()> {
     let target = resolve(root, path)?;
-    let dir = target.parent().ok_or(WorkspaceError::Request("no parent folder"))?;
+    let dir = target
+        .parent()
+        .ok_or(WorkspaceError::Request("no parent folder"))?;
     std::fs::create_dir_all(dir)?;
     let temp = dir.join(format!(
         ".{}.{}-{}.tmp",
-        target.file_name().and_then(|n| n.to_str()).unwrap_or("file"),
+        target
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("file"),
         std::process::id(),
         TEMP_COUNTER.fetch_add(1, Ordering::Relaxed)
     ));
@@ -286,8 +295,14 @@ mod tests {
         assert_eq!(read_text(&root, "a/b.json").unwrap(), None);
         write_atomic(&root, "a/b.json", br#"{"x":1}"#).unwrap();
         write_atomic(&root, "a/b.json", br#"{"x":2}"#).unwrap();
-        assert_eq!(read_text(&root, "a/b.json").unwrap().as_deref(), Some(r#"{"x":2}"#));
-        assert!(matches!(read_bytes(&root, "a/c/d.bin"), Err(WorkspaceError::NotFound)));
+        assert_eq!(
+            read_text(&root, "a/b.json").unwrap().as_deref(),
+            Some(r#"{"x":2}"#)
+        );
+        assert!(matches!(
+            read_bytes(&root, "a/c/d.bin"),
+            Err(WorkspaceError::NotFound)
+        ));
         write_bytes(&root, "a/c/d.bin", &[1, 2, 3]).unwrap();
         assert_eq!(read_bytes(&root, "a/c/d.bin").unwrap(), vec![1, 2, 3]);
         assert_eq!(list(&root, "a").unwrap(), vec!["b.json", "c"]);
@@ -313,6 +328,9 @@ mod tests {
 
     #[test]
     fn serializes_errors_as_plain_strings_the_port_can_match() {
-        assert_eq!(serde_json::to_string(&WorkspaceError::NotFound).unwrap(), r#""not_found""#);
+        assert_eq!(
+            serde_json::to_string(&WorkspaceError::NotFound).unwrap(),
+            r#""not_found""#
+        );
     }
 }
