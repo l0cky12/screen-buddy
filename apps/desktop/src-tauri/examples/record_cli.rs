@@ -45,7 +45,10 @@ struct Recording {
 }
 
 fn now() -> u64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
 }
 
 /// The 429 each vendor's backend sends when a subscription is out of quota, as far as the
@@ -101,7 +104,11 @@ fn serve(stream: TcpStream, kind: String, log: std::sync::mpsc::Sender<String>) 
         if reader.read_exact(&mut body).is_err() {
             return;
         }
-        let path = request_line.split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+        let path = request_line
+            .split_whitespace()
+            .take(2)
+            .collect::<Vec<_>>()
+            .join(" ");
         let _ = log.send(path.split('?').next().unwrap_or_default().to_string());
         let (headers, body) = stub_response(&kind);
         let response = format!(
@@ -134,7 +141,9 @@ fn main() {
         eprintln!("usage: record_cli <plan.json> <out-dir> [provider-scenario ...]");
         std::process::exit(2);
     };
-    let entries: Vec<Entry> = serde_json::from_str(&std::fs::read_to_string(plan).expect("read plan")).expect("parse plan");
+    let entries: Vec<Entry> =
+        serde_json::from_str(&std::fs::read_to_string(plan).expect("read plan"))
+            .expect("parse plan");
     std::fs::create_dir_all(out).expect("create out dir");
 
     for mut entry in entries {
@@ -152,7 +161,12 @@ fn main() {
                 None => value,
             }
         };
-        let env: HashMap<String, String> = entry.invocation.env.iter().map(|(k, v)| (k.clone(), fill(v))).collect();
+        let env: HashMap<String, String> = entry
+            .invocation
+            .env
+            .iter()
+            .map(|(k, v)| (k.clone(), fill(v)))
+            .collect();
         entry.invocation.env = env;
         entry.invocation.args = entry.invocation.args.iter().map(|a| fill(a)).collect();
         let _ = std::fs::remove_dir_all(&entry.work_dir);
@@ -169,19 +183,31 @@ fn main() {
             stderr: String::new(),
             stub_requests: Vec::new(),
         };
-        cli::run(&entry.invocation, &entry.work_dir, Duration::from_secs(240), |event| match event {
-            ProcessEvent::Stdout { chunk } => recording.stdout.push_str(&chunk),
-            ProcessEvent::Stderr { chunk } => recording.stderr.push_str(&chunk),
-            ProcessEvent::Exit { code } => recording.exit_code = code,
-            ProcessEvent::SpawnFailed { detail } => recording.spawn_failed = Some(detail),
-        });
+        cli::run(
+            &entry.invocation,
+            &entry.work_dir,
+            Duration::from_secs(240),
+            |event| match event {
+                ProcessEvent::Stdout { chunk } => recording.stdout.push_str(&chunk),
+                ProcessEvent::Stderr { chunk } => recording.stderr.push_str(&chunk),
+                ProcessEvent::Exit { code } => recording.exit_code = code,
+                ProcessEvent::SpawnFailed { detail } => recording.spawn_failed = Some(detail),
+            },
+        );
         recording.duration_ms = started.elapsed().as_millis();
         if let Some((_, rx)) = &stub {
             recording.stub_requests = rx.try_iter().collect();
         }
-        eprintln!("  exit {:?} in {} ms", recording.exit_code, recording.duration_ms);
+        eprintln!(
+            "  exit {:?} in {} ms",
+            recording.exit_code, recording.duration_ms
+        );
         let path = PathBuf::from(out).join(format!("{key}.json"));
-        std::fs::write(path, serde_json::to_string_pretty(&recording).expect("json")).expect("write recording");
+        std::fs::write(
+            path,
+            serde_json::to_string_pretty(&recording).expect("json"),
+        )
+        .expect("write recording");
         let _ = std::fs::remove_dir_all(&empty);
     }
 }

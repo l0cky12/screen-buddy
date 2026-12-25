@@ -342,16 +342,30 @@ pub fn prepare_dirs(app: AppHandle, provider: String) -> Result<Dirs, AppError> 
     let provider = known_provider(&provider)?;
     let root = local_dir(&app)?;
     let profile = root.join("profiles").join(provider);
-    std::fs::create_dir_all(&profile).map_err(|e| setup_error(format!("could not create the profile folder: {e}")))?;
-    let work = root.join("work").join(format!("{}-{}", now_ms(), WORK_COUNTER.fetch_add(1, Ordering::Relaxed)));
-    Ok(Dirs { profile_dir: profile.to_string_lossy().into_owned(), work_dir: work.to_string_lossy().into_owned() })
+    std::fs::create_dir_all(&profile)
+        .map_err(|e| setup_error(format!("could not create the profile folder: {e}")))?;
+    let work = root.join("work").join(format!(
+        "{}-{}",
+        now_ms(),
+        WORK_COUNTER.fetch_add(1, Ordering::Relaxed)
+    ));
+    Ok(Dirs {
+        profile_dir: profile.to_string_lossy().into_owned(),
+        work_dir: work.to_string_lossy().into_owned(),
+    })
 }
 
-fn check_invocation(app: &AppHandle, invocation: &Invocation, work_dir: &str) -> Result<PathBuf, AppError> {
+fn check_invocation(
+    app: &AppHandle,
+    invocation: &Invocation,
+    work_dir: &str,
+) -> Result<PathBuf, AppError> {
     known_provider(&invocation.program)?;
     let work = PathBuf::from(work_dir);
     if !inside(&local_dir(app)?.join("work"), &work) {
-        return Err(setup_error("the working folder must be inside the app's work folder"));
+        return Err(setup_error(
+            "the working folder must be inside the app's work folder",
+        ));
     }
     Ok(work)
 }
