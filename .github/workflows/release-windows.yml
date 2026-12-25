@@ -11,6 +11,7 @@ on:
       - "scripts/smoke-windows.mts"
       - "package*.json"
       - "tsconfig.base.json"
+      - "scripts/install/**"
       - ".github/workflows/release-windows.yml"
   push:
     tags:

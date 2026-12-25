@@ -1,7 +1,7 @@
 <!--
-  Clean-machine install test for Screen Buddy. Run spikes\install\sandbox\prepare.ps1 first: it
-  copies the installer and run-in-sandbox.ps1 into C:\sb-spike\sandbox\in and creates the empty
-  C:\sb-spike\sandbox\out folder that collects the timeline when the Sandbox closes.
+  Clean-machine install test for Screen Buddy. Run scripts\install\sandbox\prepare.ps1 first: it
+  copies the installer and run-in-sandbox.ps1 into C:\sb-sandbox\in and creates the empty
+  C:\sb-sandbox\out folder that collects the timeline when the Sandbox closes.
   Then double-click this file (Windows Sandbox must be enabled: see README.md).
 -->
 <Configuration>
@@ -11,12 +11,12 @@
   <MemoryInMB>6144</MemoryInMB>
   <MappedFolders>
     <MappedFolder>
-      <HostFolder>C:\sb-spike\sandbox\in</HostFolder>
+      <HostFolder>C:\sb-sandbox\in</HostFolder>
       <SandboxFolder>C:\SBIn</SandboxFolder>
       <ReadOnly>true</ReadOnly>
     </MappedFolder>
     <MappedFolder>
-      <HostFolder>C:\sb-spike\sandbox\out</HostFolder>
+      <HostFolder>C:\sb-sandbox\out</HostFolder>
       <SandboxFolder>C:\SBOut</SandboxFolder>
       <ReadOnly>false</ReadOnly>
     </MappedFolder>

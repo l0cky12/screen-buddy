@@ -2,22 +2,24 @@
   Host side of the clean-machine run. Stages the installer and the in-Sandbox script where
   screen-buddy.wsb expects them, then (optionally) starts the Sandbox.
 
-    spikes\install\sandbox\prepare.ps1 [-Installer <path to the NSIS .exe>] [-Start]
+    scripts\install\sandbox\prepare.ps1 [-Installer <path to the NSIS .exe>] [-Start]
 
-  Without -Installer it uses the newest installer in C:\sb-spike\target\release\bundle\nsis.
+  Without -Installer it uses the newest NSIS installer that build-windows.ps1 made, in
+  C:\sb-build\<checkout>\target or in the checkout's own apps\desktop\src-tauri\target.
 #>
 param(
   [string]$Installer,
-  [string]$Root = 'C:\sb-spike\sandbox',
+  [string]$Root = 'C:\sb-sandbox',
   [switch]$Start
 )
 
 $ErrorActionPreference = 'Stop'
 if (-not $Installer) {
-  $Installer = Get-ChildItem 'C:\sb-spike\target\release\bundle\nsis\*-setup.exe' |
+  $built = @('C:\sb-build\*\target\release\bundle\nsis\*-setup.exe', (Join-Path $PSScriptRoot '..\..\..\apps\desktop\src-tauri\target\release\bundle\nsis\*-setup.exe'))
+  $Installer = Get-ChildItem $built -ErrorAction SilentlyContinue |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
 }
-if (-not $Installer -or -not (Test-Path $Installer)) { throw 'No installer found. Build it first (spikes\install\build-windows.ps1 -Task installer).' }
+if (-not $Installer -or -not (Test-Path $Installer)) { throw 'No installer found. Build it first (scripts\install\build-windows.ps1 -Task installer).' }
 
 $in = Join-Path $Root 'in'
 $out = Join-Path $Root 'out'
@@ -25,7 +27,7 @@ New-Item -ItemType Directory -Force $in, $out | Out-Null
 Get-ChildItem $in | Remove-Item -Force -Recurse
 Get-ChildItem $out | Remove-Item -Force -Recurse
 Copy-Item $Installer (Join-Path $in 'ScreenBuddy-setup.exe')
-Copy-Item (Join-Path $PSScriptRoot 'run-in-sandbox.ps1') $in
+Copy-Item (Join-Path $PSScriptRoot 'run-in-sandbox.ps1'), (Join-Path $PSScriptRoot 'count-clicks.ps1') $in
 (Get-FileHash (Join-Path $in 'ScreenBuddy-setup.exe') -Algorithm SHA256).Hash | Set-Content (Join-Path $in 'installer.sha256')
 
 $feature = Get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -ErrorAction SilentlyContinue

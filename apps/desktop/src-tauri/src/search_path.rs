@@ -9,7 +9,7 @@
 //! tested by pointing it at a folder without the CLIs, so nothing real has to be uninstalled.
 
 use std::ffi::{OsStr, OsString};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 pub const OVERRIDE_VAR: &str = "SCREEN_BUDDY_SEARCH_PATH";
 
@@ -18,7 +18,48 @@ pub fn search_path() -> OsString {
         return path;
     }
     let process = std::env::var_os("PATH").unwrap_or_default();
-    merge(&process, &registry_entries())
+    let home =
+        std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from);
+    let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from);
+    let mut extra = registry_entries();
+    extra.extend(install_dirs(
+        cfg!(windows),
+        home.as_deref(),
+        local.as_deref(),
+    ));
+    merge(&process, &extra)
+}
+
+/// The folders the vendor installers put their CLIs in (see `setup::installer`), searched last.
+/// They catch a CLI the student installed by hand, or one whose installer could not update PATH.
+/// On macOS they are the only way to find anything: an app opened from Finder or the Dock gets
+/// `/usr/bin:/bin:/usr/sbin:/sbin`, not the PATH the student's Terminal has.
+pub fn install_dirs(
+    windows: bool,
+    home: Option<&Path>,
+    local_app_data: Option<&Path>,
+) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Some(home) = home {
+        dirs.push(home.join(".local").join("bin")); // Claude Code; Codex on macOS
+        dirs.push(home.join(".grok").join("bin")); // Grok Build
+    }
+    if windows {
+        if let Some(local) = local_app_data {
+            dirs.push(
+                local
+                    .join("Programs")
+                    .join("OpenAI")
+                    .join("Codex")
+                    .join("bin"),
+            );
+            dirs.push(local.join("Microsoft").join("WinGet").join("Links")); // winget install
+        }
+    } else {
+        dirs.push(PathBuf::from("/opt/homebrew/bin"));
+        dirs.push(PathBuf::from("/usr/local/bin"));
+    }
+    dirs
 }
 
 pub fn overridden() -> bool {
@@ -40,7 +81,10 @@ pub fn merge(process: &OsStr, extra: &[PathBuf]) -> OsString {
 
 fn same_path(a: &std::path::Path, b: &std::path::Path) -> bool {
     let (a, b) = (a.to_string_lossy(), b.to_string_lossy());
-    let (a, b) = (a.trim_end_matches(['\\', '/']), b.trim_end_matches(['\\', '/']));
+    let (a, b) = (
+        a.trim_end_matches(['\\', '/']),
+        b.trim_end_matches(['\\', '/']),
+    );
     if cfg!(windows) {
         a.eq_ignore_ascii_case(b)
     } else {
@@ -108,7 +152,9 @@ fn registry_entries() -> Vec<PathBuf> {
             .output();
         let Ok(output) = output else { continue };
         let text = String::from_utf8_lossy(&output.stdout);
-        let Some(value) = parse_reg_value(&text, "Path") else { continue };
+        let Some(value) = parse_reg_value(&text, "Path") else {
+            continue;
+        };
         let value = expand_vars(&value, |name| std::env::var(name).ok());
         entries.extend(std::env::split_paths(&value));
     }
@@ -132,13 +178,22 @@ mod tests {
             Some("C:\\Program Files\\x;%USERPROFILE%\\.local\\bin")
         );
         assert_eq!(parse_reg_value(output, "Nope"), None);
-        assert_eq!(parse_reg_value("ERROR: The system was unable to find the specified registry key or value.", "Path"), None);
+        assert_eq!(
+            parse_reg_value(
+                "ERROR: The system was unable to find the specified registry key or value.",
+                "Path"
+            ),
+            None
+        );
     }
 
     #[test]
     fn expands_known_variables_and_leaves_unknown_ones() {
         let lookup = |name: &str| (name == "USERPROFILE").then(|| "C:\\Users\\sam".to_string());
-        assert_eq!(expand_vars("%USERPROFILE%\\bin;%NOPE%\\x;100%", lookup), "C:\\Users\\sam\\bin;%NOPE%\\x;100%");
+        assert_eq!(
+            expand_vars("%USERPROFILE%\\bin;%NOPE%\\x;100%", lookup),
+            "C:\\Users\\sam\\bin;%NOPE%\\x;100%"
+        );
     }
 
     #[test]
@@ -148,14 +203,61 @@ mod tests {
         let extra = vec![PathBuf::from("/b/"), PathBuf::from("/c"), PathBuf::new()];
         let merged = merge(&process, &extra);
         let parts: Vec<PathBuf> = std::env::split_paths(&merged).collect();
-        assert_eq!(parts, vec![PathBuf::from("/a"), PathBuf::from("/b"), PathBuf::from("/c")]);
+        assert_eq!(
+            parts,
+            vec![
+                PathBuf::from("/a"),
+                PathBuf::from("/b"),
+                PathBuf::from("/c")
+            ]
+        );
+    }
+
+    #[test]
+    fn knows_where_each_vendor_installs_on_each_os() {
+        let home = Path::new("/home/sam");
+        let local = Path::new("/local");
+        let windows = install_dirs(true, Some(home), Some(local));
+        assert!(windows.contains(&home.join(".local").join("bin")));
+        assert!(windows.contains(&home.join(".grok").join("bin")));
+        assert!(windows.contains(
+            &local
+                .join("Programs")
+                .join("OpenAI")
+                .join("Codex")
+                .join("bin")
+        ));
+        assert!(!windows.iter().any(|d| d.starts_with("/opt")));
+        let mac = install_dirs(false, Some(home), None);
+        assert_eq!(
+            mac[..2],
+            [
+                home.join(".local").join("bin"),
+                home.join(".grok").join("bin")
+            ]
+        );
+        assert!(mac.contains(&PathBuf::from("/opt/homebrew/bin")));
+        assert_eq!(install_dirs(true, None, None), Vec::<PathBuf>::new());
+    }
+
+    #[test]
+    fn the_search_path_includes_the_install_folders() {
+        if overridden() {
+            return;
+        }
+        let home = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).unwrap();
+        let expected = Path::new(&home).join(".grok").join("bin");
+        assert!(std::env::split_paths(&search_path()).any(|d| same_path(&d, &expected)));
     }
 
     #[cfg(windows)]
     #[test]
     fn the_registry_path_has_system_folders_after_expansion() {
         let entries = registry_entries();
-        assert!(entries.iter().any(|e| e.to_string_lossy().to_ascii_lowercase().ends_with("system32")));
+        assert!(entries.iter().any(|e| e
+            .to_string_lossy()
+            .to_ascii_lowercase()
+            .ends_with("system32")));
         assert!(!entries.iter().any(|e| e.to_string_lossy().contains('%')));
     }
 }
