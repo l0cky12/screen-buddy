@@ -541,14 +541,12 @@ mod tests {
             .collect()
     }
 
-    fn collect(invocation: &Invocation) -> (String, Vec<ProcessEvent>) {
+    /// `name` is unique per test: tests run at once, and each clears its folder first.
+    fn collect(name: &str, invocation: &Invocation) -> (String, Vec<ProcessEvent>) {
         let mut events = Vec::new();
-        run(
-            invocation,
-            &scratch("collect"),
-            Duration::from_secs(20),
-            |e| events.push(e),
-        );
+        run(invocation, &scratch(name), Duration::from_secs(20), |e| {
+            events.push(e)
+        });
         (stdout_of(&events), events)
     }
 
@@ -559,7 +557,7 @@ mod tests {
         } else {
             "cat note.txt; exit 3"
         };
-        let (stdout, events) = collect(&shell(script));
+        let (stdout, events) = collect("files", &shell(script));
         assert_eq!(stdout.trim(), "hi");
         assert_eq!(
             events.last(),
@@ -574,7 +572,7 @@ mod tests {
     fn reports_a_missing_program_without_panicking() {
         let mut invocation = shell("");
         invocation.program = "screen-buddy-no-such-cli".into();
-        let (_, events) = collect(&invocation);
+        let (_, events) = collect("missing", &invocation);
         assert!(matches!(
             events.as_slice(),
             [ProcessEvent::SpawnFailed { .. }]
@@ -585,7 +583,7 @@ mod tests {
     fn refuses_file_names_that_leave_the_work_dir() {
         let mut invocation = shell("");
         invocation.files[0].name = "../escape.txt".into();
-        let (_, events) = collect(&invocation);
+        let (_, events) = collect("escape", &invocation);
         assert!(matches!(
             events.as_slice(),
             [ProcessEvent::SpawnFailed { .. }]
@@ -695,10 +693,14 @@ exit $Code
                 .unwrap();
             String::from_utf8_lossy(&out.stdout).contains(&format!("\"{pid}\""))
         } else {
-            Command::new("kill")
-                .args(["-0", &pid.to_string()])
-                .status()
-                .is_ok_and(|s| s.success())
+            // A killed process stays in the table as a zombie (`Z`) until its parent reaps it,
+            // and PID 1 in a container often never does. Any other state is still running.
+            let out = Command::new("ps")
+                .args(["-o", "stat=", "-p", &pid.to_string()])
+                .output()
+                .unwrap();
+            let state = String::from_utf8_lossy(&out.stdout);
+            !state.trim().is_empty() && !state.trim().starts_with('Z')
         }
     }
 
