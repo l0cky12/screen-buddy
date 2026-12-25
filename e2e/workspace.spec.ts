@@ -136,6 +136,7 @@ async function openWorkspace(page: Page, options: Options = {}) {
               case "run_cli":
                 return replay(args.onEvent as { id: number });
               case "open_setup":
+              case "cancel_cli":
                 return null;
             }
             throw new Error(`unexpected command ${command}`);
@@ -284,12 +285,10 @@ test("acceptance: create a topic, drop a PDF and a photo, ask, and find it all a
     (a, c) => ({ clicks: a.clicks + c.clicks, steps: a.steps + c.steps }),
     { clicks: 0, steps: 0 },
   );
-  test
-    .info()
-    .annotations.push({
-      type: "counts",
-      description: JSON.stringify({ tasks: me.tasks, total, answerInView }),
-    });
+  test.info().annotations.push({
+    type: "counts",
+    description: JSON.stringify({ tasks: me.tasks, total, answerInView }),
+  });
   console.log(`clicks and steps: ${JSON.stringify(me.tasks)} total ${JSON.stringify(total)}`);
   // The layout spike's sidebar took 1/2, 0/1 and 1/2 for these three tasks.
   expect(me.tasks).toEqual({
@@ -319,6 +318,27 @@ test("an answer cut off by a reload keeps what arrived and says it was cut off",
   await expect(answer).toContainText("This answer was cut off when Screen Buddy closed.");
   await expect(page.getByRole("button", { name: "Ask", exact: true })).toBeVisible();
   expect(await topicJson(page)).not.toContain('"status": "streaming"');
+});
+
+test("Stop ends the running AI tool, so the next question does not wait for it", async ({
+  page,
+}) => {
+  await openWorkspace(page, { hold: true });
+  await page.getByLabel("New topic").fill("Cell biology");
+  await page.getByLabel("New topic").press("Enter");
+  await page.getByLabel("Your question").fill("What do mitochondria make?");
+  await page.getByLabel("Your question").press("Enter");
+  const answer = page.getByTestId("assistant-message");
+  await expect(answer).toContainText("Mitochondria produce ATP");
+  await page.getByRole("button", { name: "Stop" }).click();
+  await expect(answer).toHaveAttribute("data-status", "cancelled");
+
+  const sent = async (command: string) =>
+    (await page.evaluate(() => window.workspaceCalls))
+      .filter((c) => c.command === command)
+      .map((c) => (c.args as { runId: string }).runId);
+  // The tool is still silent here: the answer's last line is held back.
+  await expect.poll(() => sent("cancel_cli")).toEqual(await sent("run_cli"));
 });
 
 test("topics can be renamed, reordered by dragging or keys, and deleted, and the order holds while chatting", async ({

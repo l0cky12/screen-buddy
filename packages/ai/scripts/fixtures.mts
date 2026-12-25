@@ -1,9 +1,10 @@
 /**
  * Builds and finalizes the recorded CLI fixtures.
  *
- *   node packages/ai/scripts/fixtures.mts plan <work-root> <plan.json>
+ *   node packages/ai/scripts/fixtures.mts plan <work-root> <plan.json> [provider-scenario ...]
  *     (before recording, sign each CLI in to <work-root>/profiles/<provider>, the folder its
- *      `profile` env points at, or copy an existing sign-in there)
+ *      `profile` env points at, or copy only its sign-in file there: never the CLI's global
+ *      instructions or settings. Delete the profiles after recording.)
  *   cargo run --example record_cli -- <plan.json> <raw-dir>        (apps/desktop/src-tauri)
  *   node packages/ai/scripts/fixtures.mts finalize <raw-dir>
  *
@@ -13,40 +14,25 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir, userInfo } from "node:os";
 import { execFileSync } from "node:child_process";
-import type { AiProvider, AskRequest } from "../src/index.ts";
+import type { AskRequest } from "../src/index.ts";
 import { providers } from "../src/providers/index.ts";
 import { base64 } from "../src/jsonl.ts";
-import { scenarios, type Scenario } from "../src/fixtures.ts";
+import {
+  needsOwner,
+  scenarios,
+  statusScenarios,
+  type Scenario,
+  type StatusScenario,
+} from "../src/fixtures.ts";
+import { samplePdf } from "../src/sample-pdf.ts";
 
 const here = (path: string) => new URL(path, import.meta.url);
 
 export const TUTOR =
   "You are a patient study tutor for a high school or college student. Answer the question directly in plain language. Do not use tools or read files unless the question attaches one.";
 
-function pdf(text: string): Uint8Array {
-  const stream = `BT /F1 12 Tf 40 760 Td (${text}) Tj ET`;
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
-  ];
-  let out = "%PDF-1.4\n";
-  const offsets: number[] = [];
-  objects.forEach((o, i) => {
-    offsets.push(out.length);
-    out += `${i + 1} 0 obj\n${o}\nendobj\n`;
-  });
-  const xref = out.length;
-  out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-  out += offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("");
-  out += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
-  return new TextEncoder().encode(out);
-}
-
 const science = new Uint8Array(readFileSync(here("../../../apps/web/public/samples/science.webp")));
-const quiz = pdf(
+const quiz = samplePdf(
   "Mitochondria are the site of cellular respiration. Quiz: what molecule do they produce?",
 );
 
@@ -101,7 +87,6 @@ const setup: Record<
   ...(claudeGateway
     ? { "claude-text": gateway, "claude-image": gateway, "claude-pdf": gateway }
     : {}),
-  "claude-not-signed-in": { remove: ["CLAUDE_CODE_OAUTH_TOKEN"] },
   // The stub drops every header, so a placeholder token is enough to get Claude Code to call it.
   "claude-rate-limited": {
     env: { ANTHROPIC_BASE_URL: "{STUB_URL}", ANTHROPIC_AUTH_TOKEN: "stub" },
@@ -121,52 +106,63 @@ const setup: Record<
   "grok-rate-limited": { env: { GROK_CLI_CHAT_PROXY_BASE_URL: "{STUB_URL}" }, stub: "grok" },
 };
 
-function supports(provider: AiProvider, scenario: Scenario) {
-  const kinds = requests[scenario].attachments.map((a) => a.kind).filter((k) => k !== "text");
-  return kinds.every((kind) => provider.capabilities[kind] !== "none");
-}
+const isStatus = (s: Scenario | StatusScenario): s is StatusScenario =>
+  (statusScenarios as readonly string[]).includes(s);
 
 // Loaded on demand: finalize runs under Windows Node, which cannot follow the WSL workspace links.
-async function plan(root: string, out: string) {
-  const { invocation: invocationFor } = await import("../src/index.ts");
-  const entries = Object.values(providers).flatMap((provider) =>
-    scenarios
-      .filter((scenario) => supports(provider, scenario))
-      .map((scenario) => {
-        const key = `${provider.id}-${scenario}`;
-        const base = root.replace(/\\/g, "/");
-        const workDir = `${base}/${key}`;
-        const profileDir =
-          scenario === "not-signed-in" ? "{EMPTY_DIR}" : `${base}/profiles/${provider.id}`;
-        const invocation = invocationFor(provider, requests[scenario], { workDir, profileDir });
-        const extra = setup[key] ?? {};
-        return {
-          provider: provider.id,
-          scenario,
-          workDir,
-          stub: extra.stub ?? null,
-          provenance:
-            extra.provenance ??
-            (extra.stub
-              ? `real CLI against a local stub that returns HTTP 429 (${extra.stub} body shape)`
-              : scenario === "not-signed-in"
-                ? "real CLI with an empty profile folder"
-                : "real CLI on a signed-in consumer subscription, run from an app-owned profile folder"),
-          invocation: {
-            ...invocation,
-            // Subcommand flags must follow the subcommand ("codex exec -c ...").
-            args: extra.args
-              ? [invocation.args[0]!, ...extra.args, ...invocation.args.slice(1)]
-              : invocation.args,
-            envRemove: [...invocation.envRemove, ...(extra.remove ?? [])].filter(
-              (n) => !extra.keep?.includes(n),
-            ),
-            env: { ...invocation.env, ...extra.env },
-            files: invocation.files.map((f) => ({ name: f.name, base64: base64(f.bytes) })),
-          },
-        };
-      }),
+async function plan(root: string, out: string, only: string[]) {
+  const { invocation: invocationFor, prepare, statusInvocation } = await import("../src/index.ts");
+  const readPdf = (await import("../src/node-pdf.ts")).nodePdfReader();
+  const base = root.replace(/\\/g, "/");
+  const keys = Object.values(providers).flatMap((provider) =>
+    [...scenarios, ...statusScenarios]
+      .filter((s) => !needsOwner.some((n) => n.provider === provider.id && n.scenario === s))
+      .map((scenario) => ({ provider, scenario, key: `${provider.id}-${scenario}` }))
+      .filter(({ key }) => only.length === 0 || only.includes(key)),
   );
+  const entries = [];
+  for (const { provider, scenario, key } of keys) {
+    const workDir = `${base}/${key}`;
+    const signedOut = scenario === "not-signed-in" || scenario === "status-signed-out";
+    const dirs = {
+      workDir,
+      profileDir: signedOut ? "{EMPTY_DIR}" : `${base}/profiles/${provider.id}`,
+    };
+    let invocation;
+    if (isStatus(scenario)) invocation = statusInvocation(provider, dirs);
+    else {
+      // The conversion ask() applies: Codex gets the PDF's text and page pictures.
+      const prepared = await prepare(provider, requests[scenario], readPdf);
+      if (!prepared.ok) throw new Error(`${key}: ${prepared.error.detail}`);
+      invocation = invocationFor(provider, prepared.request, dirs);
+    }
+    const extra = setup[key] ?? {};
+    entries.push({
+      provider: provider.id,
+      scenario,
+      workDir,
+      stub: extra.stub ?? null,
+      provenance:
+        extra.provenance ??
+        (extra.stub
+          ? `real CLI against a local stub that returns HTTP 429 (${extra.stub} body shape)`
+          : signedOut
+            ? "real CLI with an empty profile folder"
+            : "real CLI on a signed-in consumer subscription, run from an app-owned profile folder"),
+      invocation: {
+        ...invocation,
+        // Subcommand flags must follow the subcommand ("codex exec -c ...").
+        args: extra.args
+          ? [invocation.args[0]!, ...extra.args, ...invocation.args.slice(1)]
+          : invocation.args,
+        envRemove: [...invocation.envRemove, ...(extra.remove ?? [])].filter(
+          (n) => !extra.keep?.includes(n),
+        ),
+        env: { ...invocation.env, ...extra.env },
+        files: invocation.files.map((f) => ({ name: f.name, base64: base64(f.bytes) })),
+      },
+    });
+  }
   writeFileSync(out, JSON.stringify(entries, null, 2));
   console.log(
     `planned ${entries.length} recordings: ${entries.map((e) => `${e.provider}-${e.scenario}`).join(" ")}`,
@@ -194,9 +190,13 @@ function redactor() {
     let out = text;
     for (const form of forms) out = out.split(form).join("%HOME%");
     out = out.split(user).join("student");
-    return out
-      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "student@example.com")
-      .replace(/\b(sk-|xai-|sess-)[A-Za-z0-9_-]{16,}/g, "$1REDACTED");
+    return (
+      out
+        // Any other form of a user folder, such as the 8.3 short name (C:\Users\STUDEN~1).
+        .replace(/([A-Za-z]:(?:\\{1,4}|\/)Users(?:\\{1,4}|\/))[^\\/"\s]+/gi, "$1student")
+        .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "student@example.com")
+        .replace(/\b(sk-|xai-|sess-)[A-Za-z0-9_-]{16,}/g, "$1REDACTED")
+    );
   };
 }
 
@@ -261,6 +261,9 @@ function finalize(raw: string) {
 }
 
 const [command, ...rest] = process.argv.slice(2);
-if (command === "plan") await plan(rest[0]!, rest[1]!);
+if (command === "plan") await plan(rest[0]!, rest[1]!, rest.slice(2));
 else if (command === "finalize") finalize(rest[0]!);
-else console.error("usage: fixtures.mts plan <work-root> <plan.json> | finalize <raw-dir>");
+else
+  console.error(
+    "usage: fixtures.mts plan <work-root> <plan.json> [provider-scenario ...] | finalize <raw-dir>",
+  );

@@ -227,7 +227,7 @@ export function useWorkspaceController(deps: WorkspaceDeps): Workspace {
     try {
       const dirs = await deps.prepareDirs(id);
       for await (const event of untilAborted(
-        ask(providers[id], request, deps.spawn, dirs),
+        ask(providers[id], request, deps.spawn, dirs, { signal: abort.signal }),
         abort.signal,
       )) {
         if (event.type === "text") {
