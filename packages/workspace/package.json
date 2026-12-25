@@ -9,6 +9,8 @@
     ".": "./src/index.ts",
     "./store": "./src/store.ts",
     "./memory": "./src/memory.ts",
+    "./ingest": "./src/ingest.ts",
+    "./chat": "./src/chat.ts",
     "./testing": "./src/testing.ts"
   },
   "scripts": {

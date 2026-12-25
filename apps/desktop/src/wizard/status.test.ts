@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import type { Dirs, Invocation, ProcessEvent, ProviderId, Spawn } from "@screen-buddy/ai";
+import { status, type Dirs, type Invocation, type ProcessEvent, type ProviderId, type Spawn } from "@screen-buddy/ai";
 import { providers } from "@screen-buddy/ai/providers";
-import { status } from "./status";
 
 const dirs: Dirs = { workDir: "C:/work/1", profileDir: "C:/profiles/x" };
 
@@ -26,7 +25,7 @@ function printing(stdout: string, code: number | null, seen: Invocation[] = []):
   };
 }
 
-describe("sign-in check (shim for workstream (b)'s status)", () => {
+describe("the sign-in check the wizard runs", () => {
   it("asks Claude with its status command, inside the app profile and without stray keys", async () => {
     const seen: Invocation[] = [];
     const result = await status(providers.claude, printing('{"loggedIn":true,"authMethod":"claude.ai"}', 0, seen), dirs);

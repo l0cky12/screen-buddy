@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ask, signIn, providerIds, type AiError, type ProviderId } from "@screen-buddy/ai";
+import { ask, signIn, status, providerIds, type AiError, type ProviderId } from "@screen-buddy/ai";
 import { providers } from "@screen-buddy/ai/providers";
 import { Check, Copy, ExternalLink, LoaderCircle, TriangleAlert } from "lucide-react";
 import {
@@ -32,8 +32,6 @@ import {
   type InstallOptions,
   type SetupMode,
 } from "./native";
-// Workstream (b)'s `status` from "@screen-buddy/ai" replaces this shim when it merges.
-import { status } from "./status";
 import "./wizard.css";
 
 type Screen = "choose" | "install" | "manual" | "signin" | "ask";

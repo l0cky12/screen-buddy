@@ -32,8 +32,9 @@ pub fn search_path() -> OsString {
 
 /// The folders the vendor installers put their CLIs in (see `setup::installer`), searched last.
 /// They catch a CLI the student installed by hand, or one whose installer could not update PATH.
-/// On macOS they are the only way to find anything: an app opened from Finder or the Dock gets
-/// `/usr/bin:/bin:/usr/sbin:/sbin`, not the PATH the student's Terminal has.
+/// They matter most on macOS: an app opened from Finder or the Dock gets
+/// `/usr/bin:/bin:/usr/sbin:/sbin`, not the PATH the student's Terminal has. `cli::spawn_path`
+/// adds that one too, when the login shell answers.
 pub fn install_dirs(
     windows: bool,
     home: Option<&Path>,

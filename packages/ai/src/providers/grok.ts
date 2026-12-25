@@ -27,6 +27,8 @@ export const grok: AiProvider = {
   capabilities: { image: "file", pdf: "file" },
   version: { args: ["--version"], parse: (out) => /grok (\d+\.\d+\.\d+)/.exec(out)?.[1] ?? null },
   signIn: { args: ["login"] },
+  // Grok has no status command, and an unknown subcommand opens its interactive screen.
+  status: { kind: "ask" },
   // GROK_HOME alone still loads skills, plugins and rules that Grok borrows from ~/.claude,
   // ~/.cursor and ~/.agents, so the home folder moves too.
   profile: (dir) => ({ GROK_HOME: dir, HOME: dir, USERPROFILE: dir }),

@@ -1,0 +1,40 @@
+{
+  "provider": "codex",
+  "scenario": "pdf",
+  "cliVersion": "codex-cli 0.180.0",
+  "recordedAt": "2026-12-25",
+  "recordedWith": "apps/desktop/src-tauri/examples/record_cli.rs via cli::run",
+  "provenance": "real CLI on a signed-in consumer subscription, run from an app-owned profile folder",
+  "invocation": {
+    "program": "codex",
+    "args": [
+      "exec",
+      "--json",
+      "--skip-git-repo-check",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--sandbox",
+      "read-only",
+      "--image=attachment-2.png",
+      "-"
+    ],
+    "stdinChars": 504,
+    "envRemove": ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"],
+    "env": {
+      "CODEX_HOME": "C:/sb-ws-b/fx-work/profiles/codex"
+    },
+    "files": [
+      {
+        "name": "attachment-2.png",
+        "bytes": 15045
+      }
+    ]
+  },
+  "stubRequests": [],
+  "exitCode": 0,
+  "spawnFailed": null,
+  "durationMs": 11687,
+  "stdout": "{\"type\":\"thread.started\",\"thread_id\":\"01a2abdf-0327-7c70-8f4e-080b3828b2fa\"}\n{\"type\":\"turn.started\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"agent_message\",\"text\":\"Mitochondria produce ATP (adenosine triphosphate), the cell’s main source of usable energy.\",\"phase\":\"final_answer\"}}\n{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":13799,\"cached_input_tokens\":0,\"cache_write_input_tokens\":0,\"output_tokens\":29,\"reasoning_output_tokens\":0}}\n",
+  "stderr": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--approvals-reviewer auto-review` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n"
+}

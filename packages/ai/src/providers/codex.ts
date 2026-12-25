@@ -1,5 +1,5 @@
 import type { AiEvent, AiProvider, Attachment } from "../index.ts";
-import { fail, jsonLines, obj, str } from "../jsonl.ts";
+import { classify, fail, jsonLines, obj, str } from "../jsonl.ts";
 
 const extension = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" } as const;
 
@@ -15,7 +15,8 @@ export function composePrompt(system: string, attachments: Attachment[], prompt:
  * OpenAI Codex CLI. The prompt goes on stdin ("-") to stay clear of the Windows command-line
  * limit; images are written to the working folder and passed with --image=<name> (the
  * space-separated form swallows the next argument). Codex waits for stdin to close.
- * PDFs need converting first: without the user's plugins Codex has no PDF reader.
+ * PDFs need converting first: without the user's plugins Codex has no PDF reader, so `ask()`
+ * sends their text and page pictures instead (`AskOptions.readPdf`).
  */
 export const codex: AiProvider = {
   id: "codex",
@@ -25,6 +26,17 @@ export const codex: AiProvider = {
   capabilities: { image: "file", pdf: "none" },
   version: { args: ["--version"], parse: (out) => /(\d+\.\d+\.\d+)/.exec(out)?.[1] ?? null },
   signIn: { args: ["login"] },
+  // "Logged in using ChatGPT" and exit 0, or "Not logged in" and exit 1.
+  status: {
+    kind: "command",
+    args: ["login", "status"],
+    parse({ code, stdout, stderr }) {
+      const text = `${stdout}\n${stderr}`.trim();
+      if (/not logged in/i.test(text)) return { type: "signed_out", detail: text };
+      if (code === 0 && /logged in/i.test(text)) return { type: "signed_in", detail: text };
+      return { type: "error", error: classify(text) };
+    },
+  },
   // CODEX_HOME holds auth.json, config.toml and the global AGENTS.md.
   profile: (dir) => ({ CODEX_HOME: dir }),
 
